@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task &amp; Focus — Windows Downloads</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f3f3;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fb;
+      --border: #e5e7eb;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-text: #ffffff;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #202020;
+        --surface: #272727;
+        --surface-subtle: #2f2f2f;
+        --border: #3a3a3a;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #6ea0ff;
+        --accent-hover: #8bb4ff;
+        --accent-text: #0f172a;
+        --badge-bg: rgba(110, 160, 255, 0.16);
+        --badge-text: #93c5fd;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 56px 24px 64px;
+    }
+    header {
+      margin-bottom: 36px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 640px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: nowrap;
+    }
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-subtle);
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .meta a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .meta a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Task &amp; Focus</h1>
+      <p class="lead">Local-first Windows companion apps. Pick what to do in Task, open a clean workspace in Focus, and keep everything on your machine.</p>
+    </header>
+
+    <section class="grid" aria-label="Downloads">
+      <article class="card" id="card-task">
+        <div class="card-head">
+          <h2>Task</h2>
+          <span class="tag" data-tag>Loading…</span>
+        </div>
+        <p class="desc">Turns Outlook emails and quick notes into a calm one-task-at-a-time list using a local AI model on your PC.</p>
+        <div class="actions" data-actions>
+          <a class="btn primary" href="https://github.com/raskinbobbies/task-app/releases">Open Task releases</a>
+        </div>
+        <div class="meta" data-meta>
+          <a href="https://github.com/raskinbobbies/task-app">GitHub</a>
+          <a href="https://github.com/raskinbobbies/task-app/releases">All releases</a>
+        </div>
+      </article>
+
+      <article class="card" id="card-focus">
+        <div class="card-head">
+          <h2>Focus</h2>
+          <span class="tag" data-tag>Loading…</span>
+        </div>
+        <p class="desc">Groups your browser tabs, documents, and Outlook emails into clean views with a slim bar for your running Task.</p>
+        <div class="actions" data-actions>
+          <a class="btn primary" href="https://github.com/raskinbobbies/focus-app/releases">Open Focus releases</a>
+        </div>
+        <div class="meta" data-meta>
+          <a href="https://github.com/raskinbobbies/focus-app">GitHub</a>
+          <a href="https://github.com/raskinbobbies/focus-app/releases">All releases</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Windows 10/11 (x64) · Use the <strong>.zip</strong> download if your work proxy blocks direct <code>.exe</code> files.</span>
+      <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">How Task &amp; Focus work together &rarr;</a>
+    </footer>
+  </main>
+
+  <script>
+    const apps = [
+      { id: "card-task", repo: "raskinbobbies/task-app", label: "Task" },
+      { id: "card-focus", repo: "raskinbobbies/focus-app", label: "Focus" }
+    ];
+
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      try {
+        return new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" }).format(new Date(iso));
+      } catch {
+        return iso.slice(0, 10);
+      }
+    }
+
+    async function hydrate(app) {
+      const card = document.getElementById(app.id);
+      const tagEl = card.querySelector("[data-tag]");
+      const actionsEl = card.querySelector("[data-actions]");
+      const metaEl = card.querySelector("[data-meta]");
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${app.repo}/releases?per_page=1`, {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const list = await res.json();
+        const rel = Array.isArray(list) ? list[0] : null;
+        if (!rel) {
+          tagEl.textContent = "No release yet";
+          return;
+        }
+
+        tagEl.textContent = rel.prerelease ? `${rel.tag_name} · preview` : rel.tag_name;
+
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        const zip = assets.find(a => /\.zip$/i.test(a.name));
+        const exe = assets.find(a => /\.exe$/i.test(a.name));
+        const sums = assets.find(a => /sha256/i.test(a.name));
+
+        actionsEl.innerHTML = "";
+        const primary = zip || exe;
+        if (primary) {
+          const a = document.createElement("a");
+          a.className = "btn primary";
+          a.href = primary.browser_download_url;
+          a.textContent = `Download ${primary.name} (${formatSize(primary.size)})`;
+          actionsEl.appendChild(a);
+        }
+        if (zip && exe) {
+          const a = document.createElement("a");
+          a.className = "btn";
+          a.href = exe.browser_download_url;
+          a.textContent = `${exe.name} (${formatSize(exe.size)})`;
+          actionsEl.appendChild(a);
+        }
+        if (!primary) {
+          const a = document.createElement("a");
+          a.className = "btn primary";
+          a.href = rel.html_url;
+          a.textContent = `Open ${app.label} release`;
+          actionsEl.appendChild(a);
+        }
+
+        metaEl.innerHTML = "";
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = `Published ${formatDate(rel.published_at)}`;
+        metaEl.appendChild(dateSpan);
+
+        if (sums) {
+          const s = document.createElement("a");
+          s.href = sums.browser_download_url;
+          s.textContent = "SHA-256";
+          metaEl.appendChild(s);
+        }
+        const notes = document.createElement("a");
+        notes.href = rel.html_url;
+        notes.textContent = "Release notes";
+        metaEl.appendChild(notes);
+
+        const repoLink = document.createElement("a");
+        repoLink.href = `https://github.com/${app.repo}`;
+        repoLink.textContent = "GitHub";
+        metaEl.appendChild(repoLink);
+      } catch {
+        tagEl.textContent = "Releases";
+      }
+    }
+
+    apps.forEach(hydrate);
+  </script>
+</body>
+</html>
