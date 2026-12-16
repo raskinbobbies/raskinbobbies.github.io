@@ -50,7 +50,7 @@
       padding: 56px 24px 64px;
     }
     header {
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
     h1 {
       margin: 0 0 8px;
@@ -63,6 +63,10 @@
       color: var(--muted);
       font-size: 15px;
       max-width: 640px;
+    }
+    .bundle {
+      margin-bottom: 20px;
+      border-color: var(--accent);
     }
     .grid {
       display: grid;
@@ -176,10 +180,24 @@
   <main class="wrap">
     <header>
       <h1>Task &amp; Focus</h1>
-      <p class="lead">Local-first Windows companion apps. Pick what to do in Task, open a clean workspace in Focus, and keep everything on your machine.</p>
+      <p class="lead">Local-first Windows companion apps. Download both together in one portable zip, or grab either app on its own.</p>
     </header>
 
-    <section class="grid" aria-label="Downloads">
+    <article class="card bundle" id="card-bundle">
+      <div class="card-head">
+        <h2>Task + Focus Bundle</h2>
+        <span class="tag" data-tag>Loading…</span>
+      </div>
+      <p class="desc">One portable zip containing both <strong>Task\Task.exe</strong> and <strong>Focus\Focus.exe</strong> — unzip anywhere and run, no installer required.</p>
+      <div class="actions" data-actions>
+        <a class="btn primary" href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">Open bundle releases</a>
+      </div>
+      <div class="meta" data-meta>
+        <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">All bundle releases</a>
+      </div>
+    </article>
+
+    <section class="grid" aria-label="Individual downloads">
       <article class="card" id="card-task">
         <div class="card-head">
           <h2>Task</h2>
@@ -212,15 +230,16 @@
     </section>
 
     <footer>
-      <span>Windows 10/11 (x64) · Use the <strong>.zip</strong> download if your work proxy blocks direct <code>.exe</code> files.</span>
+      <span>Windows 10/11 (x64) · Portable <strong>.zip</strong> builds require no installer and work cleanly behind work proxies.</span>
       <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">How Task &amp; Focus work together &rarr;</a>
     </footer>
   </main>
 
   <script>
     const apps = [
-      { id: "card-task", repo: "raskinbobbies/task-app", label: "Task" },
-      { id: "card-focus", repo: "raskinbobbies/focus-app", label: "Focus" }
+      { id: "card-bundle", repo: "raskinbobbies/raskinbobbies.github.io", label: "Bundle", primary: true },
+      { id: "card-task", repo: "raskinbobbies/task-app", label: "Task", primary: false },
+      { id: "card-focus", repo: "raskinbobbies/focus-app", label: "Focus", primary: false }
     ];
 
     function formatSize(bytes) {
@@ -252,11 +271,13 @@
         const list = await res.json();
         const rel = Array.isArray(list) ? list[0] : null;
         if (!rel) {
-          tagEl.textContent = "No release yet";
+          tagEl.textContent = "Building…";
           return;
         }
 
-        tagEl.textContent = rel.prerelease ? `${rel.tag_name} · preview` : rel.tag_name;
+        tagEl.textContent = rel.name && app.id === "card-bundle"
+          ? rel.name.replace(/^Task \+ Focus\s*/, "").replace(/^\((.*)\)$/, "$1")
+          : (rel.prerelease ? `${rel.tag_name} · preview` : rel.tag_name);
 
         const assets = Array.isArray(rel.assets) ? rel.assets : [];
         const zip = assets.find(a => /\.zip$/i.test(a.name));
@@ -264,12 +285,12 @@
         const sums = assets.find(a => /sha256/i.test(a.name));
 
         actionsEl.innerHTML = "";
-        const primary = zip || exe;
-        if (primary) {
+        const mainAsset = zip || exe;
+        if (mainAsset) {
           const a = document.createElement("a");
-          a.className = "btn primary";
-          a.href = primary.browser_download_url;
-          a.textContent = `Download ${primary.name} (${formatSize(primary.size)})`;
+          a.className = app.primary ? "btn primary" : "btn";
+          a.href = mainAsset.browser_download_url;
+          a.textContent = `Download ${mainAsset.name} (${formatSize(mainAsset.size)})`;
           actionsEl.appendChild(a);
         }
         if (zip && exe) {
@@ -279,9 +300,9 @@
           a.textContent = `${exe.name} (${formatSize(exe.size)})`;
           actionsEl.appendChild(a);
         }
-        if (!primary) {
+        if (!mainAsset) {
           const a = document.createElement("a");
-          a.className = "btn primary";
+          a.className = app.primary ? "btn primary" : "btn";
           a.href = rel.html_url;
           a.textContent = `Open ${app.label} release`;
           actionsEl.appendChild(a);
@@ -303,10 +324,12 @@
         notes.textContent = "Release notes";
         metaEl.appendChild(notes);
 
-        const repoLink = document.createElement("a");
-        repoLink.href = `https://github.com/${app.repo}`;
-        repoLink.textContent = "GitHub";
-        metaEl.appendChild(repoLink);
+        if (app.id !== "card-bundle") {
+          const repoLink = document.createElement("a");
+          repoLink.href = `https://github.com/${app.repo}`;
+          repoLink.textContent = "GitHub";
+          metaEl.appendChild(repoLink);
+        }
       } catch {
         tagEl.textContent = "Releases";
       }

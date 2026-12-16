@@ -1,0 +1,90 @@
+name: Bundle Task + Focus
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Bundle release tag (e.g. v0.1.0-bundle.1)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark as pre-release"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate tag
+        env:
+          TAG: ${{ github.event.inputs.tag }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid tag: $TAG" >&2
+            exit 1
+          fi
+
+      - name: Download latest Task and Focus portable zips
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/dl work/stage/Task work/stage/Focus out
+
+          TASK_TAG=$(gh api repos/raskinbobbies/task-app/releases?per_page=1 --jq '.[0].tag_name')
+          FOCUS_TAG=$(gh api repos/raskinbobbies/focus-app/releases?per_page=1 --jq '.[0].tag_name')
+          echo "TASK_TAG=$TASK_TAG" >> "$GITHUB_ENV"
+          echo "FOCUS_TAG=$FOCUS_TAG" >> "$GITHUB_ENV"
+
+          gh release download "$TASK_TAG" -R raskinbobbies/task-app -p 'Task-win-x64.zip' -D work/dl
+          gh release download "$FOCUS_TAG" -R raskinbobbies/focus-app -p 'Focus-win-x64.zip' -D work/dl
+
+          unzip -q work/dl/Task-win-x64.zip -d work/stage/Task
+          unzip -q work/dl/Focus-win-x64.zip -d work/stage/Focus
+
+          cat > work/stage/README.txt <<EOF
+          Task + Focus (Windows x64 portable bundle)
+          ==========================================
+          Included versions:
+            - Task:  $TASK_TAG
+            - Focus: $FOCUS_TAG
+
+          How to run:
+            1. Extract this zip anywhere (e.g. Desktop or Documents).
+            2. Run Task\Task.exe and Focus\Focus.exe.
+            3. To connect them: turn on "Connect with Focus" in Task Settings
+               and "Connect with Task" in Focus Settings.
+
+          Guide: https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md
+          EOF
+
+          (cd work/stage && zip -qr ../../out/Task-and-Focus-win-x64.zip .)
+          (cd out && sha256sum Task-and-Focus-win-x64.zip > SHA256SUMS.txt)
+          ls -lh out/
+
+      - name: Publish bundle release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.tag }}
+          PRERELEASE: ${{ github.event.inputs.prerelease }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          NOTES="Combined portable Windows bundle containing:
+          - **Task** \`$TASK_TAG\` (in \`Task/Task.exe\`)
+          - **Focus** \`$FOCUS_TAG\` (in \`Focus/Focus.exe\`)
+
+          Unzip anywhere and run both apps — no installer required."
+          ARGS=(release create "$TAG" out/Task-and-Focus-win-x64.zip out/SHA256SUMS.txt
+            --title "Task + Focus ($TASK_TAG / $FOCUS_TAG)"
+            --notes "$NOTES"
+            --target "$TARGET_SHA")
+          if [[ "$PRERELEASE" == "true" || "$TAG" == *-* ]]; then
+            ARGS+=(--prerelease)
+          fi
+          gh "${ARGS[@]}"
