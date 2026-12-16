@@ -81,6 +81,7 @@ jobs:
 
           Unzip anywhere and run both apps — no installer required."
           ARGS=(release create "$TAG" out/Task-and-Focus-win-x64.zip out/SHA256SUMS.txt
+            -R "$GITHUB_REPOSITORY"
             --title "Task + Focus ($TASK_TAG / $FOCUS_TAG)"
             --notes "$NOTES"
             --target "$TARGET_SHA")
