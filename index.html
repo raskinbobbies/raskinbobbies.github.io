@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Task &amp; Focus — Windows Downloads</title>
+  <title>Task &amp; Focus — Local-first Windows companion apps</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -19,6 +19,7 @@
       --badge-bg: #eff6ff;
       --badge-text: #1d4ed8;
       --radius: 14px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -33,36 +34,105 @@
         --accent-text: #0f172a;
         --badge-bg: rgba(110, 160, 255, 0.16);
         --badge-text: #93c5fd;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.22);
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 56px 24px 64px;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
     }
-    header {
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 24px;
       margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 13.5px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+    header.hero {
+      margin-bottom: 28px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      font-size: 32px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
     .lead {
       margin: 0;
       color: var(--muted);
+      font-size: 16px;
+      max-width: 720px;
+    }
+    .section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .section-lead {
+      margin: 0 0 24px;
+      color: var(--muted);
       font-size: 15px;
-      max-width: 640px;
+      max-width: 740px;
     }
     .bundle {
       margin-bottom: 20px;
@@ -70,8 +140,13 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--surface);
@@ -80,7 +155,12 @@
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-compact {
+      padding: 20px;
+      gap: 8px;
     }
     .card-head {
       display: flex;
@@ -88,11 +168,12 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .card h2 {
+    .card h2, .card h3 {
       margin: 0;
-      font-size: 20px;
       font-weight: 600;
     }
+    .card h2 { font-size: 20px; }
+    .card h3 { font-size: 16px; letter-spacing: -0.01em; }
     .tag {
       font-size: 12px;
       font-weight: 500;
@@ -111,7 +192,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .btn {
       display: inline-flex;
@@ -130,6 +211,7 @@
     }
     .btn:hover {
       border-color: var(--accent);
+      text-decoration: none;
     }
     .btn.primary {
       background: var(--accent);
@@ -158,8 +240,100 @@
       color: var(--text);
       text-decoration: underline;
     }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .feature-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .feature-block h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .feature-block p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .feature-block p:last-child { margin-bottom: 0; }
+    .feature-block ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .feature-block ul:last-child { margin-bottom: 0; }
+    .feature-block li { margin-bottom: 6px; }
+    .feature-block li strong { color: var(--text); font-weight: 600; }
+    .shot {
+      margin: 16px 0 0;
+    }
+    .shot a {
+      display: block;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot figcaption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .shot-narrow {
+      max-width: 640px;
+    }
+    .pill-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .pill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .pill-item strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+    .pill-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
     footer {
-      margin-top: 32px;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
       font-size: 13.5px;
       color: var(--muted);
       display: flex;
@@ -167,20 +341,29 @@
       justify-content: space-between;
       gap: 12px;
     }
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
+    @media (max-width: 600px) {
+      h1 { font-size: 26px; }
+      .wrap { padding: 20px 16px 56px; }
+      .card, .feature-block { padding: 18px; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <header>
+    <nav class="topnav" aria-label="Page sections">
+      <span class="brand">Task &amp; Focus</span>
+      <div class="nav-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#together">Together</a>
+        <a href="#task">Task</a>
+        <a href="#focus">Focus</a>
+        <a href="#privacy">Privacy &amp; Requirements</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="downloads">
       <h1>Task &amp; Focus</h1>
-      <p class="lead">Local-first Windows companion apps. Download both together in one portable zip, or grab either app on its own.</p>
+      <p class="lead">Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in <strong>Task</strong>, then open that task's apps, tabs, and emails together in <strong>Focus</strong> — nothing ever leaves your PC.</p>
     </header>
 
     <article class="card bundle" id="card-bundle">
@@ -188,7 +371,7 @@
         <h2>Task + Focus Bundle</h2>
         <span class="tag" data-tag>Loading…</span>
       </div>
-      <p class="desc">One flat zip containing <strong>TaskSetup-0.1.0.exe</strong> (installer) and <strong>Focus.exe</strong> (+ <code>FocusHelper.exe</code>) — no extra folders or DLL clutter.</p>
+      <p class="desc">One flat zip containing <strong>TaskSetup-0.1.0.exe</strong> (per-user installer) and <strong>Focus.exe</strong> (+ <code>FocusHelper.exe</code>) — no extra folders or DLL clutter.</p>
       <div class="actions" data-actions>
         <a class="btn primary" href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">Open bundle releases</a>
       </div>
@@ -203,7 +386,7 @@
           <h2>Task</h2>
           <span class="tag" data-tag>Loading…</span>
         </div>
-        <p class="desc">Turns Outlook emails and quick notes into a calm one-task-at-a-time list using a local AI model on your PC.</p>
+        <p class="desc">Turns Outlook emails, calendar meetings, and quick notes into a calm one-task-at-a-time list using a local AI model on your PC.</p>
         <div class="actions" data-actions>
           <a class="btn primary" href="https://github.com/raskinbobbies/task-app/releases">Open Task releases</a>
         </div>
@@ -218,7 +401,7 @@
           <h2>Focus</h2>
           <span class="tag" data-tag>Loading…</span>
         </div>
-        <p class="desc">Groups your browser tabs, documents, and Outlook emails into clean views with a slim bar for your running Task.</p>
+        <p class="desc">Groups the apps, browser tabs, and Outlook emails for each project into one clean view — with a slim bar for your running Task.</p>
         <div class="actions" data-actions>
           <a class="btn primary" href="https://github.com/raskinbobbies/focus-app/releases">Open Focus releases</a>
         </div>
@@ -229,9 +412,179 @@
       </article>
     </section>
 
+    <!-- HOW THEY WORK TOGETHER -->
+    <section class="section" id="together">
+      <span class="section-eyebrow">Workflow</span>
+      <h2>How Task &amp; Focus work together</h2>
+      <p class="section-lead">Both apps work great standalone. Turn on the optional local bridge in <strong>Settings</strong> (off by default in both apps) and they talk over a private, current-user-only pipe on your PC:</p>
+      <div class="grid-3">
+        <div class="card card-compact">
+          <span class="step-num">1</span>
+          <h3>Morning triage in Task</h3>
+          <p class="desc">New asks from Outlook appear one at a time beside a live email preview. Decide in seconds — <strong>Keep</strong>, <strong>Snooze</strong>, <strong>Not for me</strong>, or <strong>Already done</strong>.</p>
+        </div>
+        <div class="card card-compact">
+          <span class="step-num">2</span>
+          <h3>Press Start 10 min → Focus opens</h3>
+          <p class="desc">Starting a task opens (or creates) its workspace in Focus with the email ready as a tab, plus a slim Task bar to hit <strong>Done</strong>, <strong>Snooze</strong>, <strong>Note</strong>, or <strong>Keep going</strong>.</p>
+        </div>
+        <div class="card card-compact">
+          <span class="step-num">3</span>
+          <h3>Stay in flow all day</h3>
+          <p class="desc">Right-click any tab or email in Focus to <strong>Make this a task</strong>, let Task's local AI <strong>Suggest name</strong> for views, and keep light/dark theme in sync automatically.</p>
+        </div>
+      </div>
+      <p class="desc" style="margin-top: 16px;">Full setup and bridge details: <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">Using Focus and Task together &rarr;</a></p>
+    </section>
+
+    <!-- TASK -->
+    <section class="section" id="task">
+      <span class="section-eyebrow">Companion App 1</span>
+      <h2>Task — Turn a noisy inbox into one clear thing to do next</h2>
+      <p class="section-lead">Built for an ADHD workstyle and anyone whose day is driven by email and meetings. Task reads Classic Outlook locally on your PC, pulls out asks and follow-ups, and keeps everything else out of the way until you ask for it.</p>
+
+      <div class="showcase">
+        <div class="feature-block">
+          <h3>1. Focus on one thing at a time</h3>
+          <p><strong>Now</strong> shows one current task with <strong>Start 10 min</strong>, <strong>Done</strong>, <strong>More</strong> (snooze, effort, status, or reply helper), <strong>Open in Outlook</strong>, and <strong>Latest in thread</strong> on email tasks. An amber <strong>Asked again</strong> badge highlights chased tasks, while the left sidebar and <strong>Up next</strong> list stay quietly one click away.</p>
+          <figure class="shot">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png" alt="Task Now screen with left sidebar, one hero task, and Up next list" loading="lazy" />
+            </a>
+            <figcaption>Task — Now view in light mode with sidebar, single hero task, and Up next.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-block">
+          <h3>2. Morning triage in seconds</h3>
+          <p>New asks from Outlook email (including Teams missed-activity emails if enabled in Outlook) show up one at a time with the suggested task on the left and a live Outlook preview on the right — nothing from the email body is stored on disk.</p>
+          <figure class="shot">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-dark.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-dark.png" alt="Task Morning triage in dark mode: task card on left, live Outlook email preview on right" loading="lazy" />
+            </a>
+            <figcaption>Task — Morning triage in dark mode with live email preview.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-block">
+          <h3>3. Everything in one place — including what you're waiting on</h3>
+          <p><strong>All tasks</strong> gives you the full picture: search, filter by person, kick off any open task with <strong>Start 10 min</strong>, and keep progress notes on a task's timeline. Switch to <strong>Waiting on</strong> to track things you asked others for (with <strong>Open sent email</strong>, <strong>Latest in thread</strong>, and <strong>Open reply</strong> when someone answers), or <strong>Asked again</strong> for chased items. Task also reads your <strong>Sent Items</strong> locally to record progress updates automatically and offer one-click Done confirmation.</p>
+          <figure class="shot">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png" alt="Task All tasks view with task list on the left and selected task timeline on the right" loading="lazy" />
+            </a>
+            <figcaption>Task — All tasks split view with search, contact filter, and update timeline.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-block">
+          <h3>4. Today, This week, and two-second capture</h3>
+          <ul>
+            <li><strong>Today</strong> brings your schedule, meetings (with one-click early <strong>Actions</strong> recording), done tasks, and end-of-day wrap-up into one screen.</li>
+            <li><strong>This week</strong> shows what got done (every completed task is clickable), what slipped, and why.</li>
+            <li><strong>Quick capture anywhere:</strong> <code>Ctrl+Alt+Space</code> to type a task, <code>Ctrl+Alt+V</code> to capture from the clipboard, and a post-meeting prompt (with local Whisper voice-to-text, plus an attendance check for tentative meetings).</li>
+          </ul>
+          <figure class="shot">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-today-dark.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-today-dark.png" alt="Task Today screen in dark mode showing schedule, meetings, done tasks, and wrap-up" loading="lazy" />
+            </a>
+            <figcaption>Task — Unified Today screen in dark mode.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-block">
+          <h3>5. Optional Microsoft 365 Copilot helper (clipboard-only)</h3>
+          <p>Bring live Teams chats or meeting actions in via <strong>From Copilot</strong>: Task prepares a prompt you copy into Microsoft 365 Copilot, then turns what you paste back into proposed tasks or updates that you approve one by one. Task never connects to Copilot or Graph.</p>
+          <figure class="shot shot-narrow">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-dark.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-dark.png" alt="Task From Copilot screen showing proposed tasks with Keep or Dismiss buttons" loading="lazy" />
+            </a>
+            <figcaption>Task — From Copilot review card in dark mode.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUS -->
+    <section class="section" id="focus">
+      <span class="section-eyebrow">Companion App 2</span>
+      <h2>Focus — Keep every window, web page, and email for one task together</h2>
+      <p class="section-lead">Group native Windows apps, browser tabs, and Outlook emails for one project into a single named <strong>focus view</strong>. Switch views and Focus hides the other projects' windows and suspends their web tabs; close a tab or quit Focus and every app returns to your desktop untouched.</p>
+
+      <div class="showcase">
+        <div class="feature-block">
+          <h3>1. One view per project — with split panes and Outlook beside your work</h3>
+          <p>Put a spreadsheet, Word doc, browser tabs, and the project's Outlook email panel into one view, then split side-by-side or top-to-bottom whenever you need to compare things. Park finished views to tuck them out of your active list without losing their tabs or split layout.</p>
+          <figure class="shot">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png" alt="Focus in light mode with split panes and the Outlook email panel on the right" loading="lazy" />
+            </a>
+            <figcaption>Focus — Split-pane view in light mode with Outlook email panel.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-block">
+          <h3>2. Drag windows in, and stay in flow with the slim Task bar</h3>
+          <p>Drag any open window by its title bar to drop it onto a view (or <strong>+ New view</strong>). Press <code>Ctrl+T</code> for a new web tab inside the view, or <code>Ctrl+W</code> to return a window tab to your desktop without closing the app. When paired with Task, a slim bar at the top shows your running task, timer, and <strong>Done</strong> / <strong>Snooze</strong> / <strong>Note</strong> actions.</p>
+          <figure class="shot">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-dark.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-dark.png" alt="Focus in dark mode showing app tabs, web tabs, and the slim Task bar" loading="lazy" />
+            </a>
+            <figcaption>Focus — Dark mode workspace with the slim Task bar at the top.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-block">
+          <h3>3. Switch projects in a second</h3>
+          <ul>
+            <li><strong><code>Ctrl+Alt+Space</code></strong> opens the <strong>Quick switcher</strong> (customizable to <code>Ctrl+Alt+K</code> or off in Settings).</li>
+            <li><strong><code>Alt+Q</code></strong> opens the <strong>All Views overview</strong> — see every view's layout at a glance, jump into any pane, or close a view with its <code>×</code>.</li>
+            <li><strong><code>Alt+`</code></strong> cycles recent views, <strong><code>Ctrl+Alt+1…9</code></strong> jumps directly, and the optional <strong>floating switcher pill</strong> puts views and your running Task timer one click away.</li>
+          </ul>
+          <figure class="shot shot-narrow">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-dark.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-dark.png" alt="Focus floating switcher pill with Task timer chip above the Quick switcher" loading="lazy" />
+            </a>
+            <figcaption>Focus — Floating switcher pill with Task timer chip and Quick switcher.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-block">
+          <h3>4. Hands off games and full-screen apps</h3>
+          <p>Focus never touches full-screen apps or anything on your <strong>Hands off</strong> list (such as games and anti-cheat software) — never inspecting their process, watching them, or drawing over them.</p>
+          <figure class="shot shot-narrow">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png" alt="Focus Settings with left-hand page list showing the Hands off exclusions page" loading="lazy" />
+            </a>
+            <figcaption>Focus — Settings with left-rail navigation and Hands off exclusions.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY & REQUIREMENTS -->
+    <section class="section" id="privacy">
+      <span class="section-eyebrow">Local-first by design</span>
+      <h2>Your data stays on your PC</h2>
+      <div class="pill-list">
+        <div class="pill-item">
+          <strong>100% local AI &amp; storage</strong>
+          <span>Task runs Qwen3-4B and Whisper locally inside the app; Focus stores layouts in <code>%LOCALAPPDATA%\Focus</code> and Task in <code>%LOCALAPPDATA%\Task</code>. No accounts, no cloud sync, no telemetry.</span>
+        </div>
+        <div class="pill-item">
+          <strong>Safe with work Outlook</strong>
+          <span>Both apps read Classic Outlook locally on your machine. Live triage previews are never saved to disk, and Focus Outlook category tagging starts off on every launch.</span>
+        </div>
+        <div class="pill-item">
+          <strong>No admin rights required</strong>
+          <span>Windows 10/11 (64-bit). Classic Outlook for Windows is needed for Task mail reading and Focus's Email panel. Unsigned personal builds — click <em>More info &rarr; Run anyway</em> on SmartScreen.</span>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <span>Windows 10/11 (x64) · Portable <strong>.zip</strong> builds require no installer and work cleanly behind work proxies.</span>
-      <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">How Task &amp; Focus work together &rarr;</a>
+      <span>Open source under MIT · <a href="https://github.com/raskinbobbies/task-app">raskinbobbies/task-app</a> · <a href="https://github.com/raskinbobbies/focus-app">raskinbobbies/focus-app</a></span>
+      <a href="#downloads">Back to downloads &uarr;</a>
     </footer>
   </main>
 
