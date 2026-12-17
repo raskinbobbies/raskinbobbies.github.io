@@ -70,7 +70,8 @@ function Install-TaskAndFocus {
             Assert-Sha256 $exe.Path $exe.Name $sums.Path
 
             Write-Host '  Running silent per-user installer...'
-            $proc = Start-Process -FilePath $exe.Path -ArgumentList '/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS' -Wait -PassThru
+            $proc = Start-Process -FilePath $exe.Path -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS' -PassThru
+            $proc.WaitForExit()
             if ($proc.ExitCode -ne 0) {
                 throw "Task installer exited with code $($proc.ExitCode)."
             }
