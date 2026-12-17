@@ -1,6 +1,6 @@
 # Task & Focus — Local-first Windows companion apps
 
-Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in **Task**, then open that task's apps, browser tabs, and emails together in **Focus** — nothing ever leaves your PC.
+Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in **Task**, then open that task's apps, browser tabs, and emails together in **Focus**. Built-in scanning, AI extraction, and storage run 100% locally on your PC (with an optional, manual copy/paste workflow if you also want to pull in Microsoft 365 Copilot results).
 
 *(Web download hub: [https://raskinbobbies.github.io/](https://raskinbobbies.github.io/) — this README has the exact same guides and install commands for work laptops where `*.github.io` is blocked.)*
 
@@ -55,6 +55,14 @@ Full setup and bridge details: [Using Focus and Task together →](https://githu
 
 Built for an ADHD workstyle and anyone whose day is driven by email and meetings. Task reads Classic Outlook locally on your PC, pulls out asks and follow-ups, and keeps everything else out of the way until you ask for it.
 
+### How it works — end-to-end example
+1. **Email arrives in Outlook:** Alex sends *"Can you review the Q3 budget draft and send feedback by Thursday?"* Task reads the email locally via Classic Outlook COM, and the on-device **Qwen3-4B** model identifies it as a direct ask (ignoring FYIs, newsletters, and automated alerts), extracting the title, requester, and due date into **Triage**.
+2. **Triage in seconds:** Open **Triage**, glance at *"Review Q3 budget draft"* beside the live email preview, and click **Keep** (or **Tomorrow**, **Done**, **Dismiss**, or **Not for me**, which teaches Task locally to skip similar asks).
+3. **Work on one thing in Now:** Task picks one hero task for **Now** by ranking overdue/due-soon items, chased threads, and your Contact priority (`Top` / `High` / `Normal` / `Low`) — and you can click **Done for now**, **Tomorrow**, or any item in **Today's plan** / **All tasks** to switch anytime. Open the email or click **Launch in Focus** to work with your spreadsheet and tabs beside it.
+4. **Complete & track follow-ups:** Click **Done** in Task (or Focus's Task bar) to log it under **Done today** and move on. If your reply asked Alex for updated numbers, Task's local **Sent Items** scan automatically adds that follow-up to **Waiting on**.
+
+> **Does Task change anything in Outlook?** **No — read-only by default.** Keeping, snoozing, completing, or dismissing a task only updates Task's local database; Task never sends, replies to, edits, moves, or deletes emails. The only optional Outlook write is **"Mark email as read in Outlook"** when you triage or act on a task, which is **off by default** and opt-in under **Settings → Mail**.
+
 ### 1. Focus on one thing — with Today's plan beside it
 **Now** pairs your current hero task on the left — with a live in-memory Outlook email preview (plus an optional 1–2 sentence local Qwen **AI summary**, never stored on disk), **Launch in Focus**, **Done**, **Done for now**, **Tomorrow** & **Not for me**, crisp utility icon actions, a quiet daily **Copilot check-in banner**, and **Done today** + **Wrap up** underneath — with **Today's plan** (shaded calendar meetings, drag-to-reorder task slots, and Won't-fit) on the right.
 
@@ -82,8 +90,8 @@ Open **Triage** from the sidebar (with a live count badge) or from the cobalt ba
 
 ![Task This week view in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=8c1f3b5)
 
-### 5. Ask Copilot (clipboard-only)
-Bring live Teams chats or meeting actions in via **Ask Copilot** in the sidebar: pick a date, click **1. Copy prompt** into Microsoft 365 Copilot (which also captures each person's email so Task links them in Contacts), then click **2. Paste reply** to review proposed tasks one by one (`1 / N`). Task never connects to Copilot or Graph.
+### 5. Ask Copilot (optional, manual clipboard bridge)
+Because Teams chats and meeting transcripts aren't available through local Outlook COM, **Ask Copilot** offers an optional manual bridge in the sidebar: pick a date, click **1. Copy prompt**, paste it yourself into your own Microsoft 365 Copilot window (it also asks for each person's email so Task can link them in Contacts), then click **2. Paste reply** to review proposed tasks one by one (`1 / N`). Task never connects to Copilot or Microsoft Graph — you choose if and when to use your organization's Copilot, separate from Task's 100% local email scanning.
 
 ![Task Ask Copilot review card in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5)
 
@@ -119,6 +127,7 @@ Focus never touches full-screen apps or anything on your **Hands off** list (suc
 
 ## Privacy & Requirements (IT & Security overview)
 
-- **Local desktop Outlook COM (read-only by default):** Task never connects to Microsoft 365 cloud servers, never uses Microsoft Graph or Entra/Azure app registrations, and never asks for passwords or OAuth tokens. It talks to the Classic Outlook desktop app already open on your PC via standard Windows COM Automation (with an optional, off-by-default toggle to mark emails read when you triage them).
-- **100% on-device AI & local storage:** Task runs Qwen3-4B and optional Whisper directly on your laptop's CPU/RAM (staying paused on battery until plugged in or you click *Read now*). Email bodies are never saved to disk — live previews stay strictly in memory. No accounts, cloud sync, analytics, or crash uploads.
-- **Minimal, verifiable network traffic:** Only user-triggered model downloads and GitHub Releases update checks (fixed URLs, SHA-256 verified). Ask Copilot uses manual copy/paste only. Windows 10/11 (64-bit), no admin rights required, MIT open source ([raskinbobbies/task-app](https://github.com/raskinbobbies/task-app) · [raskinbobbies/focus-app](https://github.com/raskinbobbies/focus-app)).
+- **Local desktop Outlook COM (read-only by default):** Task never connects to Microsoft 365 cloud servers, never uses Microsoft Graph or Entra/Azure app registrations, and never asks for passwords or OAuth tokens. It talks to the Classic Outlook desktop app already open on your PC via standard Windows COM Automation. Actions in Task never send, edit, move, or delete emails; the only optional write is **"Mark email as read in Outlook"** on triage/action, which is **off by default** in **Settings → Mail**.
+- **100% on-device AI & local storage:** Task runs Qwen3-4B (for email ask detection, optional live summaries, and category suggestions) and optional Whisper directly on your laptop's CPU/RAM (staying paused on battery until plugged in or you click *Read now*). Email bodies are never saved to disk — live previews stay strictly in memory. No accounts, cloud sync, analytics, or crash uploads.
+- **Separate optional Ask Copilot flow (manual copy/paste):** Task itself never sends data to Copilot or any cloud AI. If you choose to use **Ask Copilot**, you manually copy a prompt into your own Microsoft 365 Copilot window and paste the reply back; any data you paste into Microsoft 365 Copilot is handled under your own organization's M365 tenant policy.
+- **Minimal, verifiable network traffic:** Only user-triggered model downloads and GitHub Releases update checks (fixed URLs, SHA-256 verified). Windows 10/11 (64-bit), no admin rights required, MIT open source ([raskinbobbies/task-app](https://github.com/raskinbobbies/task-app) · [raskinbobbies/focus-app](https://github.com/raskinbobbies/focus-app)).

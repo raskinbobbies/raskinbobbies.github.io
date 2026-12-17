@@ -425,7 +425,7 @@
 
     <header class="hero" id="downloads">
       <h1>Task &amp; Focus</h1>
-      <p class="lead">Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in <strong>Task</strong>, then open that task's apps, tabs, and emails together in <strong>Focus</strong> — nothing ever leaves your PC.</p>
+      <p class="lead">Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in <strong>Task</strong>, then open that task's apps, tabs, and emails together in <strong>Focus</strong>. Built-in scanning, AI extraction, and storage run 100% locally on your PC (with an optional, manual copy/paste workflow if you also want to pull in Microsoft 365 Copilot results).</p>
     </header>
 
     <article class="card quick-install" id="card-quick-install" aria-label="One-line PowerShell install">
@@ -526,6 +526,16 @@
 
       <div class="showcase">
         <div class="feature-block">
+          <h3>How it works — end-to-end example</h3>
+          <ul>
+            <li><strong>1. Email arrives in Outlook:</strong> Alex sends <em>"Can you review the Q3 budget draft and send feedback by Thursday?"</em> Task reads it locally via Classic Outlook COM, and the on-device <strong>Qwen3-4B</strong> model identifies it as a direct ask (ignoring FYIs, newsletters, and automated alerts), extracting the title, requester, and due date into <strong>Triage</strong>.</li>
+            <li><strong>2. Triage in seconds:</strong> Open <strong>Triage</strong>, glance at <em>"Review Q3 budget draft"</em> beside the live email preview, and click <strong>Keep</strong> (or <strong>Tomorrow</strong>, <strong>Done</strong>, <strong>Dismiss</strong>, or <strong>Not for me</strong>, which teaches Task locally to skip similar asks).</li>
+            <li><strong>3. Work on one thing in Now:</strong> Task picks one hero task for <strong>Now</strong> by ranking overdue/due-soon items, chased threads, and your Contact priority (<code>Top</code> / <code>High</code> / <code>Normal</code> / <code>Low</code>) — and you can click <strong>Done for now</strong>, <strong>Tomorrow</strong>, or any item in <strong>Today's plan</strong> / <strong>All tasks</strong> to switch anytime. Open the email or click <strong>Launch in Focus</strong> to work with your spreadsheet and tabs beside it.</li>
+            <li><strong>4. Complete &amp; track follow-ups:</strong> Click <strong>Done</strong> in Task (or Focus's Task bar) to log it under <strong>Done today</strong> and move on. If your reply asked Alex for updated numbers, Task's local <strong>Sent Items</strong> scan automatically adds that follow-up to <strong>Waiting on</strong>.</li>
+          </ul>
+          <p><strong>Does Task change anything in Outlook?</strong> <strong>No — read-only by default.</strong> Keeping, snoozing, completing, or dismissing a task only updates Task's local database; Task never sends, replies to, edits, moves, or deletes emails. The only optional Outlook write is <strong>"Mark email as read in Outlook"</strong> when you triage or act on a task, which is <strong>off by default</strong> and opt-in under <strong>Settings &rarr; Mail</strong>.</p>
+        </div>
+        <div class="feature-block">
           <h3>1. Focus on one thing — with Today's plan beside it</h3>
           <p><strong>Now</strong> pairs your current hero task on the left — with a live in-memory Outlook email preview (plus an optional 1–2 sentence local Qwen <strong>AI summary</strong>, never stored on disk), <strong>Launch in Focus</strong>, <strong>Done</strong>, <strong>Done for now</strong>, revealed <strong>Tomorrow</strong> &amp; <strong>Not for me</strong> buttons (with single-task <strong>Dismiss</strong> in <em>More</em>), crisp utility icon actions, a quiet daily <strong>Copilot check-in banner</strong>, and <strong>Done today</strong> + <strong>Wrap up</strong> underneath — with <strong>Today's plan</strong> (shaded meetings, drag-to-reorder clickable task slots, and Won't-fit) on the right.</p>
           <figure class="shot">
@@ -585,8 +595,8 @@
         </div>
 
         <div class="feature-block">
-          <h3>5. Ask Copilot (clipboard-only, dedicated sidebar screen)</h3>
-          <p>Bring live Teams chats or meeting actions in via <strong>Ask Copilot</strong> in the sidebar: pick a date, click <strong>1. Copy prompt</strong> into Microsoft 365 Copilot (which also captures each person's email so Task links them in Contacts), then click <strong>2. Paste reply</strong> to review proposed tasks one by one (<code>1 / N</code>). Matches to tasks you already closed in Task are clearly flagged with 1-click <strong>Skip</strong>. Task never connects to Copilot or Graph.</p>
+          <h3>5. Ask Copilot (optional, manual clipboard bridge)</h3>
+          <p>Because Teams chats and meeting transcripts aren't available through local Outlook COM, <strong>Ask Copilot</strong> offers an optional manual bridge in the sidebar: pick a date, click <strong>1. Copy prompt</strong>, paste it yourself into your own Microsoft 365 Copilot window (it also asks for each person's email so Task can link them in Contacts), then click <strong>2. Paste reply</strong> to review proposed tasks one by one (<code>1 / N</code>). Matches to tasks you already closed in Task are clearly flagged with 1-click <strong>Skip</strong>. Task never connects to Copilot or Microsoft Graph — you choose if and when to use your organization's Copilot, separate from Task's 100% local email scanning.</p>
           <figure class="shot shot-narrow">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5" target="_blank" rel="noopener">
               <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5" alt="Task Ask Copilot review card in light mode with top-right Open icon and Keep or Dismiss buttons" loading="lazy" />
@@ -660,16 +670,20 @@
       <h2>How Task connects to Outlook — and why your data stays on your PC</h2>
       <div class="pill-list">
         <div class="pill-item">
-          <strong>Local desktop Outlook COM (read-only)</strong>
-          <span>Task never connects to Microsoft 365 cloud servers, never uses Microsoft Graph or Entra/Azure app registrations, and never asks for passwords or OAuth tokens. It talks strictly read-only to the Classic Outlook desktop app already open on your PC via standard Windows COM Automation.</span>
+          <strong>Local desktop Outlook COM (read-only by default)</strong>
+          <span>Task never connects to Microsoft 365 cloud servers, never uses Microsoft Graph or Entra/Azure app registrations, and never asks for passwords or OAuth tokens. It talks to the Classic Outlook desktop app already open on your PC via standard Windows COM Automation. Actions in Task never send, edit, move, or delete emails; the only optional write is <strong>"Mark email as read in Outlook"</strong> on triage/action, which is <strong>off by default</strong> in <strong>Settings &rarr; Mail</strong>.</span>
         </div>
         <div class="pill-item">
           <strong>100% on-device AI &amp; local storage</strong>
-          <span>Task runs Qwen3-4B and optional Whisper directly on your laptop's CPU/RAM (staying paused on battery until plugged in or you click <em>Read now</em>). Email bodies are never saved to disk — live previews stay strictly in memory. No accounts, cloud sync, analytics, or crash uploads.</span>
+          <span>Task runs Qwen3-4B (for email ask detection, optional live summaries, and category suggestions) and optional Whisper directly on your laptop's CPU/RAM (staying paused on battery until plugged in or you click <em>Read now</em>). Email bodies are never saved to disk — live previews stay strictly in memory. No accounts, cloud sync, analytics, or crash uploads.</span>
         </div>
         <div class="pill-item">
-          <strong>Zero background network traffic</strong>
-          <span>Only two optional, user-triggered model downloads (fixed URLs, SHA-256 verified). Ask Copilot uses manual copy/paste only. Windows 10/11 (64-bit), no admin rights required, MIT open source so IT/Security can inspect every line. Unsigned personal builds — click <em>More info &rarr; Run anyway</em> on SmartScreen.</span>
+          <strong>Separate optional Ask Copilot flow (manual copy/paste)</strong>
+          <span>Task itself never sends data to Copilot or any cloud AI. If you choose to use <strong>Ask Copilot</strong>, you manually copy a prompt into your own Microsoft 365 Copilot window and paste the reply back; any data you paste into Microsoft 365 Copilot is handled under your own organization's M365 tenant policy.</span>
+        </div>
+        <div class="pill-item">
+          <strong>Minimal, verifiable network traffic</strong>
+          <span>Only user-triggered model downloads and GitHub Releases update checks (fixed URLs, SHA-256 verified). Windows 10/11 (64-bit), no admin rights required, MIT open source so IT/Security can inspect every line. Unsigned personal builds — click <em>More info &rarr; Run anyway</em> on SmartScreen.</span>
         </div>
       </div>
     </section>
