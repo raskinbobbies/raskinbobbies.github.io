@@ -1,4 +1,4 @@
-﻿# Task & Focus — One-line Windows installer (per-user, no admin required)
+# Task & Focus - One-line Windows installer (per-user, no admin required)
 # Usage:
 #   Both (default): irm https://raskinbobbies.github.io/install.ps1 | iex
 #   Task only:      irm https://raskinbobbies.github.io/install-task.ps1 | iex
@@ -106,7 +106,7 @@ function Install-TaskAndFocus {
                 $sc = $ws.CreateShortcut($lnkPath)
                 $sc.TargetPath = $focusExe
                 $sc.WorkingDirectory = $installDir
-                $sc.Description = 'Focus — workspace companion for Windows'
+                $sc.Description = 'Focus - workspace companion for Windows'
                 $sc.Save()
             }
             Write-Host "  Focus $($rel.tag_name) installed to $installDir (Start Menu shortcut created)." -ForegroundColor Green
