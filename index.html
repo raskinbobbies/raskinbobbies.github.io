@@ -461,12 +461,39 @@
       </div>
     </nav>
 
-    <header class="hero" id="downloads">
+    <header class="hero" id="top">
       <h1>Task &amp; Focus</h1>
-      <p class="lead">Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in <strong>Task</strong>, then open that task's apps, tabs, and emails together in <strong>Focus</strong>. Built-in scanning, AI extraction, and storage run 100% locally on your PC (with an optional, manual copy/paste workflow if you also want to pull in Microsoft 365 Copilot results).</p>
+      <p class="lead">Two local-first Windows apps for work laptops. <strong>Task</strong> pulls email asks out of Classic Outlook so you can work on one thing at a time. <strong>Focus</strong> groups the windows, browser tabs, and emails for one project into a single view.</p>
     </header>
 
-    <article class="card quick-install" id="card-quick-install" aria-label="One-line PowerShell install">
+    <article class="card" id="hero-videos" aria-label="Product walkthrough videos" style="margin-bottom: 20px; padding: 18px 20px;">
+      <div class="qi-head" style="margin-bottom: 10px;">
+        <div>
+          <h2 id="hv-title" style="font-size: 17px; margin: 0;">Task &amp; Focus together (25s)</h2>
+        </div>
+        <div class="qi-tabs" role="tablist" aria-label="Choose a walkthrough video">
+          <button type="button" class="qi-tab hv-tab" role="tab" aria-selected="true"
+                  data-hv-src="ads/task-focus-combined.mp4"
+                  data-hv-poster="ads/task-focus-combined-poster.png"
+                  data-hv-title="Task &amp; Focus together (25s)">Task &amp; Focus</button>
+          <button type="button" class="qi-tab hv-tab" role="tab" aria-selected="false"
+                  data-hv-src="ads/task-standalone.mp4"
+                  data-hv-poster="ads/task-standalone-poster.png"
+                  data-hv-title="Task standalone (20s)">Task only</button>
+          <button type="button" class="qi-tab hv-tab" role="tab" aria-selected="false"
+                  data-hv-src="ads/focus-standalone.mp4"
+                  data-hv-poster="ads/focus-standalone-poster.png"
+                  data-hv-title="Focus standalone (30s)">Focus only</button>
+        </div>
+      </div>
+      <div style="border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #f6f7fa;">
+        <video id="hv-player" controls muted playsinline preload="metadata" poster="ads/task-focus-combined-poster.png" style="display: block; width: 100%; aspect-ratio: 16 / 9;">
+          <source id="hv-source" src="ads/task-focus-combined.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </article>
+
+    <article class="card quick-install" id="downloads" aria-label="One-line PowerShell install">
       <div class="qi-head">
         <div>
           <h2>Quick install (1 line in PowerShell)</h2>
@@ -535,42 +562,22 @@
     <section class="section" id="together">
       <span class="section-eyebrow">Workflow</span>
       <h2>How Task &amp; Focus work together</h2>
-      <p class="section-lead">Both apps work great standalone. Turn on the optional local bridge in <strong>Settings</strong> (off by default in both apps) and they talk over a private, current-user-only pipe on your PC:</p>
+      <p class="section-lead">Both apps work on their own. Turn on the optional local bridge in <strong>Settings</strong> in either app (off by default; toggling it in one app automatically syncs it to the other) and they talk over a private, current-user-only pipe on your PC:</p>
       <div class="grid-3">
         <div class="card card-compact">
           <span class="step-num">1</span>
-          <h3>Morning triage in Task</h3>
-          <p class="desc">New asks from Outlook appear one at a time beside a live email preview. Decide in seconds — <strong>Keep</strong>, <strong>Snooze</strong>, <strong>Not for me</strong>, or <strong>Already done</strong>.</p>
+          <h3>Triage in Task</h3>
+          <p class="desc">New asks from Classic Outlook appear one at a time beside a live preview. Pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, <strong>Dismiss</strong>, or <strong>Not for me</strong>.</p>
         </div>
         <div class="card card-compact">
           <span class="step-num">2</span>
-          <h3>Press Launch in Focus &rarr; Focus opens</h3>
-          <p class="desc">Launching a task opens (or creates) its workspace in Focus with the email ready as a tab, plus a slim Task bar leading with a prominent bold timer badge and <strong>Done</strong>, <strong>Snooze</strong>, <strong>Note</strong>, or <strong>Keep going</strong>.</p>
+          <h3>Click Launch in Focus</h3>
+          <p class="desc">Focus opens that project's view with your apps, browser tabs, Outlook email, and an inline top timer with <strong>Done</strong>, <strong>Snooze</strong>, and <strong>Note</strong>.</p>
         </div>
         <div class="card card-compact">
           <span class="step-num">3</span>
-          <h3>Stay in flow all day</h3>
-          <p class="desc">Right-click any tab or email in Focus to <strong>Make this a task</strong>, let Task's local AI <strong>Suggest name</strong> for views, and keep light/dark theme in sync automatically.</p>
-        </div>
-      </div>
-      <div class="ad-grid">
-        <div class="ad-card">
-          <video controls muted playsinline preload="metadata" poster="ads/task-focus-ad-workflow.png">
-            <source src="ads/task-focus-ad-workflow.mp4" type="video/mp4" />
-          </video>
-          <div class="ad-card-foot">
-            <strong>01 · From inbox noise to one calm workspace</strong>
-            <a href="ads/task-focus-ad-workflow.mp4" target="_blank" rel="noopener">Open MP4 &rarr;</a>
-          </div>
-        </div>
-        <div class="ad-card">
-          <video controls muted playsinline preload="metadata" poster="ads/task-focus-ad-work-laptop.png">
-            <source src="ads/task-focus-ad-work-laptop.mp4" type="video/mp4" />
-          </video>
-          <div class="ad-card-foot">
-            <strong>02 · Built for work laptops. Local by design.</strong>
-            <a href="ads/task-focus-ad-work-laptop.mp4" target="_blank" rel="noopener">Open MP4 &rarr;</a>
-          </div>
+          <h3>Finish &amp; stay in sync</h3>
+          <p class="desc">Click <strong>Done</strong> in Focus to log it under <strong>Done today</strong> in Task, right-click any tab to make a task, and keep light/dark theme in sync.</p>
         </div>
       </div>
       <p class="desc" style="margin-top: 16px;">Full setup and bridge details: <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">Using Focus and Task together &rarr;</a></p>
@@ -871,6 +878,23 @@
     }
 
     apps.forEach(hydrate);
+
+    // Hero video 3-tab switcher
+    const hvPlayer = document.getElementById("hv-player");
+    const hvSource = document.getElementById("hv-source");
+    const hvTitle = document.getElementById("hv-title");
+    const hvTabs = Array.from(document.querySelectorAll(".hv-tab"));
+
+    hvTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        hvTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        hvPlayer.pause();
+        hvPlayer.poster = tab.dataset.hvPoster;
+        hvSource.src = tab.dataset.hvSrc;
+        hvTitle.textContent = tab.dataset.hvTitle;
+        hvPlayer.load();
+      });
+    });
 
     // Quick-install PowerShell switcher & Copy button
     const qiCmd = document.getElementById("qi-cmd");

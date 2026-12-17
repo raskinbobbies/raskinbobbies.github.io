@@ -1,139 +1,115 @@
-# Task & Focus — Local-first Windows companion apps
+# Task & Focus
 
-Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in **Task**, then open that task's apps, browser tabs, and emails together in **Focus**. Built-in scanning, AI extraction, and storage run 100% locally on your PC (with an optional, manual copy/paste workflow if you also want to pull in Microsoft 365 Copilot results).
+Two local-first Windows apps for work laptops. **Task** pulls email asks out of Classic Outlook so you can work on one thing at a time. **Focus** groups the windows, browser tabs, and emails for one project into a single view.
 
-*(Web download hub: [https://raskinbobbies.github.io/](https://raskinbobbies.github.io/) — this README has the exact same guides and install commands for work laptops where `*.github.io` is blocked.)*
+*(Web download page: [raskinbobbies.github.io](https://raskinbobbies.github.io/). This README has the same install commands and videos for work laptops where `*.github.io` is blocked.)*
 
----
+[![Watch the Task & Focus workflow video](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-combined-poster.png)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-combined.mp4)
+[Watch Task & Focus together (25s MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-combined.mp4) · [Task only (20s MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-standalone.mp4) · [Focus only (30s MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/focus-standalone.mp4)
 
-## Quick Install (1 line in PowerShell — works on work laptops)
+## Install (PowerShell, no admin rights)
 
-No admin rights required. Downloads the latest releases directly from GitHub, verifies `SHA256SUMS.txt`, skips any app already at the latest version, installs silently per-user, and cleans up temp files automatically.
+Downloads the latest GitHub release, checks `SHA256SUMS.txt`, skips whichever app is already current, installs per-user, and removes temp files.
 
-1. Press **`Win + X`** and click **Terminal** (or **Windows PowerShell**).
-2. Copy and paste one of the commands below, then press **Enter**:
+1. Press **`Win + X`** and open **Terminal** (or **Windows PowerShell**).
+2. Run one of these commands:
 
-**Install both Task + Focus (recommended):**
+**Task + Focus:**
 ```powershell
 irm https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/install.ps1 | iex
 ```
 
-**Install Task only:**
+**Task only:**
 ```powershell
 irm https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/install-task.ps1 | iex
 ```
 
-**Install Focus only:**
+**Focus only:**
 ```powershell
 irm https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/install-focus.ps1 | iex
 ```
 
-3. Open **Task** or **Focus** from the Windows Start Menu.
+3. Launch **Task** or **Focus** from the Start Menu. Both apps update in one click under **Settings → Updates**.
 
-> **Updating later:** Both apps have built-in 1-click updates under **Settings → Updates** (or re-run the command anytime — it skips whichever app is already up to date).
+Manual downloads: [Combined bundle](https://github.com/raskinbobbies/raskinbobbies.github.io/releases) · [Task releases](https://github.com/raskinbobbies/task-app/releases) · [Focus releases](https://github.com/raskinbobbies/focus-app/releases)
 
-### Manual Downloads
-- **Combined Bundle (`Task-and-Focus-win-x64.zip`):** [Latest Bundle Releases](https://github.com/raskinbobbies/raskinbobbies.github.io/releases)
-- **Task only (`TaskSetup-0.1.0.exe` / zip):** [Latest Task Releases](https://github.com/raskinbobbies/task-app/releases)
-- **Focus only (`Focus-win-x64.zip`):** [Latest Focus Releases](https://github.com/raskinbobbies/focus-app/releases)
+## How the two apps connect
 
----
+Both apps work on their own. Turn on the optional local bridge in **Settings** in either app (off by default; toggling it in one app automatically enables or disables it in the other via `%LOCALAPPDATA%\TaskFocus\bridge.json`) and they talk over a private, current-user-only named pipe on your PC:
 
-## How Task & Focus work together
+1. An email ask arrives in Classic Outlook and shows up in **Task → Triage**. You click **Keep**.
+2. On **Task → Now**, you click **Launch in Focus**. Task sends the task ID, title, and Outlook email ID over the local pipe.
+3. **Focus** opens that project's view with your apps, browser tabs, Outlook email tab/popup, and an inline top timer with **Done**, **Snooze**, and **Note**.
+4. When you click **Done** in Focus, Task logs it under **Done today** and moves to the next item.
 
-Both apps work great standalone. Turn on the optional local bridge in **Settings** (off by default in both apps) and they talk over a private, current-user-only pipe on your PC:
+Setup details: [Using Focus and Task together](https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md).
 
-1. **Triage in Task:** New asks from Outlook appear one at a time beside a live email preview. Decide in seconds — **Keep**, **Tomorrow**, **Done**, **Dismiss**, or **Not for me**.
-2. **Press Launch in Focus → Focus opens:** Launching a task opens (or creates) its workspace in Focus with the email ready as a tab, plus a slim Task bar leading with a bold timer badge and **Done**, **Snooze**, **Note**, or **Keep going**.
-3. **Stay in flow all day:** Right-click any tab or email in Focus to **Make this a task**, let Task's local AI **Suggest name** for views, and keep light/dark theme in sync automatically.
+## Task
 
-### See Task & Focus in action (16-second ads)
+Built for people whose workday comes from email and meetings. Task reads Classic Outlook locally, uses on-device Qwen3-4B to separate direct asks from FYIs and newsletters, and surfaces one task at a time.
 
-| 01 · From inbox noise to one calm workspace | 02 · Built for work laptops. Local by design. |
-| --- | --- |
-| [![Ad 1: From inbox noise to one calm workspace](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-workflow.png)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-workflow.mp4)<br>[▶ Watch 16s ad (MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-workflow.mp4) | [![Ad 2: Built for work laptops. Local by design.](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-work-laptop.png)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-work-laptop.mp4)<br>[▶ Watch 16s ad (MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-work-laptop.mp4) |
+Actions in Task do not change your Outlook inbox by default. Task never sends, edits, moves, or deletes mail. The only optional write is **Mark email as read in Outlook** when you triage or act on a task, which is off by default under **Settings → Mail**.
 
-Full setup and bridge details: [Using Focus and Task together →](https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md)
+### Now & Today's plan
 
----
-
-## Companion App 1: Task — Turn a noisy inbox into one clear thing to do next
-
-Built for an ADHD workstyle and anyone whose day is driven by email and meetings. Task reads Classic Outlook locally on your PC, pulls out asks and follow-ups, and keeps everything else out of the way until you ask for it.
-
-### How it works — end-to-end example
-1. **Email arrives in Outlook:** Alex sends *"Can you review the Q3 budget draft and send feedback by Thursday?"* Task reads the email locally via Classic Outlook COM, and the on-device **Qwen3-4B** model identifies it as a direct ask (ignoring FYIs, newsletters, and automated alerts), extracting the title, requester, and due date into **Triage**.
-2. **Triage in seconds:** Open **Triage**, glance at *"Review Q3 budget draft"* beside the live email preview, and click **Keep** (or **Tomorrow**, **Done**, **Dismiss**, or **Not for me**, which teaches Task locally to skip similar asks).
-3. **Work on one thing in Now:** Task picks one hero task for **Now** by ranking overdue/due-soon items, chased threads, and your Contact priority (`Top` / `High` / `Normal` / `Low`) — and you can click **Done for now**, **Tomorrow**, or any item in **Today's plan** / **All tasks** to switch anytime. Open the email or click **Launch in Focus** to work with your spreadsheet and tabs beside it.
-4. **Complete & track follow-ups:** Click **Done** in Task (or Focus's Task bar) to log it under **Done today** and move on. If your reply asked Alex for updated numbers, Task's local **Sent Items** scan automatically adds that follow-up to **Waiting on**.
-
-> **Does Task change anything in Outlook?** **No — read-only by default.** Keeping, snoozing, completing, or dismissing a task only updates Task's local database; Task never sends, replies to, edits, moves, or deletes emails. The only optional Outlook write is **"Mark email as read in Outlook"** when you triage or act on a task, which is **off by default** and opt-in under **Settings → Mail**.
-
-### 1. Focus on one thing — with Today's plan beside it
-**Now** pairs your current hero task on the left — with a live in-memory Outlook email preview (plus an optional 1–2 sentence local Qwen **AI summary**, never stored on disk), **Launch in Focus**, **Done**, **Done for now**, **Tomorrow** & **Not for me**, crisp utility icon actions, a quiet daily **Copilot check-in banner**, and **Done today** + **Wrap up** underneath — with **Today's plan** (shaded calendar meetings, drag-to-reorder task slots, and Won't-fit) on the right.
+**Now** puts one task on the left (ranked by due date, chased threads, and contact priority) beside **Today's plan** on the right (Outlook meetings and draggable task slots). Live email previews stay in memory and are never written to disk. Click **Done for now**, **Tomorrow**, or any row in **Today's plan** to switch tasks anytime.
 
 ![Task Now screen in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=8c1f3b5)
 
-### 2. Triage
-Open **Triage** from the sidebar (with a live count badge) or from the cobalt banner on **Now**. Sort Outlook email asks one at a time beside a live preview — **Keep**, **Tomorrow**, **Done**, **Dismiss** (drop once without changing learning), or **Not for me** (drop & teach Task to skip similar asks without muting future emails on the thread) — with chased items first and a **Refresh** button (`F5`).
+### Triage
+
+New asks from Outlook appear one at a time beside a live preview. Choose **Keep**, **Tomorrow**, **Done**, **Dismiss** (drop once), or **Not for me** (drop and teach the local filter to skip similar asks without muting future mail on the thread).
 
 ![Task Triage screen in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=8c1f3b5)
 
-### 3. All tasks, Waiting on & Contacts
-- **All tasks** shows both active and snoozed tasks, color-codes urgency (red/amber left bars) and closed state (emerald **Done**, muted rose **Dropped** / **Not for me**), puts your clickable **Category** pill right in the top header (which local Qwen learns to auto-assign from your past examples), supports **Fold into…** to merge duplicate/sub-tasks with Undo, an **Asked again** filter chip, and a vertical-rail timeline.
-- **Waiting on** scans **Sent Items** to track things you asked others for, with live sent-email previews and **Still waiting** nudges.
-- **Contacts** organizes people by email domain / Outlook GAL team or topic in both a compact **List** view (with personal memos and cobalt open-task pills) and a zoomable top-to-bottom **Org Chart Map**.
+### All tasks, Waiting on, Contacts & This week
 
-![Task All tasks split view in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=8c1f3b5)
+- **All tasks** lists active and snoozed tasks with urgency bars, clickable header categories (learned locally by Qwen3-4B), **Fold into…** to merge duplicates, and a timeline.
+- **Waiting on** reads **Sent Items** to track replies you asked other people for.
+- **Contacts** groups people by email domain or Outlook team in a list view (with personal memos) and a zoomable org chart.
+- **This week** shows finished tasks, slipped items, and people you owe. Quick capture works anywhere with `Ctrl+Alt+Space`, `Ctrl+Alt+V`, or the post-meeting popup (with optional local Whisper voice-to-text).
 
-![Task Waiting on view in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=8c1f3b5)
+![Task All tasks view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=8c1f3b5)
 
-![Task Contacts view in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=8c1f3b5)
+![Task Waiting on view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=8c1f3b5)
 
-### 4. This week & two-second capture
-- **This week** centers the displayed week between `<` and `>` navigation arrows, with emerald Done checkmarks, Slipped & Owed columns, and every task clickable.
-- **Quick capture anywhere:** `Ctrl+Alt+Space` to type a task, `Ctrl+Alt+V` from clipboard, and a post-meeting popup with optional local Whisper voice-to-text.
+![Task Contacts view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=8c1f3b5)
 
-![Task This week view in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=8c1f3b5)
+![Task This week view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=8c1f3b5)
 
-### 5. Ask Copilot (optional, manual clipboard bridge)
-Because Teams chats and meeting transcripts aren't available through local Outlook COM, **Ask Copilot** offers an optional manual bridge in the sidebar: pick a date, click **1. Copy prompt**, paste it yourself into your own Microsoft 365 Copilot window (it also asks for each person's email so Task can link them in Contacts), then click **2. Paste reply** to review proposed tasks one by one (`1 / N`). Task never connects to Copilot or Microsoft Graph — you choose if and when to use your organization's Copilot, separate from Task's 100% local email scanning.
+### Ask Copilot (optional, manual clipboard bridge)
 
-![Task Ask Copilot review card in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5)
+Teams chats and meeting transcripts are not exposed through local Outlook COM. **Ask Copilot** lets you copy a prompt, paste it yourself into your organization's Microsoft 365 Copilot window, and paste the reply back to review proposed tasks one by one. Task never connects to Copilot or Microsoft Graph.
 
----
+![Task Ask Copilot review card](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5)
 
-## Companion App 2: Focus — Keep every window, web page, and email for one task together
+## Focus
 
-Group native Windows apps, browser tabs, and Outlook emails for one project into a single named **focus view**. Switch views and Focus hides the other projects' windows and suspends their web tabs; close a tab or quit Focus and every app returns to your desktop untouched.
+Focus groups native Windows apps, browser tabs, and Outlook emails for one project into a named view. Switching views hides the other projects' windows and suspends their web tabs. Closing a tab or quitting Focus returns every app to your desktop untouched.
 
-### 1. One view per project — with split panes and Outlook beside your work
-Put a spreadsheet, Word doc, browser tabs, and the project's Outlook email panel into one view, then split side-by-side or top-to-bottom whenever you need to compare things. Park finished views without losing their tabs or split layout.
+### Split panes & tabs
 
-![Focus split-pane view in light mode](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b6906ca)
+Keep a spreadsheet, document, browser tabs, and Outlook emails in one view, split side-by-side or top-to-bottom. Park finished views to store their layout out of your active list.
 
-### 2. Drag windows in, and stay in flow with the slim Task bar
-Drag any open window by its title bar to drop it onto a view (or **+ New view**). Press `Ctrl+T` for a new web tab inside the view, or `Ctrl+W` to return a window tab to your desktop without closing the app. When paired with Task, a slim bar at the top shows your running task, timer, and **Done** / **Snooze** / **Note** actions.
+![Focus split-pane view](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b6906ca)
 
-![Focus workspace in light mode with Task bar](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b6906ca)
+### Drag windows in & inline Task controls
 
-### 3. Switch projects in a second
-- **`Ctrl+Alt+Space`** opens the **Quick switcher** (customizable in Settings).
-- **`Alt+Q`** opens the **All Views overview**.
-- **`Alt+\``** cycles recent views, **`Ctrl+Alt+1…9`** jumps directly, and the optional **floating switcher pill** puts views and your running Task timer one click away.
+Drag any open window by its title bar onto a view (or **+ New view**). Press `Ctrl+T` for a web tab or `Ctrl+W` to release a window back to the desktop without closing the app. When paired with Task, the top bar shows your active task timer with **Done**, **Snooze**, and **Note**.
 
-![Focus Quick switcher and floating pill in light mode](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b6906ca)
+![Focus workspace with Task bar](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b6906ca)
 
-### 4. Hands off games and full-screen apps
-Focus never touches full-screen apps or anything on your **Hands off** list (such as games and anti-cheat software) — never inspecting their process, watching them, or drawing over them.
+### Fast switching & Hands off
 
-![Focus Settings with Hands off exclusions in light mode](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b6906ca)
+Switch views with `Ctrl+Alt+Space`, open the overview with `Alt+Q`, cycle recent views with `Alt+\``, or jump directly with `Ctrl+Alt+1…9`. Focus ignores full-screen apps and anything on your **Hands off** list (games, anti-cheat software) without inspecting or drawing over them.
 
----
+![Focus Quick switcher](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b6906ca)
 
-## Privacy & Requirements (IT & Security overview)
+![Focus Settings Hands off](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b6906ca)
 
-- **Local desktop Outlook COM (read-only by default):** Task never connects to Microsoft 365 cloud servers, never uses Microsoft Graph or Entra/Azure app registrations, and never asks for passwords or OAuth tokens. It talks to the Classic Outlook desktop app already open on your PC via standard Windows COM Automation. Actions in Task never send, edit, move, or delete emails; the only optional write is **"Mark email as read in Outlook"** on triage/action, which is **off by default** in **Settings → Mail**.
-- **100% on-device AI & local storage:** Task runs Qwen3-4B (for email ask detection, optional live summaries, and category suggestions) and optional Whisper directly on your laptop's CPU/RAM (staying paused on battery until plugged in or you click *Read now*). Email bodies are never saved to disk — live previews stay strictly in memory. No accounts, cloud sync, analytics, or crash uploads.
-- **Separate optional Ask Copilot flow (manual copy/paste):** Task itself never sends data to Copilot or any cloud AI. If you choose to use **Ask Copilot**, you manually copy a prompt into your own Microsoft 365 Copilot window and paste the reply back; any data you paste into Microsoft 365 Copilot is handled under your own organization's M365 tenant policy.
-- **Minimal, verifiable network traffic:** Only user-triggered model downloads and GitHub Releases update checks (fixed URLs, SHA-256 verified). Windows 10/11 (64-bit), no admin rights required, MIT open source ([raskinbobbies/task-app](https://github.com/raskinbobbies/task-app) · [raskinbobbies/focus-app](https://github.com/raskinbobbies/focus-app)).
+## Privacy & requirements
+
+- **Local Outlook COM (read-only by default):** Task connects to the Classic Outlook desktop app already open on your PC via Windows COM Automation. No Microsoft Graph, Entra app registration, passwords, or OAuth tokens.
+- **On-device AI & local storage:** Qwen3-4B and optional Whisper run on your laptop's CPU/RAM (paused on battery unless you click *Read now*). Email bodies stay in memory and are never saved to disk. No accounts, telemetry, or crash uploads.
+- **Manual Ask Copilot:** Task never sends data to Copilot. Anything you choose to paste into Microsoft 365 Copilot is governed by your own organization's M365 policy.
+- **Network & system:** Only user-triggered model downloads and GitHub Releases update checks (fixed URLs, SHA-256 verified). Requires Windows 10/11 (64-bit), no admin rights. MIT open source ([task-app](https://github.com/raskinbobbies/task-app) · [focus-app](https://github.com/raskinbobbies/focus-app)).
