@@ -34,7 +34,8 @@ function Install-TaskAndFocus {
     }
 
     function Get-LatestRelease([string]$repo) {
-        $releases = @(Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=30" -Headers $headers)
+        $raw = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=30" -Headers $headers
+        $releases = if ($raw -is [System.Array]) { $raw } elseif ($null -ne $raw) { @($raw) } else { @() }
         $best = $null
         $bestKey = $null
         foreach ($r in $releases) {
