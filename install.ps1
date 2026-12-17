@@ -60,57 +60,101 @@ function Install-TaskAndFocus {
         return @{ Path = $dest; Name = $asset.name }
     }
 
+    function Get-NormalizedVersion([string]$v) {
+        if (-not $v) { return $null }
+        $clean = ($v -split '\+')[0].Trim()
+        if ($clean -and -not $clean.StartsWith('v', [System.StringComparison]::OrdinalIgnoreCase)) {
+            $clean = 'v' + $clean
+        }
+        return $clean.ToLowerInvariant()
+    }
+
+    function Get-InstalledVersion([string]$exePath, [string]$versionFile) {
+        if (Test-Path $exePath) {
+            try {
+                $pv = (Get-Item $exePath).VersionInfo.ProductVersion
+                $norm = Get-NormalizedVersion $pv
+                if ($norm -and $norm -ne 'v0.1.0' -and $norm -ne 'v1.0.0') { return $norm }
+            } catch { }
+        }
+        if ($versionFile -and (Test-Path $versionFile)) {
+            try {
+                return Get-NormalizedVersion (Get-Content -Path $versionFile -Raw)
+            } catch { }
+        }
+        return $null
+    }
+
     try {
+        $force = ($env:TASK_FOCUS_FORCE -eq '1')
+
         if ($App -in @('Both', 'Task')) {
             Write-Host ''
-            Write-Host '==> Installing Task...' -ForegroundColor Cyan
+            Write-Host '==> Checking Task...' -ForegroundColor Cyan
             $rel = Get-LatestRelease 'raskinbobbies/task-app'
-            $exe = Download-Asset $rel 'TaskSetup-*.exe' $tempDir
-            $sums = Download-Asset $rel 'SHA256SUMS.txt' $tempDir
-            Assert-Sha256 $exe.Path $exe.Name $sums.Path
+            $taskExe = Join-Path $env:LOCALAPPDATA 'Programs\Task\Task.exe'
+            $installed = Get-InstalledVersion $taskExe $null
+            $latest = Get-NormalizedVersion $rel.tag_name
 
-            Write-Host '  Running silent per-user installer...'
-            $proc = Start-Process -FilePath $exe.Path -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS' -PassThru
-            $proc.WaitForExit()
-            if ($proc.ExitCode -ne 0) {
-                throw "Task installer exited with code $($proc.ExitCode)."
+            if (-not $force -and $installed -and $installed -eq $latest) {
+                Write-Host "  Task $($rel.tag_name) is already installed (skipping download)." -ForegroundColor Green
+            } else {
+                $exe = Download-Asset $rel 'TaskSetup-*.exe' $tempDir
+                $sums = Download-Asset $rel 'SHA256SUMS.txt' $tempDir
+                Assert-Sha256 $exe.Path $exe.Name $sums.Path
+
+                Write-Host '  Running silent per-user installer...'
+                $proc = Start-Process -FilePath $exe.Path -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS' -PassThru
+                $proc.WaitForExit()
+                if ($proc.ExitCode -ne 0) {
+                    throw "Task installer exited with code $($proc.ExitCode)."
+                }
+                Write-Host "  Task $($rel.tag_name) installed." -ForegroundColor Green
             }
-            Write-Host "  Task $($rel.tag_name) installed." -ForegroundColor Green
         }
 
         if ($App -in @('Both', 'Focus')) {
             Write-Host ''
-            Write-Host '==> Installing Focus...' -ForegroundColor Cyan
+            Write-Host '==> Checking Focus...' -ForegroundColor Cyan
             $rel = Get-LatestRelease 'raskinbobbies/focus-app'
-            $zip = Download-Asset $rel 'Focus-win-x64.zip' $tempDir
-            $sums = Download-Asset $rel 'SHA256SUMS.txt' $tempDir
-            Assert-Sha256 $zip.Path $zip.Name $sums.Path
-
-            $stageDir = Join-Path $tempDir 'focus-stage'
-            Expand-Archive -Path $zip.Path -DestinationPath $stageDir -Force
-
-            # Stop running Focus processes cleanly so binaries can be replaced.
-            foreach ($procName in @('Focus', 'FocusHelper')) {
-                Get-Process -Name $procName -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-            }
-            Start-Sleep -Milliseconds 400
-
             $installDir = Join-Path $env:LOCALAPPDATA 'Programs\Focus'
-            New-Item -ItemType Directory -Path $installDir -Force | Out-Null
-            Copy-Item -Path (Join-Path $stageDir '*') -Destination $installDir -Recurse -Force
-
             $focusExe = Join-Path $installDir 'Focus.exe'
-            if (Test-Path $focusExe) {
-                $startMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
-                $lnkPath = Join-Path $startMenuDir 'Focus.lnk'
-                $ws = New-Object -ComObject WScript.Shell
-                $sc = $ws.CreateShortcut($lnkPath)
-                $sc.TargetPath = $focusExe
-                $sc.WorkingDirectory = $installDir
-                $sc.Description = 'Focus - workspace companion for Windows'
-                $sc.Save()
+            $verFile = Join-Path $installDir '.version'
+            $installed = Get-InstalledVersion $focusExe $verFile
+            $latest = Get-NormalizedVersion $rel.tag_name
+
+            if (-not $force -and $installed -and $installed -eq $latest) {
+                Write-Host "  Focus $($rel.tag_name) is already installed (skipping download)." -ForegroundColor Green
+            } else {
+                $zip = Download-Asset $rel 'Focus-win-x64.zip' $tempDir
+                $sums = Download-Asset $rel 'SHA256SUMS.txt' $tempDir
+                Assert-Sha256 $zip.Path $zip.Name $sums.Path
+
+                $stageDir = Join-Path $tempDir 'focus-stage'
+                Expand-Archive -Path $zip.Path -DestinationPath $stageDir -Force
+
+                # Stop running Focus processes cleanly so binaries can be replaced.
+                foreach ($procName in @('Focus', 'FocusHelper')) {
+                    Get-Process -Name $procName -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+                }
+                Start-Sleep -Milliseconds 400
+
+                New-Item -ItemType Directory -Path $installDir -Force | Out-Null
+                Copy-Item -Path (Join-Path $stageDir '*') -Destination $installDir -Recurse -Force
+                Set-Content -Path $verFile -Value $rel.tag_name -Encoding Ascii -NoNewline
+
+                if (Test-Path $focusExe) {
+                    $startMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
+                    $lnkPath = Join-Path $startMenuDir 'Focus.lnk'
+                    $ws = New-Object -ComObject WScript.Shell
+                    $sc = $ws.CreateShortcut($lnkPath)
+                    $sc.TargetPath = $focusExe
+                    $sc.WorkingDirectory = $installDir
+                    $sc.Description = 'Focus - workspace companion for Windows'
+                    $sc.Save()
+                }
+                Write-Host "  Focus $($rel.tag_name) installed to $installDir (Start Menu shortcut created)." -ForegroundColor Green
             }
-            Write-Host "  Focus $($rel.tag_name) installed to $installDir (Start Menu shortcut created)." -ForegroundColor Green
         }
 
         Write-Host ''
