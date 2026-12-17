@@ -110,7 +110,7 @@ Drag any open window by its title bar onto a view (or **+ New view**). Press `Ct
 
 ### Fast switching & Hands off
 
-Switch views with `Ctrl+Alt+Space`, open the overview with `Alt+Q`, cycle recent views with `Alt+\``, or jump directly with `Ctrl+Alt+1…9`. Focus ignores full-screen apps and anything on your **Hands off** list (games, anti-cheat software) without inspecting or drawing over them.
+Switch views with `Ctrl+Alt+K`, open the overview with `Alt+Q`, cycle recent views with `Alt+\``, or jump directly with `Ctrl+Alt+1…9`. Focus ignores full-screen apps and anything on your **Hands off** list (games, anti-cheat software) without inspecting or drawing over them.
 
 ![Focus Quick switcher](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b6906ca)
 
