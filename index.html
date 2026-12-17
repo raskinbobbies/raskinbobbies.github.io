@@ -122,6 +122,84 @@
       margin-bottom: 20px;
       border-color: var(--accent);
     }
+    .quick-install {
+      margin-bottom: 20px;
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+    .qi-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .qi-tabs {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .qi-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .qi-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .qi-cmd-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .qi-cmd {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: #18181b;
+      color: #f4f4f5;
+      font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 13.5px;
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+      display: flex;
+      align-items: center;
+    }
+    .qi-copy {
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+    .qi-copy:hover {
+      background: var(--accent-hover);
+    }
+    .qi-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -349,6 +427,25 @@
       <h1>Task &amp; Focus</h1>
       <p class="lead">Two calm, local-first Windows companion apps built for work laptops. Triage email asks one at a time in <strong>Task</strong>, then open that task's apps, tabs, and emails together in <strong>Focus</strong> — nothing ever leaves your PC.</p>
     </header>
+
+    <article class="card quick-install" id="card-quick-install" aria-label="One-line PowerShell install">
+      <div class="qi-head">
+        <div>
+          <h2>Quick install (1 line in PowerShell)</h2>
+        </div>
+        <div class="qi-tabs" role="tablist" aria-label="Choose what to install">
+          <button type="button" class="qi-tab" role="tab" aria-selected="true" data-qi-cmd="irm https://raskinbobbies.github.io/install.ps1 | iex">Task + Focus</button>
+          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-task.ps1 | iex">Task only</button>
+          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-focus.ps1 | iex">Focus only</button>
+        </div>
+      </div>
+      <p class="desc"><strong>Want to skip downloading zips and clicking through installers?</strong> Press <code>Win + X</code> &rarr; <strong>Terminal</strong> (or <strong>PowerShell</strong>), paste the line below, and press Enter. It downloads the latest release from GitHub, verifies <code>SHA256SUMS.txt</code>, and installs silently per-user (no admin rights needed). Prefer manual downloads? Use the cards right below.</p>
+      <div class="qi-cmd-row">
+        <pre class="qi-cmd" id="qi-cmd">irm https://raskinbobbies.github.io/install.ps1 | iex</pre>
+        <button type="button" class="qi-copy" id="qi-copy">Copy</button>
+      </div>
+      <p class="qi-note">Once installed, both apps update in-app via <strong>Settings &rarr; Updates</strong>. <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
+    </article>
 
     <article class="card bundle" id="card-bundle">
       <div class="card-head">
@@ -684,6 +781,39 @@
     }
 
     apps.forEach(hydrate);
+
+    // Quick-install PowerShell switcher & Copy button
+    const qiCmd = document.getElementById("qi-cmd");
+    const qiCopy = document.getElementById("qi-copy");
+    const qiTabs = Array.from(document.querySelectorAll(".qi-tab"));
+    let copyTimer = null;
+
+    qiTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        qiTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        qiCmd.textContent = tab.dataset.qiCmd;
+        qiCopy.textContent = "Copy";
+      });
+    });
+
+    qiCopy.addEventListener("click", async () => {
+      const text = qiCmd.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      qiCopy.textContent = "Copied!";
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { qiCopy.textContent = "Copy"; }, 1800);
+    });
   </script>
 </body>
 </html>

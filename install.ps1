@@ -1,0 +1,126 @@
+﻿# Task & Focus — One-line Windows installer (per-user, no admin required)
+# Usage:
+#   Both (default): irm https://raskinbobbies.github.io/install.ps1 | iex
+#   Task only:      irm https://raskinbobbies.github.io/install-task.ps1 | iex
+#   Focus only:     irm https://raskinbobbies.github.io/install-focus.ps1 | iex
+#
+# Verifies every download against the release's SHA256SUMS.txt before running or extracting.
+
+function Install-TaskAndFocus {
+    [CmdletBinding()]
+    param(
+        [ValidateSet('Both', 'Task', 'Focus')]
+        [string]$App = 'Both'
+    )
+
+    $ErrorActionPreference = 'Stop'
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+    $headers = @{ 'User-Agent' = 'TaskFocusInstaller' }
+    $tempDir = Join-Path $env:TEMP ('TaskFocusInstall-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
+
+    function Get-LatestRelease([string]$repo) {
+        $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=1" -Headers $headers
+        if (-not $releases -or $releases.Count -eq 0) {
+            throw "No releases found for $repo."
+        }
+        return $releases[0]
+    }
+
+    function Assert-Sha256([string]$filePath, [string]$fileName, [string]$sumsPath) {
+        $expected = $null
+        foreach ($line in (Get-Content -Path $sumsPath)) {
+            if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(.+?)\s*$') {
+                $name = [System.IO.Path]::GetFileName($Matches[2].Trim())
+                if ($name -ieq $fileName) {
+                    $expected = $Matches[1].ToLowerInvariant()
+                    break
+                }
+            }
+        }
+        if (-not $expected) {
+            throw "SHA256SUMS.txt did not contain an entry for $fileName."
+        }
+        $actual = (Get-FileHash -Path $filePath -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($actual -ne $expected) {
+            throw "SHA-256 mismatch for $fileName (expected $expected, got $actual). Aborting."
+        }
+        Write-Host "  Verified SHA-256 for $fileName" -ForegroundColor Green
+    }
+
+    function Download-Asset($release, [string]$pattern, [string]$destDir) {
+        $asset = $release.assets | Where-Object { $_.name -like $pattern } | Select-Object -First 1
+        if (-not $asset) {
+            throw "Could not find asset matching '$pattern' in release $($release.tag_name)."
+        }
+        $dest = Join-Path $destDir $asset.name
+        Write-Host "  Downloading $($asset.name) ($($release.tag_name))..."
+        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $dest -Headers $headers -UseBasicParsing
+        return @{ Path = $dest; Name = $asset.name }
+    }
+
+    try {
+        if ($App -in @('Both', 'Task')) {
+            Write-Host ''
+            Write-Host '==> Installing Task...' -ForegroundColor Cyan
+            $rel = Get-LatestRelease 'raskinbobbies/task-app'
+            $exe = Download-Asset $rel 'TaskSetup-*.exe' $tempDir
+            $sums = Download-Asset $rel 'SHA256SUMS.txt' $tempDir
+            Assert-Sha256 $exe.Path $exe.Name $sums.Path
+
+            Write-Host '  Running silent per-user installer...'
+            $proc = Start-Process -FilePath $exe.Path -ArgumentList '/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS' -Wait -PassThru
+            if ($proc.ExitCode -ne 0) {
+                throw "Task installer exited with code $($proc.ExitCode)."
+            }
+            Write-Host "  Task $($rel.tag_name) installed." -ForegroundColor Green
+        }
+
+        if ($App -in @('Both', 'Focus')) {
+            Write-Host ''
+            Write-Host '==> Installing Focus...' -ForegroundColor Cyan
+            $rel = Get-LatestRelease 'raskinbobbies/focus-app'
+            $zip = Download-Asset $rel 'Focus-win-x64.zip' $tempDir
+            $sums = Download-Asset $rel 'SHA256SUMS.txt' $tempDir
+            Assert-Sha256 $zip.Path $zip.Name $sums.Path
+
+            $stageDir = Join-Path $tempDir 'focus-stage'
+            Expand-Archive -Path $zip.Path -DestinationPath $stageDir -Force
+
+            # Stop running Focus processes cleanly so binaries can be replaced.
+            foreach ($procName in @('Focus', 'FocusHelper')) {
+                Get-Process -Name $procName -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            }
+            Start-Sleep -Milliseconds 400
+
+            $installDir = Join-Path $env:LOCALAPPDATA 'Programs\Focus'
+            New-Item -ItemType Directory -Path $installDir -Force | Out-Null
+            Copy-Item -Path (Join-Path $stageDir '*') -Destination $installDir -Recurse -Force
+
+            $focusExe = Join-Path $installDir 'Focus.exe'
+            if (Test-Path $focusExe) {
+                $startMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
+                $lnkPath = Join-Path $startMenuDir 'Focus.lnk'
+                $ws = New-Object -ComObject WScript.Shell
+                $sc = $ws.CreateShortcut($lnkPath)
+                $sc.TargetPath = $focusExe
+                $sc.WorkingDirectory = $installDir
+                $sc.Description = 'Focus — workspace companion for Windows'
+                $sc.Save()
+            }
+            Write-Host "  Focus $($rel.tag_name) installed to $installDir (Start Menu shortcut created)." -ForegroundColor Green
+        }
+
+        Write-Host ''
+        Write-Host 'All done! Future updates happen inside each app (Settings -> Updates).' -ForegroundColor Green
+    }
+    finally {
+        Remove-Item -Path $tempDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+if (-not $env:TASK_FOCUS_SKIP_AUTO_RUN) {
+    $appArg = if ($env:TASK_FOCUS_INSTALL_APP) { $env:TASK_FOCUS_INSTALL_APP } else { 'Both' }
+    Install-TaskAndFocus -App $appArg
+}
