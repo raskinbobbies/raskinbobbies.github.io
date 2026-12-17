@@ -20,12 +20,35 @@ function Install-TaskAndFocus {
     $tempDir = Join-Path $env:TEMP ('TaskFocusInstall-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
 
+    function Get-SemVerSortKey([string]$tag) {
+        if (-not $tag) { return $null }
+        $t = $tag.Trim()
+        if ($t.StartsWith('v', [System.StringComparison]::OrdinalIgnoreCase)) { $t = $t.Substring(1) }
+        if ($t -notmatch '^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$') { return $null }
+        $maj = [int]$Matches[1]; $min = [int]$Matches[2]; $pat = [int]$Matches[3]
+        $pre = $Matches[4]
+        $isStable = if ($pre) { 0 } else { 1 }
+        $preNum = 0
+        if ($pre -and $pre -match '(\d+)$') { $preNum = [int]$Matches[1] }
+        return ('{0:D6}.{1:D6}.{2:D6}.{3}.{4:D6}' -f $maj, $min, $pat, $isStable, $preNum)
+    }
+
     function Get-LatestRelease([string]$repo) {
-        $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=1" -Headers $headers
-        if (-not $releases -or $releases.Count -eq 0) {
-            throw "No releases found for $repo."
+        $releases = @(Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=30" -Headers $headers)
+        $best = $null
+        $bestKey = $null
+        foreach ($r in $releases) {
+            if ($r.draft) { continue }
+            $key = Get-SemVerSortKey $r.tag_name
+            if ($key -and (-not $bestKey -or $key -gt $bestKey)) {
+                $best = $r
+                $bestKey = $key
+            }
         }
-        return $releases[0]
+        if (-not $best) {
+            throw "No valid releases found for $repo."
+        }
+        return $best
     }
 
     function Assert-Sha256([string]$filePath, [string]$fileName, [string]$sumsPath) {
