@@ -4,8 +4,17 @@ Two local-first Windows apps for work laptops. **Task** pulls email asks out of 
 
 *(Web download page: [raskinbobbies.github.io](https://raskinbobbies.github.io/). This README has the same install commands and videos for work laptops where `*.github.io` is blocked.)*
 
-[![Watch the Task & Focus workflow video](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-combined-poster.png)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-combined.mp4)
-[Watch Task & Focus together (25s MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-combined.mp4) · [Task only (20s MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-standalone.mp4) · [Focus only (30s MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/focus-standalone.mp4)
+### Task (20s)
+
+https://github.com/user-attachments/assets/56a8821d-0f6d-45ff-8ab4-a9057ba10c95
+
+### Focus (30s)
+
+https://github.com/user-attachments/assets/a5feb60c-cb44-4bb9-8b58-15ea27d464a9
+
+### Task + Focus (25s)
+
+https://github.com/user-attachments/assets/6372b60c-0fd6-44a1-9aea-bdd71979c0af
 
 ## Install (PowerShell, no admin rights)
 
