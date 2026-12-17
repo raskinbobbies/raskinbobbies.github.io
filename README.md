@@ -47,6 +47,12 @@ Both apps work great standalone. Turn on the optional local bridge in **Settings
 2. **Press Launch in Focus → Focus opens:** Launching a task opens (or creates) its workspace in Focus with the email ready as a tab, plus a slim Task bar leading with a bold timer badge and **Done**, **Snooze**, **Note**, or **Keep going**.
 3. **Stay in flow all day:** Right-click any tab or email in Focus to **Make this a task**, let Task's local AI **Suggest name** for views, and keep light/dark theme in sync automatically.
 
+### See Task & Focus in action (16-second ads)
+
+| 01 · From inbox noise to one calm workspace | 02 · Built for work laptops. Local by design. |
+| --- | --- |
+| [![Ad 1: From inbox noise to one calm workspace](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-workflow.png)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-workflow.mp4)<br>[▶ Watch 16s ad (MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-workflow.mp4) | [![Ad 2: Built for work laptops. Local by design.](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-work-laptop.png)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-work-laptop.mp4)<br>[▶ Watch 16s ad (MP4)](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-ad-work-laptop.mp4) |
+
 Full setup and bridge details: [Using Focus and Task together →](https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md)
 
 ---
