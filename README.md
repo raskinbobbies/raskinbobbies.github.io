@@ -61,60 +61,61 @@ Actions in Task do not change your Outlook inbox by default. Task never sends, e
 
 ### Now & Today's plan
 
-**Now** puts one task on the left (ranked by due date, chased threads, and contact priority) beside **Today's plan** on the right (Outlook meetings and draggable task slots). Live email previews stay in memory and are never written to disk. Click **Done for now**, **Tomorrow**, or any row in **Today's plan** to switch tasks anytime.
+**Now** puts one task on the left (ranked by due date, chased threads, and contact priority) beside **Today's plan** on the right (Outlook meetings and draggable task slots). Live email previews stay in memory with an on-demand **Summarize** button powered by local Qwen3-4B. Use **Done ▾** (`Done`, `Pause & pick up later…`, `Tomorrow`), **Dismiss**, or any row in **Today's plan** to move through your day. Source pills (`Outlook`, `Teams`, `Meeting`, `Note`, `Voice`, `Screen`, `Copilot`) show where each task came from.
 
-![Task Now screen in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=8c1f3b5)
+![Task Now screen in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9)
 
 ### Triage
 
-New asks from Outlook appear one at a time beside a live preview. Choose **Keep**, **Tomorrow**, **Done**, **Dismiss** (drop once), or **Not for me** (drop and teach the local filter to skip similar asks without muting future mail on the thread).
+New asks from Outlook appear one at a time beside a live preview, with `1 of N` and **↻** inside the card header. Choose **Keep**, **Tomorrow**, **Done**, or **Dismiss** (`K / S / D / N`, `F5` to refresh).
 
-![Task Triage screen in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=8c1f3b5)
+![Task Triage screen in light mode](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9)
 
 ### All tasks, Waiting on, Contacts & This week
 
-- **All tasks** lists active and snoozed tasks with urgency bars, clickable header categories (learned locally by Qwen3-4B), **Fold into…** to merge duplicates, and a timeline.
+- **All tasks** lists active and snoozed tasks with full unwrapped titles, source labels, urgency bars, clickable header categories (with inline **+ New category…** and local Qwen3-4B auto-tagging), **Fold into…** to merge duplicates, a unified action bar, and inline **Edit** for your timeline notes.
 - **Waiting on** reads **Sent Items** to track replies you asked other people for.
-- **Contacts** groups people by email domain or Outlook team in a list view (with personal memos) and a zoomable org chart.
-- **This week** shows finished tasks, slipped items, and people you owe. Quick capture works anywhere with `Ctrl+Alt+Space`, `Ctrl+Alt+V`, or the post-meeting popup (with optional local Whisper voice-to-text).
+- **Contacts** groups people by email domain or Outlook team in a list view (with personal memos and priority tiers) and a zoomable org chart.
+- **This week** shows finished tasks, slipped items, and people you owe.
+- **Quick capture & Your work:** Capture anywhere with `Ctrl+Alt+Space` (with local Whisper hold-`Space` voice-to-text), **Smart Clipboard Capture (`Ctrl+Alt+V`)** using local Qwen3-4B to extract a clean title + due date + requester while saving the full pasted text in notes, `Win+Shift+A` screen-region OCR, or the post-meeting popup. Under **Settings → You**, set **My role**, **Usually mine**, and **Usually not mine** chips (or click **Draft from my recent emails**) to guide local Qwen3-4B.
 
-![Task All tasks view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=8c1f3b5)
+![Task All tasks view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9)
 
-![Task Waiting on view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=8c1f3b5)
+![Task Waiting on view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9)
 
-![Task Contacts view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=8c1f3b5)
+![Task Contacts view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9)
 
-![Task This week view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=8c1f3b5)
+![Task This week view](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9)
 
 ### Ask Copilot (optional, manual clipboard bridge)
 
-Teams chats and meeting transcripts are not exposed through local Outlook COM. **Ask Copilot** lets you copy a prompt, paste it yourself into your organization's Microsoft 365 Copilot window, and paste the reply back to review proposed tasks one by one. Task never connects to Copilot or Microsoft Graph.
+Teams chats and meeting transcripts are not exposed through local Outlook COM. **Ask Copilot** lets you copy a prompt, paste it yourself into your organization's Microsoft 365 Copilot window, and paste the reply back (or click **Paste reply →** on **Now** to jump straight into review) to **Keep**, mark **Done**, or **Dismiss** proposed tasks one by one. Task never connects to Copilot or Microsoft Graph.
 
-![Task Ask Copilot review card](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5)
+![Task Ask Copilot review card](https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9)
 
 ## Focus
 
 Focus groups native Windows apps, browser tabs, and Outlook emails for one project into a named view. Switching views hides the other projects' windows and suspends their web tabs. Closing a tab or quitting Focus returns every app to your desktop untouched.
 
-### Split panes & tabs
+### Split panes, tabs & compact email popups
 
-Keep a spreadsheet, document, browser tabs, and Outlook emails in one view, split side-by-side or top-to-bottom. Park finished views to store their layout out of your active list.
+Keep a spreadsheet, document, and browser tabs in one view, split side-by-side or top-to-bottom. Project emails from Classic Outlook sit as compact icon tabs on the right side of the top bar (hover for the full subject, click to toggle a floating popup, or right-click **Dock in view**). Park finished views to store their layout out of your active list, or use **Close view and windows** to close a view and its apps cleanly (keeping Save prompts safe).
 
-![Focus split-pane view](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b6906ca)
+![Focus split-pane view](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77)
 
 ### Drag windows in & inline Task controls
 
-Drag any open window by its title bar onto a view (or **+ New view**). Press `Ctrl+T` for a web tab or `Ctrl+W` to release a window back to the desktop without closing the app. When paired with Task, the top bar shows your active task timer with **Done**, **Snooze**, and **Note**.
+Drag any open window by its title bar onto a view (or **+ New view**). Press `Ctrl+T` for a web tab or `Ctrl+W` (or **Pop out**) to release a window back to the desktop without closing the app. When paired with Task, the top bar shows your active task timer with **Done**, **Snooze**, and **Note** inline.
 
-![Focus workspace with Task bar](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b6906ca)
+![Focus workspace with Task bar](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77)
 
 ### Fast switching & Hands off
 
 Switch views with `Ctrl+Alt+K`, open the overview with `Alt+Q`, cycle recent views with `Alt+\``, or jump directly with `Ctrl+Alt+1…9`. Focus ignores full-screen apps and anything on your **Hands off** list (games, anti-cheat software) without inspecting or drawing over them.
 
-![Focus Quick switcher](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b6906ca)
+![Focus Quick switcher](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77)
 
-![Focus Settings Hands off](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b6906ca)
+![Focus Settings Hands off](https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77)
 
 ## Privacy & requirements
 

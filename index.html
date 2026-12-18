@@ -567,7 +567,7 @@
         <div class="card card-compact">
           <span class="step-num">1</span>
           <h3>Triage in Task</h3>
-          <p class="desc">New asks from Classic Outlook appear one at a time beside a live preview. Pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, <strong>Dismiss</strong>, or <strong>Not for me</strong>.</p>
+          <p class="desc">New asks from Classic Outlook appear one at a time beside a live preview. Pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong>.</p>
         </div>
         <div class="card card-compact">
           <span class="step-num">2</span>
@@ -594,66 +594,67 @@
           <h3>End-to-end example</h3>
           <ul>
             <li><strong>1. Email arrives in Outlook:</strong> Alex sends <em>"Can you review the Q3 budget draft and send feedback by Thursday?"</em> Task reads it locally through Classic Outlook COM. The on-device <strong>Qwen3-4B</strong> model classifies it as a direct ask (skipping FYIs, newsletters, and automated alerts) and adds the title, requester, and due date to <strong>Triage</strong>.</li>
-            <li><strong>2. Triage:</strong> Open <strong>Triage</strong>, check <em>"Review Q3 budget draft"</em> beside the live email preview, and pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, <strong>Dismiss</strong>, or <strong>Not for me</strong> (which trains Task locally to skip similar asks).</li>
-            <li><strong>3. Work in Now:</strong> Task picks one current task for <strong>Now</strong> based on due dates, chased threads, and your Contact priority (<code>Top</code>, <code>High</code>, <code>Normal</code>, <code>Low</code>). Switch anytime via <strong>Done for now</strong>, <strong>Tomorrow</strong>, <strong>Today's plan</strong>, or <strong>All tasks</strong>. Open the email or click <strong>Launch in Focus</strong> to open the project's files and tabs beside it.</li>
+            <li><strong>2. Triage:</strong> Open <strong>Triage</strong>, check <em>"Review Q3 budget draft"</em> beside the live email preview, and pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong>.</li>
+            <li><strong>3. Work in Now:</strong> Task picks one current task for <strong>Now</strong> based on due dates, chased threads, and your Contact priority (<code>Top</code>, <code>High</code>, <code>Normal</code>, <code>Low</code>). Switch anytime via <strong>Done ▾</strong> (<strong>Pause &amp; pick up later…</strong> or <strong>Tomorrow</strong>), <strong>Today's plan</strong>, or <strong>All tasks</strong>. Open the email or click <strong>Launch in Focus</strong> to open the project's files and tabs beside it.</li>
             <li><strong>4. Finish and track follow-ups:</strong> Click <strong>Done</strong> in Task (or in Focus's top bar) to log it under <strong>Done today</strong>. If your reply asked Alex for updated numbers, Task's local <strong>Sent Items</strong> scan adds that follow-up to <strong>Waiting on</strong>.</li>
           </ul>
           <p><strong>Does Task change anything in Outlook?</strong> No. Task is read-only by default. Keeping, snoozing, completing, or dismissing a task updates only Task's local database. Task never sends, replies to, edits, moves, or deletes emails. The only optional Outlook write is <strong>"Mark email as read in Outlook"</strong> when you triage or act on a task, which is off by default in <strong>Settings &rarr; Mail</strong>.</p>
         </div>
         <div class="feature-block">
           <h3>1. Now and Today's plan</h3>
-          <p><strong>Now</strong> puts your current task on the left beside <strong>Today's plan</strong> on the right. The left pane shows a live in-memory Outlook preview (with an optional 1–2 sentence local Qwen <strong>AI summary</strong> that is never written to disk), <strong>Launch in Focus</strong>, <strong>Done</strong>, <strong>Done for now</strong>, <strong>Tomorrow</strong>, <strong>Not for me</strong>, single-task <strong>Dismiss</strong> under <em>More</em>, a daily <strong>Copilot check-in</strong> banner, and <strong>Done today</strong> + <strong>Wrap up</strong> below. The right pane shows shaded meetings, drag-to-reorder task slots, and a Won't-fit section.</p>
+          <p><strong>Now</strong> puts your current task on the left beside <strong>Today's plan</strong> on the right. The left pane shows a source pill (<code>Outlook</code>, <code>Teams</code>, <code>Meeting</code>, <code>Note</code>, <code>Voice</code>, <code>Screen</code>, <code>Copilot</code>), a live in-memory Outlook preview with an on-demand local Qwen <strong>Summarize</strong> button, <strong>Launch in Focus</strong>, a <strong>Done ▾</strong> split button (1-click <strong>Done</strong>, or <strong>Pause &amp; pick up later…</strong> / <strong>Tomorrow</strong>), <strong>Dismiss</strong>, a daily <strong>Copilot check-in</strong> banner, and <strong>Done today</strong> + <strong>Wrap up</strong> below. The right pane shows shaded meetings, drag-to-reorder task slots, and a Won't-fit section.</p>
           <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=8c1f3b5" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=8c1f3b5" alt="Task Now screen in light mode with 7-item sidebar, current task with live email preview and Done today on the left, and Today's plan on the right" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" alt="Task Now screen in light mode with 3-group sidebar, source pill, Done split button and Dismiss, live email preview, and Today's plan on the right" loading="lazy" />
             </a>
-            <figcaption>Now + Today's plan in light mode with the 7-item sidebar, Launch in Focus, and drag-to-reorder task slots.</figcaption>
+            <figcaption>Now + Today's plan in light mode with the 3-group sidebar, Done split button, source pill, and drag-to-reorder task slots.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
           <h3>2. Triage</h3>
-          <p>Open <strong>Triage</strong> from the sidebar (with a live count badge) or from the banner on <strong>Now</strong>. Review Outlook asks one at a time beside a live preview: <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, <strong>Dismiss</strong> (drop once without changing learning), or <strong>Not for me</strong> (drop and teach Task to skip similar asks without muting future replies on the thread). Chased items sort first, and <code>F5</code> refreshes.</p>
+          <p>Open <strong>Triage</strong> from the sidebar (with a live count badge) or from the banner on <strong>Now</strong>. Review Outlook asks one at a time beside a live preview, with <code>1 of N</code> and <strong>↻</strong> inside the card header: <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong> (<code>K / S / D / N</code>). Chased items sort first, and <code>F5</code> refreshes.</p>
           <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=8c1f3b5" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=8c1f3b5" alt="Task Triage in light mode with 7-item sidebar and live Outlook email preview" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" alt="Task Triage in light mode with 3-group sidebar, compact card header, 4 decision buttons, and live Outlook email preview" loading="lazy" />
             </a>
-            <figcaption>Triage with live Outlook email preview and one-click decisions.</figcaption>
+            <figcaption>Triage with compact card header, live Outlook email preview, and one-click decisions.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
           <h3>3. All tasks, Waiting on, and Contacts</h3>
-          <p><strong>All tasks</strong> lists active and snoozed tasks with urgency bars (red and amber) and closed-state colors (emerald <strong>Done</strong>, muted rose <strong>Dropped</strong> / <strong>Not for me</strong>). Click the <strong>Category</strong> pill in the top header to assign a category (local Qwen learns to suggest it from past examples). It also includes <strong>Fold into&hellip;</strong> to merge duplicates with Undo, an <strong>Asked again (N)</strong> filter, and a vertical-rail timeline paired with <strong>Sent Items</strong> scanning for <strong>Waiting on</strong>. On <strong>Contacts</strong>, group people by domain, Outlook GAL team, or topic in a <strong>List</strong> view (with personal memos and open-task counts) or a zoomable <strong>Org Chart Map</strong>.</p>
+          <p><strong>All tasks</strong> lists active and snoozed tasks with full unwrapped titles, source labels, urgency bars (red and amber), and closed-state colors. Click the <strong>Category</strong> pill in the top header to assign or create a category inline (local Qwen learns to suggest categories from past examples). The unified action bar puts <strong>Launch in Focus</strong>, <strong>Done ▾</strong>, <strong>Dismiss</strong>, <strong>Open in Outlook</strong>, <strong>Latest in thread</strong>, <strong>Ask Copilot</strong>, and <strong>⋯</strong> (including <strong>Fold into…</strong> to merge duplicates with Undo) in one row, above a timeline where you can edit your own notes inline. <strong>Waiting on</strong> scans <strong>Sent Items</strong> automatically, and <strong>Contacts</strong> groups people by domain, Outlook GAL team, or topic in a <strong>List</strong> view (with personal memos and priority tiers) or a zoomable <strong>Org Chart Map</strong>.</p>
           <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=8c1f3b5" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=8c1f3b5" alt="Task All tasks view in light mode with top-header Category pill, urgency color coding on the left, and live email preview plus vertical-rail timeline on the right" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" alt="Task All tasks view in light mode with source pills, top-header Category pill, unified action bar, live email preview, and editable timeline" loading="lazy" />
             </a>
-            <figcaption>All tasks split view with top-header Category pill, urgency and status colors, live email preview, and timeline.</figcaption>
+            <figcaption>All tasks split view with source pills, top-header Category pill, unified action bar, live email preview, and timeline.</figcaption>
           </figure>
           <figure class="shot" style="margin-top: 16px;">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=8c1f3b5" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=8c1f3b5" alt="Task Waiting on view in light mode showing tasks delegated to others with live sent-email preview" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" alt="Task Waiting on view in light mode showing tasks delegated to others with live sent-email preview" loading="lazy" />
             </a>
             <figcaption>Waiting on tracking delegated asks from Sent Items with live sent-email previews.</figcaption>
           </figure>
           <figure class="shot" style="margin-top: 16px;">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=8c1f3b5" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=8c1f3b5" alt="Task Contacts view in light mode showing Team/Org hierarchy, personal memos, cobalt open-task pills, and Low/Normal/High/Top priority" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" alt="Task Contacts view in light mode showing Team/Org hierarchy, personal memos, cobalt open-task pills, and Low/Normal/High/Top priority" loading="lazy" />
             </a>
             <figcaption>Contacts with Team/Org hierarchy, personal memos, open-task pills, and List | Map Org Chart toggle.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
-          <h3>4. This week and quick capture</h3>
+          <h3>4. This week, quick capture, and Your work</h3>
           <ul>
             <li><strong>This week:</strong> Switch weeks with <code>&lt;</code> and <code>&gt;</code> arrows to review completed tasks, Slipped items, and Owed items. Every task opens on click.</li>
-            <li><strong>Quick capture:</strong> Press <code>Ctrl+Alt+Space</code> to type a task or <code>Ctrl+Alt+V</code> to capture from the clipboard. After meetings, a popup offers capture (15-minute timeout, defers during a focus timer, queues back-to-back meetings, checks attendance on tentative invites, and supports local Whisper voice-to-text).</li>
+            <li><strong>Quick capture:</strong> Press <code>Ctrl+Alt+Space</code> to type or hold <code>Space</code> to dictate via local Whisper; press <code>Ctrl+Alt+V</code> for <strong>Smart Clipboard Capture</strong> (local Qwen extracts a clean 1-line title, requester, and due date while saving the full pasted text in notes); or press <code>Win+Shift+A</code> to OCR a screen region. After meetings, a dismissible popup offers quick capture with hold-<code>Space</code> voice-to-text.</li>
+            <li><strong>Your work (Settings &rarr; You):</strong> Set your 1-line <strong>My role</strong>, <strong>Usually mine</strong>, and <strong>Usually not mine</strong> chips (or click <strong>Draft from my recent emails</strong>) to guide local Qwen3-4B during scanning and summaries, with opt-in background learning from completed tasks.</li>
           </ul>
           <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=8c1f3b5" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=8c1f3b5" alt="Task This week view in light mode with centered week header, navigation arrows, completed tasks, Slipped, and Owed" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" alt="Task This week view in light mode with centered week header, navigation arrows, completed tasks, Slipped, and Owed" loading="lazy" />
             </a>
             <figcaption>This week with week navigation, completed tasks, and Slipped / Owed columns.</figcaption>
           </figure>
@@ -661,10 +662,10 @@
 
         <div class="feature-block">
           <h3>5. Ask Copilot (optional manual copy/paste)</h3>
-          <p>Local Outlook COM cannot read Teams chats or meeting transcripts. <strong>Ask Copilot</strong> gives you an optional manual bridge in the sidebar: pick a date, click <strong>1. Copy prompt</strong>, paste it into your own Microsoft 365 Copilot window (the prompt asks for each person's email so Task can link them in Contacts), then click <strong>2. Paste reply</strong> to review suggested tasks one by one (<code>1 / N</code>). Matches to tasks you already closed are flagged with one-click <strong>Skip</strong>. Task never connects to Copilot or Microsoft Graph; you decide if and when to use your organization's Copilot.</p>
+          <p>Local Outlook COM cannot read Teams chats or meeting transcripts. <strong>Ask Copilot</strong> gives you an optional manual bridge in the sidebar: pick a date, click <strong>Copy prompt</strong>, paste it into your own Microsoft 365 Copilot window (the prompt asks for each person's email so Task can link them in Contacts), then click <strong>Paste reply</strong> (or <strong>Paste reply &rarr;</strong> right on <strong>Now</strong> to jump straight into review) to <strong>Keep</strong>, mark <strong>Done</strong> (<code>D</code>), or <strong>Dismiss</strong> suggested tasks one by one (<code>1 / N</code>). Matches to tasks you already closed are flagged with one-click <strong>Skip</strong>. Task never connects to Copilot or Microsoft Graph.</p>
           <figure class="shot shot-narrow">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=8c1f3b5" alt="Task Ask Copilot review card in light mode with top-right Open icon and Keep or Dismiss buttons" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" alt="Task Ask Copilot review card in light mode with Keep, Done, and Dismiss buttons" loading="lazy" />
             </a>
             <figcaption>Ask Copilot review card on its dedicated sidebar screen.</figcaption>
           </figure>
@@ -680,37 +681,37 @@
 
       <div class="showcase">
         <div class="feature-block">
-          <h3>1. One view per project with split panes</h3>
-          <p>Put a spreadsheet, Word doc, browser tabs, and Outlook emails into one view, then split panes side-by-side or top-to-bottom. Outlook emails open as ordinary tabs or movable floating popups. Park finished views to hide them from your active list without losing their tabs or split layout.</p>
+          <h3>1. One view per project with split panes and compact email tabs</h3>
+          <p>Put a spreadsheet, Word doc, and browser tabs into one view, then split panes side-by-side or top-to-bottom. Project emails from Classic Outlook sit as compact icon tabs on the right side of the top bar (hover for the full subject, click to toggle a floating popup, or right-click <strong>Dock in view</strong>). Park finished views to hide them from your active list without losing their layout, or choose <strong>Close view and windows</strong> to close a view and its apps cleanly while keeping Save prompts safe.</p>
           <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b6906ca" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b6906ca" alt="Focus in light mode with split panes and Outlook email" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" alt="Focus in light mode with split panes and compact right-side email icons" loading="lazy" />
             </a>
-            <figcaption>Split-pane view in light mode.</figcaption>
+            <figcaption>Split-pane view in light mode with compact right-side Outlook email tabs.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
           <h3>2. Drag windows in and run your Task timer inline</h3>
-          <p>Drag any open window by its title bar onto a view (or <strong>+ New view</strong>). Press <code>Ctrl+T</code> for a new web tab inside the view, or <code>Ctrl+W</code> to return a window tab to your desktop without closing the app. When paired with Task, the top bar shows your running task timer and <strong>Done</strong>, <strong>Snooze</strong>, and <strong>Note</strong> actions inline without adding extra vertical height.</p>
+          <p>Drag any open window by its title bar onto a view (or <strong>+ New view</strong>). Press <code>Ctrl+T</code> for a new web tab inside the view, or <code>Ctrl+W</code> / <strong>Pop out</strong> to return a window tab to your desktop without closing the app. When paired with Task, the top bar shows your running task timer and <strong>Done</strong>, <strong>Snooze</strong>, and <strong>Note</strong> actions inline without adding extra vertical height.</p>
           <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b6906ca" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b6906ca" alt="Focus in light mode showing app tabs, web tabs, and the inline Task timer" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" alt="Focus in light mode showing app tabs, web tabs, and the inline Task timer" loading="lazy" />
             </a>
-            <figcaption>Light mode workspace with app tabs, web tabs, and the Task timer.</figcaption>
+            <figcaption>Light mode workspace with app tabs, web tabs, and the inline Task timer.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
           <h3>3. Switch projects fast</h3>
           <ul>
-            <li><strong><code>Ctrl+Alt+K</code></strong> opens the <strong>Quick switcher</strong> (remappable to <code>Ctrl+Alt+Space</code> or off in Settings).</li>
+            <li><strong><code>Ctrl+Alt+K</code></strong> opens the <strong>Quick switcher</strong> (remappable to <code>Ctrl+Alt+Space</code> or off in Settings; zero clash with Task's <code>Ctrl+Alt+Space</code>).</li>
             <li><strong><code>Alt+Q</code></strong> opens <strong>All Views</strong> to see every view's layout, jump into any pane, or close a view with <code>×</code>.</li>
             <li><strong><code>Alt+`</code></strong> cycles recent views, <strong><code>Ctrl+Alt+1…9</code></strong> jumps directly, and the optional <strong>floating switcher pill</strong> keeps views and your running Task timer one click away.</li>
           </ul>
           <figure class="shot shot-narrow">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b6906ca" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b6906ca" alt="Focus floating switcher pill with Task timer chip above the Quick switcher in light mode" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" alt="Focus floating switcher pill with Task timer chip above the Quick switcher in light mode" loading="lazy" />
             </a>
             <figcaption>Floating switcher pill with Task timer chip and Quick switcher.</figcaption>
           </figure>
@@ -720,8 +721,8 @@
           <h3>4. Hands off games and full-screen apps</h3>
           <p>Focus ignores full-screen apps and anything on your <strong>Hands off</strong> list (such as games and anti-cheat software). It does not inspect their processes or draw over them.</p>
           <figure class="shot shot-narrow">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b6906ca" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b6906ca" alt="Focus Settings with Task-aligned left-hand page list showing Updates, Shortcuts, and Hands off exclusions" loading="lazy" />
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" alt="Focus Settings with Task-aligned left-hand page list showing Updates, Shortcuts, and Hands off exclusions" loading="lazy" />
             </a>
             <figcaption>Focus Settings with left-rail navigation, Updates tab, and Hands off exclusions.</figcaption>
           </figure>
