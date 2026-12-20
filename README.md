@@ -8,19 +8,19 @@ Two local-first Windows apps for work laptops. **Task** pulls email asks out of 
 
 https://github.com/user-attachments/assets/56a8821d-0f6d-45ff-8ab4-a9057ba10c95
 
-Can't see the video? [Open task-standalone.mp4](https://raskinbobbies.github.io/ads/task-standalone.mp4)
+Can't see the video? [Open task-standalone.mp4](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-standalone.mp4)
 
 ### Focus (30s)
 
 https://github.com/user-attachments/assets/a5feb60c-cb44-4bb9-8b58-15ea27d464a9
 
-Can't see the video? [Open focus-standalone.mp4](https://raskinbobbies.github.io/ads/focus-standalone.mp4)
+Can't see the video? [Open focus-standalone.mp4](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/focus-standalone.mp4)
 
 ### Task + Focus (25s)
 
 https://github.com/user-attachments/assets/6372b60c-0fd6-44a1-9aea-bdd71979c0af
 
-Can't see the video? [Open task-focus-combined.mp4](https://raskinbobbies.github.io/ads/task-focus-combined.mp4)
+Can't see the video? [Open task-focus-combined.mp4](https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/ads/task-focus-combined.mp4)
 
 ## Install (PowerShell, no admin rights)
 
@@ -44,7 +44,7 @@ irm https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main
 irm https://raw.githubusercontent.com/raskinbobbies/raskinbobbies.github.io/main/install-focus.ps1 | iex
 ```
 
-3. Launch **Task** or **Focus** from the Start Menu. Both apps update in one click under **Settings → Updates**.
+3. Launch **Task** or **Focus** from the Start Menu. Update in one click under **Settings → Updates & Setup** (Task) or **Settings → Updates** (Focus).
 
 Manual downloads: [Combined bundle](https://github.com/raskinbobbies/raskinbobbies.github.io/releases) · [Task releases](https://github.com/raskinbobbies/task-app/releases) (`TaskSetup-*.exe`) · [Focus releases](https://github.com/raskinbobbies/focus-app/releases)
 
@@ -138,9 +138,9 @@ Switch views with `Ctrl+Alt+K`, open the overview with `Alt+Q`, cycle recent vie
 ## Privacy & requirements
 
 - **Local Outlook COM:** Task connects to the Classic Outlook desktop app already open on your PC via Windows COM Automation. No Microsoft Graph, Entra app registration, passwords, or OAuth tokens. It never sends, moves, or deletes mail (see the optional actions above).
-- **On-device AI & local storage:** Qwen3-4B and optional Whisper run on your laptop's CPU and RAM (paused on battery unless you click *Read now*). Full email bodies stay in memory and are never written to disk. Task's local SQLite database stores your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000). No accounts, telemetry, or crash uploads.
+- **On-device AI & local storage:** Qwen3-4B and optional Whisper run on your laptop's CPU and RAM (paused on battery unless you click *Read now*). While a new email waits for the local model, its body is queued briefly in local `pipeline.db` and purged (`secure_delete`) as soon as it is read. Task's main SQLite database (`task.db`) never stores email bodies — only your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000). No accounts, telemetry, or crash uploads.
 - **Manual Ask Copilot:** Task never sends data to Copilot. **Ask Copilot** and **Summarize for Copilot** only copy a prompt to your clipboard; anything you paste into Microsoft 365 Copilot follows your organization's Microsoft 365 policy.
-- **Network:** Task and Focus check GitHub Releases for updates (turn this off in **Settings → Updates**). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.
+- **Network:** Task and Focus check GitHub Releases for updates (turn this off in **Settings → Updates & Setup** in Task, or **Settings → Updates** in Focus). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.
 - **System:** Windows 10/11 (64-bit), no admin rights. MIT open source ([task-app](https://github.com/raskinbobbies/task-app) · [focus-app](https://github.com/raskinbobbies/focus-app)).
 
 ## Where data lives & uninstall

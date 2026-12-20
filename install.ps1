@@ -48,7 +48,8 @@ function Install-TaskAndFocus {
             $status = $null
             if ($_.Exception.Response) { try { $status = [int]$_.Exception.Response.StatusCode } catch { } }
             if ($status -eq 403 -or $status -eq 429 -or "$($_.Exception.Message)" -match 'rate limit') {
-                throw ("GitHub refused the release lookup for $repo (HTTP $status, most likely its hourly rate limit for " +
+                $codeNote = if ($status) { "HTTP $status, most likely " } else { '' }
+                throw ("GitHub refused the release lookup for $repo (${codeNote}its hourly rate limit for " +
                     "unsigned-in requests). Wait an hour and try again, or download the release yourself from " +
                     "https://github.com/$repo/releases/latest")
             }
@@ -180,7 +181,12 @@ function Install-TaskAndFocus {
                 $suffix = [guid]::NewGuid().ToString('N').Substring(0, 8)
                 $stageDir = Join-Path $programsDir ("Focus.new-" + $suffix)
                 $backupDir = Join-Path $programsDir ("Focus.bak-" + $suffix)
-                Expand-Archive -Path $zip.Path -DestinationPath $stageDir -Force
+                try {
+                    Expand-Archive -Path $zip.Path -DestinationPath $stageDir -Force
+                } catch {
+                    Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+                    throw
+                }
                 if (-not (Test-Path (Join-Path $stageDir 'Focus.exe'))) {
                     Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
                     throw "The Focus download did not contain Focus.exe. Nothing was changed."
@@ -254,7 +260,7 @@ function Install-TaskAndFocus {
         }
 
         Write-Host ''
-        Write-Host 'All done! Future updates happen inside each app (Settings -> Updates).' -ForegroundColor Green
+        Write-Host 'All done! Future updates happen inside each app (Task: Settings -> Updates & Setup; Focus: Settings -> Updates).' -ForegroundColor Green
     }
     finally {
         Remove-Item -Path $tempDir -Recurse -Force -ErrorAction SilentlyContinue

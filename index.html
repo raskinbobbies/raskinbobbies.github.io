@@ -524,7 +524,7 @@
         <pre class="qi-cmd" id="qi-cmd">irm https://raskinbobbies.github.io/install.ps1 | iex</pre>
         <button type="button" class="qi-copy" id="qi-copy">Copy</button>
       </div>
-      <p class="qi-note">Once installed, both apps update in-app via <strong>Settings &rarr; Updates</strong>. <a id="qi-inspect" href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
+      <p class="qi-note">Once installed, update in-app via <strong>Settings &rarr; Updates &amp; Setup</strong> (Task) or <strong>Settings &rarr; Updates</strong> (Focus). <a id="qi-inspect" href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
     </article>
 
     <article class="card bundle" id="card-bundle">
@@ -768,7 +768,7 @@
         </div>
         <div class="pill-item">
           <strong>On-device AI and local storage</strong>
-          <span>Task runs Qwen3-4B (ask detection, summaries, category suggestions) and optional Whisper on your laptop's CPU and RAM, pausing on battery unless plugged in or triggered with <em>Read now</em>. Full email bodies stay in memory and are never written to disk. Task's local SQLite database stores your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000). There are no accounts, cloud sync, analytics, or crash uploads.</span>
+          <span>Task runs Qwen3-4B (ask detection, summaries, category suggestions) and optional Whisper on your laptop's CPU and RAM, pausing on battery unless plugged in or triggered with <em>Read now</em>. While a new email waits for the local model, its body is queued briefly in local <code>pipeline.db</code> and purged (<code>secure_delete</code>) as soon as it is read. Task's main SQLite database (<code>task.db</code>) never stores email bodies &mdash; only your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000). There are no accounts, cloud sync, analytics, or crash uploads.</span>
         </div>
         <div class="pill-item">
           <strong>Separate optional Ask Copilot flow (manual copy/paste)</strong>
@@ -776,7 +776,7 @@
         </div>
         <div class="pill-item">
           <strong>Network traffic</strong>
-          <span>Task and Focus check GitHub Releases for updates (turn this off in <strong>Settings &rarr; Updates</strong>). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.</span>
+          <span>Task and Focus check GitHub Releases for updates (turn this off in <strong>Settings &rarr; Updates &amp; Setup</strong> in Task, or <strong>Settings &rarr; Updates</strong> in Focus). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.</span>
         </div>
         <div class="pill-item">
           <strong>Requirements</strong>
