@@ -29,7 +29,7 @@
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     body {
       margin: 0;
       font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -123,6 +123,7 @@
     .card h2, .card h3 { margin: 0; font-weight: 600; }
     .card h2 { font-size: 18px; }
     .card h3 { font-size: 15.5px; letter-spacing: -0.01em; }
+    .dl-grid .card h3 { font-size: 18px; }
     .desc { margin: 0; color: var(--muted); font-size: 14px; }
     .btn {
       display: inline-flex;
@@ -169,7 +170,7 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .hv-tab[aria-selected="true"], .qi-tab[aria-selected="true"] {
+    .hv-tab[aria-pressed="true"], .qi-tab[aria-pressed="true"] {
       background: var(--surface);
       color: var(--accent);
       font-weight: 600;
@@ -242,7 +243,7 @@
       background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
     }
     .qi-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-    .qi-head h2 { font-size: 15px; }
+    .qi-head h3 { font-size: 15px; }
     .qi-cmd-row { display: flex; align-items: stretch; gap: 8px; }
     .qi-cmd {
       flex: 1;
@@ -408,7 +409,7 @@
     <header class="hero" id="top">
       <span class="eyebrow">Task &amp; Focus for Windows</span>
       <h1>Your inbox, one task at a time.</h1>
-      <p class="subtitle">Task turns Outlook emails into one task at a time. Focus groups each project's apps, tabs, and emails into one view.</p>
+      <p class="subtitle">Task turns Classic Outlook emails into a focused queue. Focus groups each project's apps, tabs, and emails into one view.</p>
       <div class="cta-row">
         <a class="btn primary lg" href="#downloads">Download for Windows &rarr;</a>
         <span class="trust">Runs locally on your PC · No account · No admin rights · Free &amp; open source (MIT)</span>
@@ -418,16 +419,16 @@
     <article class="card hero-video" id="hero-videos" aria-label="Product walkthrough videos">
       <div class="hv-head">
         <h2 id="hv-title">Task + Focus · 25s</h2>
-        <div class="seg" role="tablist" aria-label="Choose a walkthrough video">
-          <button type="button" class="hv-tab" role="tab" aria-selected="true"
+        <div class="seg" role="group" aria-label="Choose a walkthrough video">
+          <button type="button" class="hv-tab" aria-pressed="true"
                   data-hv-src="ads/task-focus-combined.mp4"
                   data-hv-poster="ads/task-focus-combined-poster.png"
                   data-hv-title="Task + Focus · 25s">Task + Focus · 25s</button>
-          <button type="button" class="hv-tab" role="tab" aria-selected="false"
+          <button type="button" class="hv-tab" aria-pressed="false"
                   data-hv-src="ads/task-standalone.mp4"
                   data-hv-poster="ads/task-standalone-poster.png"
                   data-hv-title="Task · 20s">Task · 20s</button>
-          <button type="button" class="hv-tab" role="tab" aria-selected="false"
+          <button type="button" class="hv-tab" aria-pressed="false"
                   data-hv-src="ads/focus-standalone.mp4"
                   data-hv-poster="ads/focus-standalone-poster.png"
                   data-hv-title="Focus · 30s">Focus · 30s</button>
@@ -478,10 +479,10 @@
       <div class="dl-grid">
         <article class="card bundle" id="card-bundle">
           <div class="card-head">
-            <h2>Task + Focus Bundle</h2>
+            <h3>Task + Focus Bundle</h3>
             <span class="tag" data-tag>Loading…</span>
           </div>
-          <p class="desc">One zip with TaskSetup.exe and Focus.exe.</p>
+          <p class="desc">One zip with the Task installer (<code>TaskSetup-*.exe</code>) and <code>Focus.exe</code>.</p>
           <div class="actions" data-actions>
             <a class="btn primary" href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">Open bundle releases</a>
           </div>
@@ -492,12 +493,12 @@
 
         <article class="card" id="card-task">
           <div class="card-head">
-            <h2>Task</h2>
+            <h3>Task</h3>
             <span class="tag" data-tag>Loading…</span>
           </div>
           <p class="desc">Local AI task list for Classic Outlook.</p>
           <div class="actions" data-actions>
-            <a class="btn primary" href="https://github.com/raskinbobbies/task-app/releases">Open Task releases</a>
+            <a class="btn" href="https://github.com/raskinbobbies/task-app/releases">Open Task releases</a>
           </div>
           <div class="meta" data-meta>
             <a href="https://github.com/raskinbobbies/task-app">GitHub</a>
@@ -507,12 +508,12 @@
 
         <article class="card" id="card-focus">
           <div class="card-head">
-            <h2>Focus</h2>
+            <h3>Focus</h3>
             <span class="tag" data-tag>Loading…</span>
           </div>
           <p class="desc">Project workspaces for Windows apps, tabs, and mail.</p>
           <div class="actions" data-actions>
-            <a class="btn primary" href="https://github.com/raskinbobbies/focus-app/releases">Open Focus releases</a>
+            <a class="btn" href="https://github.com/raskinbobbies/focus-app/releases">Open Focus releases</a>
           </div>
           <div class="meta" data-meta>
             <a href="https://github.com/raskinbobbies/focus-app">GitHub</a>
@@ -523,17 +524,17 @@
 
       <article class="card quick-install" aria-label="One-line PowerShell install">
         <div class="qi-head">
-          <h2>Quick install (PowerShell)</h2>
-          <div class="seg" role="tablist" aria-label="Choose what to install">
-            <button type="button" class="qi-tab" role="tab" aria-selected="true" data-qi-cmd="irm https://raskinbobbies.github.io/install.ps1 | iex" data-qi-script="install.ps1">Task + Focus</button>
-            <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-task.ps1 | iex" data-qi-script="install-task.ps1">Task only</button>
-            <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-focus.ps1 | iex" data-qi-script="install-focus.ps1">Focus only</button>
+          <h3>Quick install (PowerShell)</h3>
+          <div class="seg" role="group" aria-label="Choose what to install">
+            <button type="button" class="qi-tab" aria-pressed="true" data-qi-cmd="irm https://raskinbobbies.github.io/install.ps1 | iex" data-qi-script="install.ps1">Task + Focus</button>
+            <button type="button" class="qi-tab" aria-pressed="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-task.ps1 | iex" data-qi-script="install-task.ps1">Task only</button>
+            <button type="button" class="qi-tab" aria-pressed="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-focus.ps1 | iex" data-qi-script="install-focus.ps1">Focus only</button>
           </div>
         </div>
-        <p class="desc">Press <kbd>Win + X</kbd> &rarr; Terminal, paste, and press Enter. Verifies SHA-256 and installs per-user.</p>
+        <p class="desc">Press <kbd>Win + X</kbd> &rarr; Terminal, paste, and press Enter. Verifies each downloaded app against <code>SHA256SUMS.txt</code> and installs per-user.</p>
         <div class="qi-cmd-row">
-          <pre class="qi-cmd" id="qi-cmd">irm https://raskinbobbies.github.io/install.ps1 | iex</pre>
-          <button type="button" class="qi-copy" id="qi-copy">Copy</button>
+          <pre class="qi-cmd" id="qi-cmd" tabindex="0">irm https://raskinbobbies.github.io/install.ps1 | iex</pre>
+          <button type="button" class="qi-copy" id="qi-copy" aria-live="polite">Copy</button>
         </div>
         <p class="qi-note">Updates in-app under Settings. <a id="qi-inspect" href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
       </article>
@@ -556,6 +557,7 @@
 
     <!-- ============ BOTTOM HALF ============ -->
     <section class="section" id="setup" aria-labelledby="setup-title">
+      <span id="before-you-start"></span>
       <h2 id="setup-title">Before you install</h2>
       <div class="grid-3">
         <div class="card">
@@ -568,15 +570,16 @@
         </div>
         <div class="card">
           <h3>First run of Task (~2.5 GB model)</h3>
-          <p class="desc">Open <strong>Settings</strong> to download the local AI model once (Qwen3-4B). It uses about 2&ndash;4 GB of RAM while reading mail, pauses on battery unless plugged in or you press <em>Read now</em>, and unloads when idle.</p>
+          <p class="desc">Open <strong>Settings</strong> to download the local AI model once (Qwen3-4B). It uses about 2&ndash;4 GB of RAM while reading mail, pauses on battery power unless you press <em>Read now</em>, and unloads when idle.</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="together-setup" aria-labelledby="together-title">
+      <span id="together"></span>
       <h2 id="together-title">Using Task &amp; Focus together</h2>
       <div class="card together">
-        <p class="desc">Both apps run on their own. To connect them, turn on <strong>Connect with Task</strong> in Focus <strong>Settings &rarr; General</strong> (or the matching switch in Task's Settings). The choice is shared through <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>, and the apps talk over a private, current-user-only named pipe on your PC. What you get:</p>
+        <p class="desc">Both apps run on their own and the bridge is off by default. To connect them, turn on <strong>Connect with Task</strong> in Focus <strong>Settings &rarr; General</strong> (or the matching switch in Task's Settings). The choice is shared through <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>, and the apps talk over a private, current-user-only named pipe on your PC. What you get:</p>
         <ul>
           <li><strong>Launch in Focus</strong> from any task opens that project's view and always opens or brings forward the task's email.</li>
           <li>A live task timer and one <strong>Task ▾</strong> actions menu (Done, Snooze, Keep going, Note) in Focus's top bar; Done logs under <strong>Done today</strong> in Task.</li>
@@ -703,39 +706,39 @@
     <section class="section" id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">IT, privacy, security &amp; uninstall</h2>
 
-      <details class="acc">
+      <details class="acc" open>
         <summary>Local desktop Outlook COM</summary>
         <div class="acc-body">
           <p>Task does not connect to Microsoft 365 cloud servers, Microsoft Graph, or Entra/Azure app registrations, and it never asks for passwords or OAuth tokens. It reads the Classic Outlook desktop app already open on your PC through standard Windows COM Automation. Task never sends, moves, or deletes mail. Optional actions you trigger yourself can mark an email as read (off by default in <strong>Settings &rarr; Mail</strong>) or open a pre-filled, unsent Outlook reply (<strong>Reply with files&hellip;</strong>) or meeting invite (<strong>Schedule meeting&hellip;</strong>) for you to review and send.</p>
         </div>
       </details>
 
-      <details class="acc">
+      <details class="acc" open>
         <summary>On-device AI &amp; local storage</summary>
         <div class="acc-body">
-          <p>Task runs Qwen3-4B (ask detection, summaries, category suggestions) and optional Whisper on your laptop's CPU and RAM, pausing on battery unless plugged in or triggered with <em>Read now</em>. While a new email waits for the local model, its body is queued briefly in local <code>pipeline.db</code> and purged (<code>secure_delete</code>) as soon as it is read. Task's main SQLite database (<code>task.db</code>) never stores email bodies &mdash; only your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000, in <code>mail_summaries</code>). There are no accounts, cloud sync, analytics, or crash uploads.</p>
+          <p>Task runs Qwen3-4B (ask detection, summaries, category suggestions) and optional Whisper on your laptop's CPU and RAM, pausing on battery power unless you press <em>Read now</em>. While a new email is pending or retrying for the local model, its body is queued briefly in local <code>pipeline.db</code> and cleared when processing finishes using <code>secure_delete</code> and a WAL checkpoint. Task's main SQLite database (<code>task.db</code>) never stores email bodies &mdash; only your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000, in <code>mail_summaries</code>). There are no accounts, cloud sync, analytics, or crash uploads.</p>
         </div>
       </details>
 
-      <details class="acc">
+      <details class="acc" open>
         <summary>Ask Copilot (manual clipboard only)</summary>
         <div class="acc-body">
           <p>Task itself never sends data to Copilot or any cloud AI. If you use <strong>Ask Copilot</strong> or <strong>Summarize for Copilot</strong>, Task copies a prompt to your clipboard; you paste it into your own Microsoft 365 Copilot window. Anything you paste there follows your organization's Microsoft 365 policy.</p>
         </div>
       </details>
 
-      <details class="acc">
+      <details class="acc" open>
         <summary>Network traffic, PowerShell script audit &amp; FocusHelper.exe</summary>
         <div class="acc-body">
           <ul>
             <li><strong>Network traffic:</strong> Task and Focus check GitHub Releases for updates (turn this off in <strong>Settings &rarr; Updates &amp; Setup</strong> in Task, or <strong>Settings &rarr; Updates</strong> in Focus). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.</li>
-            <li><strong>The one-line install:</strong> <code>install.ps1</code> checks every downloaded release file against <code>SHA256SUMS.txt</code> before running or extracting it. The one-liner itself fetches the script from the <code>main</code> branch, so if your IT team prefers, inspect <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">install.ps1</a> first, pin a commit SHA in the URL, or download from the release pages instead.</li>
-            <li><strong><code>FocusHelper.exe</code>:</strong> shipped in the bundle zip, an optional helper that is off by default and only needed if you want Focus to manage windows of apps running as administrator.</li>
+            <li><strong>The one-line install:</strong> <code>install.ps1</code> checks every downloaded release file against <code>SHA256SUMS.txt</code> before running or extracting it. The one-liner itself fetches the script from the <code>main</code> branch (and the single-app wrappers fetch <code>install.ps1</code> from <code>main</code>), so if your IT team prefers, inspect <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">install.ps1</a> first, pin <code>install.ps1</code> directly to a reviewed commit SHA, or download from the release pages instead.</li>
+            <li><strong><code>FocusHelper.exe</code>:</strong> ships in the Focus zip and the bundle zip; it is an optional helper that is off by default and only needed if you want Focus to manage windows of apps running as administrator.</li>
           </ul>
         </div>
       </details>
 
-      <details class="acc">
+      <details class="acc" open>
         <summary>Requirements, data paths &amp; uninstall</summary>
         <div class="acc-body">
           <ul>
@@ -914,7 +917,7 @@
 
     hvTabs.forEach(tab => {
       tab.addEventListener("click", () => {
-        hvTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        hvTabs.forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
         hvPlayer.pause();
         hvPlayer.poster = tab.dataset.hvPoster;
         hvSource.src = tab.dataset.hvSrc;
@@ -932,7 +935,7 @@
 
     qiTabs.forEach(tab => {
       tab.addEventListener("click", () => {
-        qiTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        qiTabs.forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
         qiCmd.textContent = tab.dataset.qiCmd;
         const script = tab.dataset.qiScript || "install.ps1";
         qiInspect.href = `https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/${script}`;
@@ -943,8 +946,10 @@
 
     qiCopy.addEventListener("click", async () => {
       const text = qiCmd.textContent.trim();
+      let ok = false;
       try {
         await navigator.clipboard.writeText(text);
+        ok = true;
       } catch {
         const ta = document.createElement("textarea");
         ta.value = text;
@@ -952,10 +957,11 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand("copy");
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
         document.body.removeChild(ta);
+        qiCopy.focus();
       }
-      qiCopy.textContent = "Copied!";
+      qiCopy.textContent = ok ? "Copied!" : "Press Ctrl+C";
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => { qiCopy.textContent = "Copy"; }, 1800);
     });
