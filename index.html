@@ -191,18 +191,251 @@
     .hv-frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #f6f7fa; }
     .hv-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; }
 
-    /* Tour */
-    .tour-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+    /* Tour: interactive Task + Focus preview (light tokens from Task Theme/Tokens.xaml and Focus Theme/Light.xaml) */
+    .demo {
+      --d-bg: #F3F3F3; --d-card: #FFFFFF; --d-ink: #1B1B1B; --d-muted: #5F6368; --d-line: #E0E0E0;
+      --d-btn-border: #D1D6DF; --d-subtle: #F1F3F7; --d-subtle-hover: #E5E9F0; --d-accent: #2563EB;
+      --d-accent-soft: #EBF2FF; --d-accent-border: #BFDBFE; --d-done: #107C41; --d-done-soft: #EAF6EE;
+      --d-nudge: #8A5A12; --d-nudge-soft: #FEF5E4; --d-meet-bg: #EEF2FF; --d-meet-border: #C7D2FE;
+      --d-meet-ink: #1E1B4B; --d-meet-accent: #4338CA; --d-stroke: rgba(0, 0, 0, 0.1);
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--d-ink);
     }
-    .tour-card { padding: 0; overflow: hidden; gap: 0; }
-    .tour-card:first-child { grid-column: 1 / -1; }
-    .tour-card a.shot-link { display: block; background: var(--surface-subtle); border-bottom: 1px solid var(--border); }
-    .tour-card img { display: block; width: 100%; height: auto; }
-    .tour-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 4px; }
-    .tour-body .app { color: var(--accent); }
+    .demo .ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .demo button { font: inherit; color: inherit; }
+    .demo [hidden] { display: none !important; }
+    .demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+    .demo-step {
+      border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500;
+      padding: 6px 11px; border-radius: 6px; cursor: pointer; min-height: 32px;
+    }
+    .demo-step[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+    .demo-app { color: var(--muted); font-weight: 400; }
+    .demo-reset { border: 0; background: none; color: var(--muted); font-size: 13px; cursor: pointer; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
+    .demo-reset:hover { color: var(--accent); }
+    .demo-frame {
+      position: relative; border: 1px solid var(--d-stroke); border-radius: 8px; overflow: hidden;
+      background: var(--d-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.08);
+      font-size: 14px; line-height: 1.45;
+    }
+    .demo-cap { margin: 10px 4px 0; text-align: center; font-size: 13px; color: var(--muted); }
+
+    /* Shared window chrome */
+    .win-title { display: flex; align-items: center; justify-content: space-between; height: 36px; padding-left: 14px; font-size: 12px; color: var(--d-muted); }
+    .win-name { display: inline-flex; align-items: center; gap: 8px; }
+    .tw-logo { width: 14px; height: 14px; border-radius: 4px; background: var(--d-accent); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px var(--d-accent); }
+    .caps { display: inline-flex; align-self: stretch; color: var(--d-muted); }
+    .caps i { font-style: normal; width: 42px; display: grid; place-items: center; font-size: 13px; }
+
+    /* Buttons (Task: Pad.Button 12,8 / Radius.Control 8) */
+    .demo .b {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px;
+      padding: 6px 14px; border-radius: 8px; border: 1px solid var(--d-btn-border); background: #fff;
+      font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .demo .b:hover { background: var(--d-subtle); }
+    .demo .b-primary { background: var(--d-accent); border-color: var(--d-accent); color: #fff; }
+    .demo .b-primary:hover { background: #1D4ED8; }
+    .demo .b-primary .ic { width: 12px; height: 12px; }
+    .demo .b-ghost { border-color: transparent; background: transparent; color: var(--d-muted); }
+    .demo .b-icon { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--d-muted); cursor: pointer; }
+    .demo .b-icon:hover { background: var(--d-subtle); color: var(--d-ink); }
+    .demo .split { position: relative; display: inline-flex; }
+    .demo .split > .b:first-child { border-radius: 8px 0 0 8px; }
+    .demo .b-chev { border-radius: 0 8px 8px 0; border-left: 0; padding: 6px 8px; }
+    .demo :focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; }
+
+    /* Task window */
+    .tw-mhead { display: none; }
+    .tw-body { display: grid; grid-template-columns: 184px minmax(0, 1fr) 220px; min-height: 470px; }
+    .tw-side { display: flex; flex-direction: column; gap: 2px; padding: 8px 8px 16px; }
+    .tw-nav {
+      display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; border: 0;
+      background: transparent; font-size: 14px; text-align: left; color: var(--d-ink); position: relative;
+    }
+    button.tw-nav { cursor: pointer; }
+    button.tw-nav:hover { background: rgba(0, 0, 0, 0.04); }
+    .tw-nav .ic { color: var(--d-muted); }
+    .tw-nav.is-static { color: var(--d-muted); }
+    .tw-nav[aria-current="page"] { background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+    .tw-nav[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--d-accent); }
+    .tw-nav[aria-current="page"] .ic { color: var(--d-accent); }
+    .tw-badge { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--d-accent); color: #fff; font-size: 11px; font-weight: 600; text-align: center; line-height: 18px; }
+    .tw-main { background: #fff; border: 1px solid var(--d-stroke); border-bottom: 0; border-radius: 8px 8px 0 0; padding: 24px 28px; min-width: 0; }
+    .tw-rail { padding: 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .tw[data-screen-on="triage"] .tw-body { grid-template-columns: 184px minmax(0, 1fr); }
+    .tw[data-screen-on="triage"] .tw-main { border-right: 0; border-radius: 8px 0 0 0; }
+    .tw[data-screen-on="triage"] .tw-rail { display: none; }
+    .rail-h { font-size: 12px; font-weight: 600; color: var(--d-muted); text-transform: none; margin-bottom: 2px; }
+    .ev { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 6px; background: var(--d-meet-bg); border: 1px solid var(--d-meet-border); border-left: 3px solid var(--d-meet-accent); color: var(--d-meet-ink); font-size: 13px; }
+    .ev-t { font-variant-numeric: tabular-nums; color: var(--d-meet-accent); font-weight: 600; font-size: 12px; }
+    .rail-free { font-size: 12px; color: var(--d-muted); padding: 4px 2px; }
+
+    .tcard { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .tc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tc-icons { display: inline-flex; gap: 2px; margin-left: auto; }
+    .pill-src { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; background: var(--d-subtle); color: var(--d-muted); font-size: 12px; font-weight: 500; }
+    .pill-src .ic { width: 12px; height: 12px; }
+    .tc-meta { font-size: 13px; color: var(--d-muted); margin-right: auto; }
+    .tc-title { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; outline: none; }
+    .tc-title.sm { font-size: 18px; }
+    .tc-meta-line { display: flex; align-items: center; gap: 8px; color: var(--d-muted); font-size: 13.5px; margin-top: -4px; }
+    .pill-due { padding: 1px 8px; border-radius: 6px; background: var(--d-nudge-soft); color: var(--d-nudge); font-size: 12px; font-weight: 500; }
+    .ai-strip { display: flex; flex-direction: column; gap: 2px; padding: 7px 10px; border-radius: 6px; background: var(--d-accent-soft); font-size: 13.5px; }
+    .ai-label { display: inline-flex; align-items: center; gap: 4px; color: var(--d-accent); font-size: 12px; font-weight: 600; }
+    .ai-label .ic { width: 12px; height: 12px; }
+    .tc-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mail-prev, .orig { border: 1px solid var(--d-line); border-radius: 8px; padding: 12px 14px; background: #fff; }
+    .mail-prev p, .orig p { margin: 4px 0 0; color: var(--d-muted); font-size: 13.5px; }
+    .mp-subj { font-weight: 600; font-size: 13.5px; }
+    .orig { background: #FAFBFC; margin-top: 4px; }
+    .orig-h { font-size: 12px; color: var(--d-muted); margin-bottom: 4px; }
+    .tr-progress { display: flex; align-items: center; gap: 10px; max-width: 620px; margin: 0 auto 18px; font-size: 12px; color: var(--d-muted); }
+    .tr-track { flex: 1; height: 3px; background: var(--d-line); border-radius: 2px; overflow: hidden; }
+    .tr-fill { display: block; height: 100%; width: 50%; background: var(--d-accent); }
+    .tc-empty { padding-top: 24px; }
+    .muted { color: var(--d-muted); margin: 0; }
+    .done-list { list-style: none; margin: 0; padding: 0; }
+    .done-list li { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 6px; background: var(--d-done-soft); color: var(--d-done); font-size: 14px; }
+    .done-list li span { color: var(--d-ink); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.35); }
+
+    /* Menus and popovers */
+    .demo .menu, .demo .pop {
+      position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; min-width: 190px; padding: 4px;
+      background: #fff; border: 1px solid var(--d-stroke); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+    .demo .menu-r, .demo .pop { left: auto; right: 0; }
+    .demo .menu button {
+      display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; min-height: 36px;
+      border: 0; border-radius: 4px; background: transparent; text-align: left; font-size: 13.5px; cursor: pointer;
+    }
+    .demo .menu button:hover, .demo .menu button:focus-visible { background: rgba(0, 0, 0, 0.06); outline: none; }
+    .demo .menu [aria-checked="true"] { font-weight: 600; }
+    .demo .pop { width: 300px; padding: 12px; }
+    .pop-h { font-weight: 600; font-size: 14px; }
+    .pop-sub { margin: 2px 0 8px; font-size: 12.5px; color: var(--d-muted); }
+    .pop label { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: 13.5px; cursor: pointer; }
+    .pop label small { color: var(--d-muted); font-size: 12px; }
+    .pop input { width: 16px; height: 16px; accent-color: var(--d-accent); margin: 0; }
+    .pop-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+    /* Focus window (Surface #F3F3F3, Content #FFFFFF, Stroke #1A000000) */
+    .fw-top { display: flex; align-items: center; gap: 6px; height: 44px; padding-left: 8px; }
+    .fw-pillwrap, .fw-taskwrap { position: relative; }
+    .fw-pill, .fw-task {
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 15px;
+      border: 1px solid var(--d-stroke); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .fw-pill .ic, .fw-task .ic { width: 12px; height: 12px; color: var(--d-muted); }
+    .fw-task { border-radius: 6px; font-weight: 500; }
+    .vdot { width: 8px; height: 8px; border-radius: 50%; background: var(--d-accent); flex: none; }
+    .fw-tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .fw-tabs::-webkit-scrollbar { display: none; }
+    .fw-tab {
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 0; border-radius: 6px;
+      background: transparent; color: var(--d-muted); font-size: 12.5px; cursor: pointer; white-space: nowrap; flex: none;
+    }
+    .fw-tab:hover { background: rgba(0, 0, 0, 0.05); }
+    .fw-tab[aria-pressed="true"] { background: #fff; color: var(--d-ink); box-shadow: 0 0 0 1px var(--d-stroke); }
+    .fw-tab.is-mail { padding: 0 8px; }
+    .ficon { width: 14px; height: 14px; border-radius: 3px; display: grid; place-items: center; color: #fff; font-size: 9px; font-weight: 700; flex: none; }
+    .ficon.x { background: #107C41; } .ficon.p { background: #C43E1C; } .ficon.d { background: #B30B00; }
+    .ficon.m { background: none; color: #0F6CBD; }
+    .ficon.m .ic { width: 14px; height: 14px; }
+    .fw-add { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--d-muted); cursor: pointer; }
+    .fw-add:hover { background: rgba(0, 0, 0, 0.05); }
+    .fw-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+    .fw-timer { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--d-accent); }
+    .fw-timer.is-paused .tdot { background: var(--d-muted); }
+    .fw-donepill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 12px; background: var(--d-done-soft); color: var(--d-done); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+    .fw-donepill .ic { width: 12px; height: 12px; }
+    .fw .caps { height: 44px; }
+    .fw-body { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 6px 6px; min-height: 470px; }
+    .fw-pane { background: #fff; border: 1px solid var(--d-stroke); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+    .fw-pane.is-active { box-shadow: 0 0 0 2px var(--d-accent); border-color: transparent; }
+    .fp-h { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12.5px; color: var(--d-muted); border-bottom: 1px solid var(--d-line); }
+    .fp-b { padding: 12px; overflow: auto; font-size: 13px; flex: 1; }
+    .sheet { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .sheet th, .sheet td { border: 1px solid #E3E6EA; padding: 5px 8px; text-align: right; white-space: nowrap; }
+    .sheet th { background: #F5F6F8; font-weight: 600; color: var(--d-muted); }
+    .sheet td:first-child, .sheet th:first-child { text-align: left; }
+    .sheet tr.tot td { font-weight: 700; background: #F3F9F5; }
+    .sheet td.chg { color: #107C41; background: #EAF6EE; }
+    .slide { border: 1px solid var(--d-line); border-radius: 4px; aspect-ratio: 16 / 9; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
+    .slide h4 { margin: 0; font-size: 15px; }
+    .bars { flex: 1; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid var(--d-line); padding: 0 4px; }
+    .bars span { flex: 1; background: #C43E1C; opacity: 0.8; border-radius: 2px 2px 0 0; }
+    .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; }
+    .opts div { border: 1px solid var(--d-line); border-radius: 4px; padding: 6px; font-size: 11.5px; }
+    .opts b { display: block; font-size: 12px; }
+    .mailv .mh { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+    .mailv .mm { color: var(--d-muted); font-size: 12px; margin-bottom: 10px; }
+    .mailv p { margin: 0 0 8px; }
+    .pdf p { margin: 0 0 8px; color: #333; }
+    .pdf h4 { margin: 0 0 8px; font-size: 14px; }
+    .ln { height: 7px; border-radius: 3px; background: #ECEEF1; margin: 6px 0; }
+
+    /* Unsent reply draft */
+    .draft {
+      position: absolute; z-index: 6; right: 24px; bottom: 24px; width: min(420px, calc(100% - 32px)); padding: 14px 16px;
+      background: #fff; border: 1px solid var(--d-stroke); border-radius: 8px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    }
+    .draft-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-weight: 600; margin-bottom: 8px; }
+    .draft-badge { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: var(--d-nudge-soft); color: var(--d-nudge); }
+    .draft-row { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--d-line); font-size: 13px; }
+    .draft-row span:first-child { width: 56px; color: var(--d-muted); flex: none; }
+    .draft-att { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+    .att { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--d-line); border-radius: 6px; font-size: 12.5px; }
+    .att .ic { width: 12px; height: 12px; color: var(--d-muted); }
+    .draft-body { font-size: 13.5px; margin: 8px 0 0; }
+
+    .demo-toast {
+      position: absolute; z-index: 7; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: calc(100% - 32px);
+      padding: 8px 14px; border-radius: 8px; background: #1B1B1B; color: #fff; font-size: 13px; pointer-events: none; opacity: 0;
+    }
+    .demo-toast.is-on { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .demo-toast { transition: opacity 0.2s ease, transform 0.2s ease; transform: translate(-50%, 6px); }
+      .demo-toast.is-on { transform: translate(-50%, 0); }
+      .demo .screen:not([hidden]), .demo [data-win]:not([hidden]), .demo .menu:not([hidden]), .demo .pop:not([hidden]), .demo .draft:not([hidden]) { animation: demoIn 0.18s ease-out; }
+      @keyframes demoIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    }
+
+    @media (max-width: 900px) {
+      .tw-body, .tw[data-screen-on="triage"] .tw-body { grid-template-columns: 168px minmax(0, 1fr); }
+      .tw-rail { display: none; }
+      .tw-main { border-right: 0; border-radius: 8px 0 0 0; }
+    }
+    @media (max-width: 719.98px) {
+      .demo-frame { font-size: 14px; }
+      .demo .caps, .win-title { display: none; }
+      .tw-mhead { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 14px; font-size: 14px; color: var(--d-muted); }
+      .tw-mhead strong { color: var(--d-ink); }
+      .tw-body, .tw[data-screen-on="triage"] .tw-body { display: block; min-height: 0; }
+      .tw-side { display: none; }
+      .tw-main { border: 0; border-top: 1px solid var(--d-stroke); border-radius: 0; padding: 18px 16px 72px; }
+      .tc-title { font-size: 19px; }
+      .demo .b { min-height: 40px; }
+      .demo .b-icon { width: 40px; height: 40px; }
+      .tc-actions .b-primary { flex: 1 1 100%; }
+      .fw-top { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "pill . right" "tabs tabs add"; height: auto; padding: 8px; gap: 8px 6px; }
+      .fw-pillwrap { grid-area: pill; }
+      .fw-tabs { grid-area: tabs; }
+      .fw-add { grid-area: add; width: 40px; height: 40px; }
+      .fw-right { grid-area: right; }
+      .fw-pill, .fw-task, .fw-tab { height: 40px; }
+      .fw-body { display: block; min-height: 380px; padding: 0 8px 72px; }
+      .fw-pane { min-height: 360px; }
+      .fw-pane:not(.is-active) { display: none; }
+      .fw-pane.is-active { box-shadow: none; border-color: var(--d-stroke); }
+      .fw-top { position: relative; }
+      .fw-pillwrap, .fw-taskwrap { position: static; }
+      .fw .menu, .fw .pop { left: 8px; right: 8px; width: auto; }
+      .draft { left: 8px; right: 8px; bottom: 8px; width: auto; }
+      .demo-step { padding: 6px 8px; font-size: 12.5px; }
+      .demo-app { display: none; }
+    }
 
     /* Downloads */
     .dl-grid {
@@ -384,7 +617,6 @@
       .wrap { padding: 18px 16px 56px; }
       h1 { font-size: 30px; }
       .subtitle { font-size: 15.5px; }
-      .tour-grid { grid-template-columns: 1fr; }
       .card { padding: 18px; }
       .qi-cmd-row { flex-direction: column; }
       .qi-copy { padding: 10px 16px; }
@@ -443,34 +675,191 @@
 
     <section class="block" id="tour" aria-labelledby="tour-title">
       <h2 class="block-title center" id="tour-title">See how they work</h2>
-      <div class="tour-grid">
-        <article class="card tour-card">
-          <a class="shot-link" href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" target="_blank" rel="noopener">
-            <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" alt="Task's Now screen: the current task beside its email preview and today's schedule" loading="eager" />
-          </a>
-          <div class="tour-body">
-            <h3><span class="app">Task</span> — One thing at a time</h3>
-            <p class="desc">Reads Classic Outlook locally and puts your next task beside its email and today's schedule.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/></symbol>
+          <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m21 7-9 6-9-6"/></symbol>
+          <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+          <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+          <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+          <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></symbol>
+          <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15v4M17 17h4"/></symbol>
+          <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+          <symbol id="i-thread" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2zM18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+          <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+          <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+          <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+          <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+          <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+          <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21 11-9 9a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8L15 6.9"/></symbol>
+        </defs>
+      </svg>
+
+      <div class="demo" id="demo">
+        <div class="demo-bar">
+          <div class="seg" role="group" aria-label="Demo step">
+            <button type="button" class="demo-step" data-goto="triage" aria-pressed="true">1. Triage <span class="demo-app">(Task)</span></button>
+            <button type="button" class="demo-step" data-goto="now" aria-pressed="false">2. Now <span class="demo-app">(Task)</span></button>
+            <button type="button" class="demo-step" data-goto="focus" aria-pressed="false">3. Project view <span class="demo-app">(Focus)</span></button>
           </div>
-        </article>
-        <article class="card tour-card">
-          <a class="shot-link" href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" target="_blank" rel="noopener">
-            <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" alt="A Focus view split into two panes, with project emails as small tabs in the top bar" loading="eager" />
-          </a>
-          <div class="tour-body">
-            <h3><span class="app">Focus</span> — One view per project</h3>
-            <p class="desc">Keep a project's spreadsheets, documents, web tabs, and Outlook emails together in split panes.</p>
+          <button type="button" class="demo-reset" data-act="reset">Reset</button>
+        </div>
+
+        <div class="demo-frame" aria-label="Interactive preview of Task and Focus" role="region">
+          <!-- Task window -->
+          <div class="tw" data-win="task">
+            <div class="win-title" aria-hidden="true">
+              <span class="win-name"><span class="tw-logo"></span>Task</span>
+              <span class="caps"><i>&#8211;</i><i>&#9633;</i><i>&#215;</i></span>
+            </div>
+            <div class="tw-mhead"><strong>Task</strong> · <span data-text="screen-name">Triage</span></div>
+            <div class="tw-body">
+              <nav class="tw-side" aria-label="Task sections (preview)">
+                <button type="button" class="tw-nav" data-goto="now"><svg class="ic"><use href="#i-dot"/></svg>Now</button>
+                <button type="button" class="tw-nav" data-goto="triage"><svg class="ic"><use href="#i-mail"/></svg>Triage<span class="tw-badge" data-text="badge">2</span></button>
+                <span class="tw-nav is-static"><svg class="ic"><use href="#i-clock"/></svg>Waiting on</span>
+                <span class="tw-nav is-static"><svg class="ic"><use href="#i-list"/></svg>All tasks</span>
+                <span class="tw-nav is-static"><svg class="ic"><use href="#i-cal"/></svg>This week</span>
+                <span class="tw-nav is-static"><svg class="ic"><use href="#i-users"/></svg>Contacts</span>
+                <span class="tw-nav is-static"><svg class="ic"><use href="#i-spark"/></svg>Ask Copilot</span>
+              </nav>
+
+              <div class="tw-main">
+                <!-- Triage -->
+                <div class="screen" data-screen="triage">
+                  <div class="tr-progress"><span data-text="tr-count">1 of 2</span><span class="tr-track"><span class="tr-fill" data-fill></span></span></div>
+                  <article class="tcard" data-part="tr-card" aria-labelledby="tr-title">
+                    <div class="tc-top">
+                      <span class="pill-src"><svg class="ic"><use href="#i-mail"/></svg>Email</span>
+                      <span class="tc-meta" data-text="tr-meta">Alex Chen · 10 min ago</span>
+                    </div>
+                    <h3 class="tc-title" id="tr-title" tabindex="-1" data-text="tr-title">Send updated Q3 budget before Thu 3pm</h3>
+                    <div class="mail-prev">
+                      <div class="mp-subj" data-text="tr-subj">Q3 budget: need the revised numbers</div>
+                      <p data-text="tr-body">Hi, finance moved the review to Thursday 3pm. Could you send the updated Q3 budget before then? Mainly the vendor and travel lines.</p>
+                    </div>
+                    <div class="tc-actions">
+                      <button type="button" class="b b-primary" data-act="keep">Keep</button>
+                      <button type="button" class="b" data-act="tomorrow">Tomorrow</button>
+                      <button type="button" class="b" data-act="tr-done">Done</button>
+                      <button type="button" class="b b-ghost" data-act="tr-dismiss">Dismiss</button>
+                    </div>
+                  </article>
+                  <div class="tcard tc-empty" data-part="tr-empty" hidden>
+                    <h3 class="tc-title sm" tabindex="-1">Triage is clear</h3>
+                    <p class="muted">No new email asks waiting for triage. Task checks Outlook quietly in the background.</p>
+                    <div class="tc-actions"><button type="button" class="b b-primary" data-goto="now">Go to Now →</button></div>
+                  </div>
+                </div>
+
+                <!-- Now -->
+                <div class="screen" data-screen="now" hidden>
+                  <article class="tcard now-card" data-part="now-card" aria-labelledby="now-title">
+                    <div class="tc-top">
+                      <span class="pill-src"><svg class="ic"><use href="#i-mail"/></svg>Email</span>
+                      <span class="tc-icons">
+                        <button type="button" class="b-icon" data-act="util" data-msg="Opens the mail in Outlook" aria-label="Open in Outlook" title="Open in Outlook"><svg class="ic"><use href="#i-ext"/></svg></button>
+                        <button type="button" class="b-icon" data-act="util" data-msg="Opens the latest mail in this thread" aria-label="Latest in thread" title="Latest in thread"><svg class="ic"><use href="#i-thread"/></svg></button>
+                        <button type="button" class="b-icon" data-act="util" data-msg="Copies a prompt for Copilot" aria-label="Copy prompt for Copilot" title="Copy prompt for Copilot"><svg class="ic"><use href="#i-spark"/></svg></button>
+                        <button type="button" class="b-icon" data-act="util" data-msg="Opens notes, history and dates" aria-label="Details" title="Details"><svg class="ic"><use href="#i-info"/></svg></button>
+                      </span>
+                    </div>
+                    <h3 class="tc-title" id="now-title" tabindex="-1" data-text="now-title">Send updated Q3 budget before Thu 3pm</h3>
+                    <div class="tc-meta-line"><span data-text="now-who">Alex Chen</span><span class="pill-due" data-text="now-due">Thu 3pm</span></div>
+                    <div class="ai-strip">
+                      <span class="ai-label"><svg class="ic"><use href="#i-spark"/></svg>AI summary</span>
+                      <span data-text="now-sum">Alex needs the revised Q3 budget numbers before Thursday's 3pm finance review.</span>
+                    </div>
+                    <div class="tc-actions">
+                      <button type="button" class="b b-primary" data-act="launch"><svg class="ic"><use href="#i-play"/></svg>Launch in Focus</button>
+                      <span class="split">
+                        <button type="button" class="b" data-act="done">Done</button><button type="button" class="b b-chev" aria-label="More Done options" aria-haspopup="menu" aria-expanded="false" data-menu="m-done"><svg class="ic"><use href="#i-down"/></svg></button>
+                        <div class="menu" id="m-done" role="menu" aria-label="More Done options" hidden>
+                          <button type="button" role="menuitem" data-act="snooze">Move to tomorrow</button>
+                          <button type="button" role="menuitem" data-act="done">Done</button>
+                        </div>
+                      </span>
+                      <button type="button" class="b b-ghost" data-act="dismiss">Dismiss</button>
+                    </div>
+                    <div class="orig">
+                      <div class="orig-h">Original mail</div>
+                      <div class="mp-subj"><span data-text="now-from">Alex Chen</span> · <span data-text="now-subj">Q3 budget: need the revised numbers</span></div>
+                      <p data-text="now-body">Hi, finance moved the review to Thursday 3pm. Could you send the updated Q3 budget before then? Mainly the vendor and travel lines.</p>
+                    </div>
+                  </article>
+                  <div class="tcard tc-empty" data-part="now-out" hidden>
+                    <h3 class="tc-title sm" tabindex="-1" data-text="out-title">Done today · 1 completed</h3>
+                    <ul class="done-list" data-part="done-list"><li><svg class="ic"><use href="#i-check"/></svg><span data-text="done-item">Send updated Q3 budget before Thu 3pm</span></li></ul>
+                    <p class="muted" data-text="out-note">Nothing else is waiting in Now.</p>
+                    <div class="tc-actions">
+                      <button type="button" class="b" data-goto="focus">Try Focus view →</button>
+                      <button type="button" class="b b-ghost" data-act="reset">Reset</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="tw-rail" aria-label="Today's plan">
+                <div class="rail-h">Today's plan</div>
+                <div class="ev"><span class="ev-t">10:00</span><span class="ev-n">Weekly sync</span></div>
+                <div class="ev"><span class="ev-t">14:00</span><span class="ev-n">Finance prep</span></div>
+                <div class="ev"><span class="ev-t">15:00</span><span class="ev-n">Budget review</span></div>
+                <div class="rail-free">Free 11:00 – 14:00</div>
+              </aside>
+            </div>
           </div>
-        </article>
-        <article class="card tour-card">
-          <a class="shot-link" href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" target="_blank" rel="noopener">
-            <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" alt="Focus with app tabs, web tabs, and the running Task timer in the top bar" loading="eager" />
-          </a>
-          <div class="tour-body">
-            <h3><span class="app">Together</span> — Launch straight into work</h3>
-            <p class="desc">Click Launch in Focus from any task to open its project view with a live timer and actions in the top bar.</p>
+
+          <!-- Focus window -->
+          <div class="fw" data-win="focus" hidden>
+            <div class="fw-top">
+              <div class="fw-pillwrap">
+                <button type="button" class="fw-pill" aria-haspopup="menu" aria-expanded="false" data-menu="m-view" aria-label="Switch view">
+                  <span class="vdot" data-part="vdot"></span><span data-text="view-name">Q3 Budget</span><svg class="ic"><use href="#i-down"/></svg>
+                </button>
+                <div class="menu" id="m-view" role="menu" aria-label="Views" hidden>
+                  <button type="button" role="menuitemradio" aria-checked="true" data-act="view" data-view="q3"><span class="vdot" style="background:#2563EB"></span>Q3 Budget</button>
+                  <button type="button" role="menuitemradio" aria-checked="false" data-act="view" data-view="vr"><span class="vdot" style="background:#C27803"></span>Vendor Renewal</button>
+                </div>
+              </div>
+              <div class="fw-tabs" role="group" aria-label="Tabs in this view" data-part="tabs"></div>
+              <button type="button" class="fw-add" aria-label="Add a web tab or an open window" title="Add" data-act="util" data-msg="Adds a web tab or an open window"><svg class="ic"><use href="#i-plus"/></svg></button>
+              <div class="fw-right">
+                <span class="fw-timer" data-part="timer" aria-label="Task timer"><span class="tdot"></span><span data-text="timer">25:00</span></span>
+                <span class="fw-donepill" data-part="donepill" hidden>Marked done in Task <svg class="ic"><use href="#i-check"/></svg></span>
+                <div class="fw-taskwrap">
+                  <button type="button" class="fw-task" aria-haspopup="menu" aria-expanded="false" data-menu="m-task" title="Task actions (Done, Snooze, Note, Reply with files)">Task<svg class="ic"><use href="#i-down"/></svg></button>
+                  <div class="menu menu-r" id="m-task" role="menu" aria-label="Task actions" hidden>
+                    <button type="button" role="menuitem" data-act="reply">Reply with files…</button>
+                    <button type="button" role="menuitem" data-act="done">Mark done</button>
+                    <button type="button" role="menuitem" data-act="snooze">Snooze to tomorrow</button>
+                  </div>
+                  <div class="pop" id="p-reply" role="dialog" aria-label="Reply with files" hidden>
+                    <div class="pop-h">Reply with files</div>
+                    <p class="pop-sub">Attach files open in this view</p>
+                    <div data-part="reply-files"></div>
+                    <div class="pop-actions">
+                      <button type="button" class="b b-ghost" data-act="close-pop">Cancel</button>
+                      <button type="button" class="b b-primary" data-act="open-draft">Open reply draft</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="caps" aria-hidden="true"><i>&#8211;</i><i>&#9633;</i><i>&#215;</i></span>
+            </div>
+            <div class="fw-body" data-part="panes"></div>
+            <div class="draft" id="d-draft" role="dialog" aria-label="Reply draft (unsent)" hidden>
+              <div class="draft-h"><span>Reply</span><span class="draft-badge">Unsent draft — you review &amp; send</span></div>
+              <div class="draft-row"><span>To</span><span data-text="draft-to">Alex Chen</span></div>
+              <div class="draft-row"><span>Subject</span><span data-text="draft-subj">RE: Q3 budget: need the revised numbers</span></div>
+              <div class="draft-att" data-part="draft-att"></div>
+              <p class="draft-body" data-text="draft-body">Hi Alex, the updated Q3 budget is attached. Vendor and travel lines are revised.</p>
+              <div class="pop-actions"><button type="button" class="b" data-act="close-draft">Close draft</button></div>
+            </div>
           </div>
-        </article>
+
+          <div class="demo-toast" data-part="toast" role="status" aria-live="polite"></div>
+        </div>
+        <p class="demo-cap">Interactive preview — click Keep, Launch in Focus, switch views, or try Reply with files. Real Windows screenshots are in <a href="#details">The details</a> below.</p>
       </div>
     </section>
 
@@ -965,6 +1354,353 @@
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => { qiCopy.textContent = "Copy"; }, 1800);
     });
+
+    // Tour: interactive Task + Focus preview. Everything is local and fictional; nothing is sent anywhere.
+    (function () {
+      const root = document.getElementById("demo");
+      if (!root) return;
+      const $ = sel => root.querySelector(sel);
+      const $$ = sel => Array.from(root.querySelectorAll(sel));
+      const txt = (key, value) => { const el = $('[data-text="' + key + '"]'); if (el) el.textContent = value; };
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+      const TASKS = [
+        {
+          who: "Alex Chen", ago: "10 min ago", title: "Send updated Q3 budget before Thu 3pm", due: "Thu 3pm",
+          subj: "Q3 budget: need the revised numbers",
+          body: "Hi, finance moved the review to Thursday 3pm. Could you send the updated Q3 budget before then? Mainly the vendor and travel lines.",
+          sum: "Alex needs the revised Q3 budget numbers before Thursday's 3pm finance review.",
+          view: "q3", draft: "Hi Alex, the updated Q3 budget is attached. Vendor and travel lines are revised."
+        },
+        {
+          who: "Priya Nair", ago: "25 min ago", title: "Review vendor renewal deck", due: "Fri",
+          subj: "Vendor renewal deck for Friday",
+          body: "Could you look over the renewal deck before Friday's call? Slide 4 has the three pricing options; I'd like your pick.",
+          sum: "Priya wants your pick of the three renewal options in the deck before Friday's call.",
+          view: "vr", draft: "Hi Priya, comments are in the attached deck. Option B looks best to me."
+        }
+      ];
+
+      const SHEET = '<table class="sheet"><thead><tr><th>Line</th><th>Q2 actual</th><th>Q3 plan</th><th>Q3 revised</th></tr></thead><tbody>' +
+        '<tr><td>Headcount</td><td>412,000</td><td>430,000</td><td>428,500</td></tr>' +
+        '<tr><td>Cloud</td><td>86,200</td><td>90,000</td><td>88,400</td></tr>' +
+        '<tr><td>Travel</td><td>21,700</td><td>26,000</td><td class="chg">19,800</td></tr>' +
+        '<tr><td>Vendors</td><td>64,300</td><td>70,000</td><td class="chg">66,150</td></tr>' +
+        '<tr><td>Training</td><td>9,400</td><td>12,000</td><td>12,000</td></tr>' +
+        '<tr class="tot"><td>Total</td><td>593,600</td><td>628,000</td><td>614,850</td></tr></tbody></table>';
+      const VIEWS = {
+        q3: {
+          name: "Q3 Budget", color: "#2563EB", mail: "mail",
+          tabs: [
+            { id: "xlsx", label: "Q3_Budget.xlsx", icon: "x", body: SHEET },
+            { id: "pptx", label: "Board_Deck.pptx", icon: "p", body: '<div class="slide"><h4>Q3 budget · board update</h4><div class="bars"><span style="height:72%"></span><span style="height:58%"></span><span style="height:84%"></span><span style="height:64%"></span></div><div class="muted" style="font-size:12px">Revised total 614,850 · 2.1% under plan</div></div>' },
+            { id: "mail", label: "Q3 budget", icon: "m", body: '<div class="mailv"><div class="mh">Q3 budget: need the revised numbers</div><div class="mm">Alex Chen · Today 9:41</div><p>Hi,</p><p>finance moved the review to Thursday 3pm. Could you send the updated Q3 budget before then? Mainly the vendor and travel lines.</p><p>Thanks, Alex</p></div>' }
+          ]
+        },
+        vr: {
+          name: "Vendor Renewal", color: "#C27803", mail: "vmail",
+          tabs: [
+            { id: "deck", label: "Renewal_Deck.pptx", icon: "p", body: '<div class="slide"><h4>Renewal options</h4><div class="opts"><div><b>A · 1 year</b>List price, no lock-in</div><div><b>B · 3 years</b>8% off, price cap</div><div><b>C · 3 years+</b>12% off, volume floor</div></div></div>' },
+            { id: "pdf", label: "Contract_2027.pdf", icon: "d", body: '<div class="pdf"><h4>Master services agreement · renewal</h4><p>Term: 36 months from 1 Jan 2027.</p><div class="ln"></div><div class="ln" style="width:86%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:64%"></div></div>' },
+            { id: "vmail", label: "Renewal deck", icon: "m", body: '<div class="mailv"><div class="mh">Vendor renewal deck for Friday</div><div class="mm">Priya Nair · Today 9:16</div><p>Could you look over the renewal deck before Friday\'s call? Slide 4 has the three pricing options; I\'d like your pick.</p><p>Priya</p></div>' }
+          ]
+        }
+      };
+
+      const START = 25 * 60;
+      let S;
+      function fresh() {
+        return { step: "triage", card: 0, triaged: [], task: null, status: "open", view: "q3",
+          doc: { q3: "xlsx", vr: "deck" }, active: { q3: "xlsx", vr: "deck" }, secs: START };
+      }
+
+      // ---------- Toast + live announcements ----------
+      const toastEl = $('[data-part="toast"]');
+      let toastTimer = 0;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 2600);
+      }
+
+      // ---------- Menus and popovers ----------
+      let openMenu = null;
+      function closeMenus(returnFocus) {
+        $$(".menu, .pop").forEach(m => { m.hidden = true; });
+        $$("[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", "false"));
+        if (returnFocus && openMenu) openMenu.focus();
+        openMenu = null;
+      }
+      function toggleMenu(btn) {
+        const menu = document.getElementById(btn.dataset.menu);
+        const wasOpen = !menu.hidden;
+        closeMenus(false);
+        if (wasOpen) return;
+        menu.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        openMenu = btn;
+        const first = menu.querySelector("button");
+        if (first) first.focus();
+      }
+
+      // ---------- Rendering ----------
+      const ficon = icon => '<span class="ficon ' + icon + '">' + (icon === "m" ? '<svg class="ic"><use href="#i-mail"/></svg>' : { x: "X", p: "P", d: "A" }[icon]) + "</span>";
+      function task() { return TASKS[S.task == null ? 0 : S.task]; }
+
+      function renderTriage() {
+        const left = [0, 1].filter(i => !S.triaged.includes(i));
+        $('[data-part="tr-card"]').hidden = left.length === 0;
+        $('[data-part="tr-empty"]').hidden = left.length !== 0;
+        txt("badge", String(left.length));
+        $('[data-text="badge"]').hidden = left.length === 0;
+        const pos = Math.min(S.triaged.length + 1, 2);
+        txt("tr-count", left.length ? pos + " of 2" : "2 of 2");
+        $("[data-fill]").style.width = (left.length ? pos * 50 : 100) + "%";
+        if (!left.length) return;
+        const t = TASKS[S.card];
+        txt("tr-meta", t.who + " · " + t.ago);
+        txt("tr-title", t.title);
+        txt("tr-subj", t.subj);
+        txt("tr-body", t.body);
+      }
+
+      function renderNow() {
+        const t = task();
+        const open = S.status === "open";
+        $('[data-part="now-card"]').hidden = !open;
+        $('[data-part="now-out"]').hidden = open;
+        txt("now-title", t.title); txt("now-who", t.who); txt("now-due", t.due); txt("now-sum", t.sum);
+        txt("now-from", t.who); txt("now-subj", t.subj); txt("now-body", t.body);
+        const outs = {
+          done: ["Done today · 1 completed", "Nothing else is waiting in Now."],
+          snoozed: ["Back tomorrow", "Snoozed to tomorrow. It comes back to Now at 9:00."],
+          dismissed: ["Dismissed for today", "Nothing else is waiting in Now."]
+        };
+        if (!open) {
+          txt("out-title", outs[S.status][0]);
+          txt("out-note", outs[S.status][1]);
+          txt("done-item", t.title);
+          $('[data-part="done-list"]').hidden = S.status !== "done";
+        }
+      }
+
+      function renderFocus() {
+        const v = VIEWS[S.view];
+        txt("view-name", v.name);
+        $('[data-part="vdot"]').style.background = v.color;
+        $$('#m-view [data-view]').forEach(b => b.setAttribute("aria-checked", String(b.dataset.view === S.view)));
+        const active = S.active[S.view];
+        $('[data-part="tabs"]').innerHTML = v.tabs.map(tab =>
+          '<button type="button" class="fw-tab' + (tab.icon === "m" ? " is-mail" : "") + '" data-act="tab" data-tab="' + tab.id + '" aria-pressed="' + (tab.id === active) + '"' +
+          (tab.icon === "m" ? ' aria-label="Outlook mail: ' + esc(tab.label) + '"' : "") + ">" +
+          ficon(tab.icon) +
+          esc(tab.label) + "</button>").join("");
+        const doc = v.tabs.find(tab => tab.id === S.doc[S.view]);
+        const mail = v.tabs.find(tab => tab.id === v.mail);
+        const pane = (tab, isMail) => '<section class="fw-pane' + (tab.id === active ? " is-active" : "") + '" aria-label="' + esc(tab.label) + '">' +
+          '<div class="fp-h">' + ficon(tab.icon) +
+          (isMail ? "Outlook · " : "") + esc(tab.label) + "</div><div class=\"fp-b\">" + tab.body + "</div></section>";
+        $('[data-part="panes"]').innerHTML = pane(doc, false) + pane(mail, true);
+        const finished = S.status !== "open";
+        $('[data-part="timer"]').hidden = finished;
+        $('[data-part="donepill"]').hidden = S.status !== "done";
+        renderTimer();
+      }
+
+      function renderTimer() {
+        const m = Math.floor(S.secs / 60), s = S.secs % 60;
+        txt("timer", (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s);
+        $('[data-part="timer"]').classList.toggle("is-paused", !running());
+      }
+
+      function render() {
+        const isTask = S.step !== "focus";
+        $('[data-win="task"]').hidden = !isTask;
+        $('[data-win="focus"]').hidden = isTask;
+        $$(".demo-step").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goto === S.step)));
+        if (isTask) {
+          $('[data-win="task"]').setAttribute("data-screen-on", S.step);
+          $$(".screen").forEach(s => { s.hidden = s.dataset.screen !== S.step; });
+          $$("button.tw-nav").forEach(b => {
+            if (b.dataset.goto === S.step) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+          });
+          txt("screen-name", S.step === "triage" ? "Triage" : "Now");
+          renderTriage();
+          renderNow();
+        } else {
+          renderFocus();
+        }
+        syncTimer();
+      }
+
+      // ---------- Timer: ticks only while the Focus step shows, the task is open and the page is visible ----------
+      let tick = 0;
+      function running() { return S.step === "focus" && S.status === "open" && !document.hidden && S.secs > 0; }
+      function syncTimer() {
+        if (running() && !tick) {
+          tick = setInterval(() => {
+            if (!running()) { syncTimer(); return; }
+            S.secs -= 1;
+            renderTimer();
+          }, 1000);
+        } else if (!running() && tick) {
+          clearInterval(tick);
+          tick = 0;
+        }
+        renderTimer();
+      }
+      document.addEventListener("visibilitychange", syncTimer);
+
+      // ---------- Navigation ----------
+      function go(step, announce) {
+        closeMenus(false);
+        $('#d-draft').hidden = true;
+        if (step !== "triage" && S.task == null) S.task = 0;
+        if (step === "focus" && S.step !== "focus") S.view = task().view;
+        S.step = step;
+        render();
+        const inside = root.contains(document.activeElement) && document.activeElement.offsetParent === null;
+        if (inside || announce) {
+          const head = step === "triage" ? (S.triaged.length < 2 ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title'))
+            : step === "now" ? (S.status === "open" ? $("#now-title") : $('[data-part="now-out"] .tc-title'))
+            : $(".fw-pill");
+          if (head && inside) head.focus({ preventScroll: true });
+        }
+      }
+
+      function triage(kind) {
+        const i = S.card;
+        S.triaged.push(i);
+        const next = [0, 1].find(n => !S.triaged.includes(n));
+        if (next != null) S.card = next;
+        if (kind === "keep") {
+          S.task = i; S.status = "open"; S.secs = START;
+          toast("Kept — added to Now");
+          go("now", true);
+          return;
+        }
+        toast(kind === "tomorrow" ? "Snoozed till tomorrow" : kind === "done" ? "Marked done" : "Dismissed");
+        render();
+        const head = next != null ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title');
+        head.focus({ preventScroll: true });
+      }
+
+      function setStatus(status, msg) {
+        S.status = status;
+        closeMenus(false);
+        render();
+        toast(msg);
+        if (S.step === "now") $('[data-part="now-out"] .tc-title').focus({ preventScroll: true });
+        else $(".fw-task").focus({ preventScroll: true });
+      }
+
+      function openReply() {
+        const v = VIEWS[S.view];
+        const files = v.tabs.filter(tab => tab.icon !== "m");
+        $('[data-part="reply-files"]').innerHTML = files.map((f, i) =>
+          '<label><input type="checkbox" value="' + esc(f.label) + '"' + (f.id === S.doc[S.view] || i === 0 && !files.some(x => x.id === S.doc[S.view]) ? " checked" : "") + "> " +
+          esc(f.label) + " <small>(open in this view)</small></label>").join("");
+        closeMenus(false);
+        const pop = $("#p-reply");
+        pop.hidden = false;
+        openMenu = $(".fw-task");
+        openMenu.setAttribute("aria-expanded", "true");
+        pop.querySelector("input").focus();
+      }
+
+      function openDraft() {
+        const t = task();
+        const v = VIEWS[S.view];
+        const viewTask = v === VIEWS[t.view] ? t : TASKS.find(x => x.view === S.view);
+        const picked = $$('#p-reply input:checked').map(i => i.value);
+        closeMenus(false);
+        txt("draft-to", viewTask.who);
+        txt("draft-subj", "RE: " + viewTask.subj);
+        txt("draft-body", viewTask.draft);
+        $('[data-part="draft-att"]').innerHTML = picked.length
+          ? picked.map(p => '<span class="att"><svg class="ic"><use href="#i-clip"/></svg>' + esc(p) + "</span>").join("")
+          : '<span class="muted" style="font-size:12.5px">No files attached</span>';
+        const d = $("#d-draft");
+        d.hidden = false;
+        d.querySelector("button").focus();
+        toast("Reply draft opened in Outlook — not sent");
+      }
+
+      // ---------- Events ----------
+      root.addEventListener("click", e => {
+        const el = e.target.closest("button");
+        if (!el || !root.contains(el)) {
+          if (!e.target.closest(".menu, .pop")) closeMenus(false);
+          return;
+        }
+        if (el.dataset.menu) { toggleMenu(el); return; }
+        if (el.dataset.goto) { go(el.dataset.goto, true); return; }
+        const act = el.dataset.act;
+        if (!act) return;
+        switch (act) {
+          case "keep": triage("keep"); break;
+          case "tomorrow": triage("tomorrow"); break;
+          case "tr-done": triage("done"); break;
+          case "tr-dismiss": triage("dismiss"); break;
+          case "launch":
+            toast("Opening " + VIEWS[task().view].name + " in Focus");
+            go("focus", true);
+            break;
+          case "done": setStatus("done", S.step === "focus" ? "Marked done in Task ✓" : "Done · 1 completed today"); break;
+          case "snooze": setStatus("snoozed", "Snoozed to tomorrow — back in Now at 9:00"); break;
+          case "dismiss": setStatus("dismissed", "Dismissed for today"); break;
+          case "util": toast("In the real app: " + el.dataset.msg); break;
+          case "view":
+            S.view = el.dataset.view;
+            closeMenus(false);
+            renderFocus();
+            toast("Switched to " + VIEWS[S.view].name);
+            $(".fw-pill").focus();
+            break;
+          case "tab": {
+            const id = el.dataset.tab;
+            S.active[S.view] = id;
+            if (id !== VIEWS[S.view].mail) S.doc[S.view] = id;
+            renderFocus();
+            const again = $('.fw-tab[data-tab="' + id + '"]');
+            if (again) again.focus();
+            break;
+          }
+          case "reply": openReply(); break;
+          case "close-pop": closeMenus(true); break;
+          case "open-draft": openDraft(); break;
+          case "close-draft": $("#d-draft").hidden = true; $(".fw-task").focus(); break;
+          case "reset":
+            clearInterval(tick); tick = 0;
+            S = fresh();
+            closeMenus(false);
+            $("#d-draft").hidden = true;
+            render();
+            toast("Preview reset");
+            $(".demo-step").focus();
+            break;
+        }
+      });
+      document.addEventListener("click", e => { if (!root.contains(e.target)) closeMenus(false); });
+      root.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (!$("#d-draft").hidden) { $("#d-draft").hidden = true; $(".fw-task").focus(); e.preventDefault(); return; }
+          if (openMenu) { closeMenus(true); e.preventDefault(); }
+          return;
+        }
+        const menu = e.target.closest(".menu");
+        if (menu && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+          const items = Array.from(menu.querySelectorAll("button"));
+          const i = items.indexOf(e.target);
+          items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+          e.preventDefault();
+        }
+      });
+
+      S = fresh();
+      render();
+    })();
   </script>
 </body>
 </html>
