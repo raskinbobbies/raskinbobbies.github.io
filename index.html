@@ -4,6 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Task &amp; Focus — Local-first Windows companion apps</title>
+  <meta name="description" content="Two free, local-first Windows apps for work laptops. Task turns Classic Outlook asks into one task at a time with an on-device AI model. Focus groups each project's windows, web tabs, and emails into one view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Task &amp; Focus — Local-first Windows companion apps" />
+  <meta property="og:description" content="Task turns Classic Outlook asks into one task at a time with an on-device AI model. Focus groups each project's windows, web tabs, and emails into one view." />
+  <meta property="og:url" content="https://raskinbobbies.github.io/" />
+  <meta property="og:image" content="https://raskinbobbies.github.io/ads/task-focus-combined-poster.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       color-scheme: light;
@@ -441,6 +448,13 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .hero-cta { margin: 14px 0 0; font-size: 15px; }
+    .hero-cta a { font-weight: 600; }
+    .callout { margin-top: 20px; }
+    .callout h2 { font-size: 17px; margin: 0 0 10px; }
+    .callout ul { margin: 0; padding-left: 20px; }
+    .callout li { margin: 6px 0; color: var(--muted); line-height: 1.55; }
+    .callout li strong { color: var(--text); }
     @media (max-width: 600px) {
       h1 { font-size: 26px; }
       .wrap { padding: 20px 16px 56px; }
@@ -464,6 +478,7 @@
     <header class="hero" id="top">
       <h1>Task &amp; Focus</h1>
       <p class="lead">Two local-first Windows apps for work laptops. <strong>Task</strong> pulls email asks out of Classic Outlook so you can work on one thing at a time. <strong>Focus</strong> groups the windows, browser tabs, and emails for one project into a single view.</p>
+      <p class="hero-cta"><a href="#downloads">Download for Windows &rarr;</a> Free and open source, per-user install, no admin rights.</p>
     </header>
 
     <article class="card" id="hero-videos" aria-label="Product walkthrough videos" style="margin-bottom: 20px; padding: 18px 20px;">
@@ -499,9 +514,9 @@
           <h2>Quick install (1 line in PowerShell)</h2>
         </div>
         <div class="qi-tabs" role="tablist" aria-label="Choose what to install">
-          <button type="button" class="qi-tab" role="tab" aria-selected="true" data-qi-cmd="irm https://raskinbobbies.github.io/install.ps1 | iex">Task + Focus</button>
-          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-task.ps1 | iex">Task only</button>
-          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-focus.ps1 | iex">Focus only</button>
+          <button type="button" class="qi-tab" role="tab" aria-selected="true" data-qi-cmd="irm https://raskinbobbies.github.io/install.ps1 | iex" data-qi-script="install.ps1">Task + Focus</button>
+          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-task.ps1 | iex" data-qi-script="install-task.ps1">Task only</button>
+          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-focus.ps1 | iex" data-qi-script="install-focus.ps1">Focus only</button>
         </div>
       </div>
       <p class="desc"><strong>Want to skip downloading zips and clicking through installers?</strong> Press <code>Win + X</code> &rarr; <strong>Terminal</strong> (or <strong>PowerShell</strong>), paste the line below, and press Enter. It downloads the latest release from GitHub, verifies <code>SHA256SUMS.txt</code>, and installs silently per-user (no admin rights needed). Prefer manual downloads? Use the cards right below.</p>
@@ -509,7 +524,7 @@
         <pre class="qi-cmd" id="qi-cmd">irm https://raskinbobbies.github.io/install.ps1 | iex</pre>
         <button type="button" class="qi-copy" id="qi-copy">Copy</button>
       </div>
-      <p class="qi-note">Once installed, both apps update in-app via <strong>Settings &rarr; Updates</strong>. <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
+      <p class="qi-note">Once installed, update in-app via <strong>Settings &rarr; Updates &amp; Setup</strong> (Task) or <strong>Settings &rarr; Updates</strong> (Focus). <a id="qi-inspect" href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
     </article>
 
     <article class="card bundle" id="card-bundle">
@@ -517,7 +532,7 @@
         <h2>Task + Focus Bundle</h2>
         <span class="tag" data-tag>Loading…</span>
       </div>
-      <p class="desc">One flat zip containing <strong>TaskSetup-0.1.0.exe</strong> (per-user installer) and <strong>Focus.exe</strong> (+ <code>FocusHelper.exe</code>), with no extra folders or loose DLLs.</p>
+      <p class="desc">One flat zip containing <strong>TaskSetup-*.exe</strong> (per-user installer) and <strong>Focus.exe</strong>, with no extra folders or loose DLLs. It also holds <code>FocusHelper.exe</code>, an optional helper that is off by default and only needed if you want Focus to manage windows of apps running as administrator.</p>
       <div class="actions" data-actions>
         <a class="btn primary" href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">Open bundle releases</a>
       </div>
@@ -558,11 +573,21 @@
       </article>
     </section>
 
+    <article class="card callout" id="before-you-start" aria-label="Before you start">
+      <h2>Before you start</h2>
+      <ul>
+        <li><strong>Classic Outlook required for Task.</strong> Task reads mail from the Classic Outlook desktop app. The new Outlook for Windows is not supported.</li>
+        <li><strong>Unsigned preview builds.</strong> Windows SmartScreen may say "Windows protected your PC". Click <strong>More info &rarr; Run anyway</strong>, or first check the file against <code>SHA256SUMS.txt</code> on the release page.</li>
+        <li><strong>First run of Task.</strong> Open <strong>Settings</strong> and download the local AI model once (about 2.5 GB). While it reads mail it uses about 2&ndash;4 GB of RAM, then unloads when idle.</li>
+        <li><strong>About the one-line install.</strong> <code>install.ps1</code> checks every downloaded release file against <code>SHA256SUMS.txt</code> before running or extracting it. The one-liner itself fetches the script from the <code>main</code> branch, so if your IT team prefers, inspect <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">install.ps1</a> first, pin a commit SHA in the URL, or download from the release pages above.</li>
+      </ul>
+    </article>
+
     <!-- HOW THEY WORK TOGETHER -->
     <section class="section" id="together">
       <span class="section-eyebrow">Workflow</span>
       <h2>How Task &amp; Focus work together</h2>
-      <p class="section-lead">Both apps work on their own. Turn on the optional local bridge in <strong>Settings</strong> in either app (off by default; toggling it in one app automatically syncs it to the other) and they talk over a private, current-user-only pipe on your PC:</p>
+      <p class="section-lead">Both apps work on their own. Turn on the optional local bridge (off by default) with <strong>Connect with Task</strong> in Focus <strong>Settings &rarr; General</strong>, or the matching switch in Task's Settings; the choice is shared through <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>. The two apps then talk over a private, current-user-only pipe on your PC:</p>
       <div class="grid-3">
         <div class="card card-compact">
           <span class="step-num">1</span>
@@ -572,12 +597,12 @@
         <div class="card card-compact">
           <span class="step-num">2</span>
           <h3>Click Launch in Focus</h3>
-          <p class="desc">Focus opens that project's view with your apps, browser tabs, Outlook email, and an inline top timer with <strong>Done</strong>, <strong>Snooze</strong>, and <strong>Note</strong>.</p>
+          <p class="desc">Focus opens that project's view and always opens or brings forward the task's email, with your apps and browser tabs beside it. The top bar shows the running timer and a <strong>Task actions</strong> menu.</p>
         </div>
         <div class="card card-compact">
           <span class="step-num">3</span>
           <h3>Finish &amp; stay in sync</h3>
-          <p class="desc">Click <strong>Done</strong> in Focus to log it under <strong>Done today</strong> in Task, right-click any tab to make a task, and keep light/dark theme in sync.</p>
+          <p class="desc">Pick <strong>Done</strong> from <strong>Task actions</strong> in Focus to log it under <strong>Done today</strong> in Task, use <strong>Reply with files&hellip;</strong> to answer with the documents open in the view, right-click any tab to make a task, and keep light/dark theme in sync.</p>
         </div>
       </div>
       <p class="desc" style="margin-top: 16px;">Full setup and bridge details: <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">Using Focus and Task together &rarr;</a></p>
@@ -598,16 +623,16 @@
             <li><strong>3. Work in Now:</strong> Task picks one current task for <strong>Now</strong> based on due dates, chased threads, and your Contact priority (<code>Top</code>, <code>High</code>, <code>Normal</code>, <code>Low</code>). Switch anytime via <strong>Done ▾</strong> (<strong>Pause &amp; pick up later…</strong> or <strong>Tomorrow</strong>), <strong>Today's plan</strong>, or <strong>All tasks</strong>. Open the email or click <strong>Launch in Focus</strong> to open the project's files and tabs beside it.</li>
             <li><strong>4. Finish and track follow-ups:</strong> Click <strong>Done</strong> in Task (or in Focus's top bar) to log it under <strong>Done today</strong>. If your reply asked Alex for updated numbers, Task's local <strong>Sent Items</strong> scan adds that follow-up to <strong>Waiting on</strong>.</li>
           </ul>
-          <p><strong>Does Task change anything in Outlook?</strong> No. Task is read-only by default. Keeping, snoozing, completing, or dismissing a task updates only Task's local database. Task never sends, replies to, edits, moves, or deletes emails. The only optional Outlook write is <strong>"Mark email as read in Outlook"</strong> when you triage or act on a task, which is off by default in <strong>Settings &rarr; Mail</strong>.</p>
+          <p><strong>Does Task change anything in Outlook?</strong> Task never sends, moves, or deletes mail. Keeping, snoozing, completing, or dismissing a task updates only Task's local database. A few optional actions you trigger yourself do touch Outlook: <strong>Mark email as read in Outlook</strong> (off by default in <strong>Settings &rarr; Mail</strong>), and <strong>Reply with files&hellip;</strong> or <strong>Schedule meeting&hellip;</strong>, which open a pre-filled, <strong>unsent</strong> Outlook reply or meeting invite for you to review and send.</p>
         </div>
         <div class="feature-block">
           <h3>1. Now and Today's plan</h3>
-          <p><strong>Now</strong> puts your current task on the left beside <strong>Today's plan</strong> on the right. The left pane shows a source pill (<code>Outlook</code>, <code>Teams</code>, <code>Meeting</code>, <code>Note</code>, <code>Voice</code>, <code>Screen</code>, <code>Copilot</code>), a live in-memory Outlook preview with an on-demand local Qwen <strong>Summarize</strong> button, <strong>Launch in Focus</strong>, a <strong>Done ▾</strong> split button (1-click <strong>Done</strong>, or <strong>Pause &amp; pick up later…</strong> / <strong>Tomorrow</strong>), <strong>Dismiss</strong>, a daily <strong>Copilot check-in</strong> banner, and <strong>Done today</strong> + <strong>Wrap up</strong> below. The right pane shows shaded meetings, drag-to-reorder task slots, and a Won't-fit section.</p>
+          <p><strong>Now</strong> puts your current task on the left beside <strong>Today's plan</strong> on the right. The left pane shows a source pill (<code>Outlook</code>, <code>Teams</code>, <code>Meeting</code>, <code>Note</code>, <code>Voice</code>, <code>Screen</code>, <code>Copilot</code>), a one-sentence local AI summary under the title (saved locally, so it shows at once even when Outlook is closed), a live Outlook preview, <strong>Launch in Focus</strong>, a <strong>Done ▾</strong> split button (1-click <strong>Done</strong>, or <strong>Pause &amp; pick up later…</strong> / <strong>Tomorrow</strong>), <strong>Dismiss</strong>, a daily <strong>Copilot check-in</strong> banner, and <strong>Done today</strong> + <strong>Wrap up</strong> below. The right pane shows your meetings, task slots you can drag to reorder, and what won't fit today.</p>
           <figure class="shot">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" alt="Task Now screen in light mode with 3-group sidebar, source pill, Done split button and Dismiss, live email preview, and Today's plan on the right" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" alt="Task's Now screen: the current task with its email preview on the left and today's plan on the right" loading="lazy" />
             </a>
-            <figcaption>Now + Today's plan in light mode with the 3-group sidebar, Done split button, source pill, and drag-to-reorder task slots.</figcaption>
+            <figcaption>Now and Today's plan.</figcaption>
           </figure>
         </div>
 
@@ -616,32 +641,32 @@
           <p>Open <strong>Triage</strong> from the sidebar (with a live count badge) or from the banner on <strong>Now</strong>. Review Outlook asks one at a time beside a live preview, with <code>1 of N</code> and <strong>↻</strong> inside the card header: <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong> (<code>K / S / D / N</code>). Chased items sort first, and <code>F5</code> refreshes.</p>
           <figure class="shot">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" alt="Task Triage in light mode with 3-group sidebar, compact card header, 4 decision buttons, and live Outlook email preview" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" alt="Task's Triage screen: one new ask with Keep, Tomorrow, Done, and Dismiss beside the email preview" loading="lazy" />
             </a>
-            <figcaption>Triage with compact card header, live Outlook email preview, and one-click decisions.</figcaption>
+            <figcaption>Triage: one ask at a time, one click to decide.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
           <h3>3. All tasks, Waiting on, and Contacts</h3>
-          <p><strong>All tasks</strong> lists active and snoozed tasks with full unwrapped titles, source labels, urgency bars (red and amber), and closed-state colors. Click the <strong>Category</strong> pill in the top header to assign or create a category inline (local Qwen learns to suggest categories from past examples). The unified action bar puts <strong>Launch in Focus</strong>, <strong>Done ▾</strong>, <strong>Dismiss</strong>, <strong>Open in Outlook</strong>, <strong>Latest in thread</strong>, <strong>Ask Copilot</strong>, and <strong>⋯</strong> (including <strong>Fold into…</strong> to merge duplicates with Undo) in one row, above a timeline where you can edit your own notes inline. <strong>Waiting on</strong> scans <strong>Sent Items</strong> automatically, and <strong>Contacts</strong> groups people by domain, Outlook GAL team, or topic in a <strong>List</strong> view (with personal memos and priority tiers) or a zoomable <strong>Org Chart Map</strong>.</p>
+          <p><strong>All tasks</strong> lists active and snoozed tasks with full unwrapped titles, source labels, urgency bars (red and amber), and closed-state colors. Click the <strong>Category</strong> pill in the top header to assign or create a category inline (local Qwen learns to suggest categories from past examples). The unified action bar puts <strong>Launch in Focus</strong>, <strong>Done ▾</strong>, <strong>Dismiss</strong>, <strong>Open in Outlook</strong>, <strong>Latest in thread</strong>, <strong>Ask Copilot</strong>, and <strong>⋯</strong> (including <strong>Schedule meeting&hellip;</strong> and <strong>Fold into…</strong> to merge duplicates with Undo) in one row, above a timeline where you can edit your own notes inline. <strong>Waiting on</strong> scans <strong>Sent Items</strong> automatically, and <strong>Contacts</strong> groups people by domain, Outlook GAL team, or topic in a <strong>List</strong> view (with personal memos and priority tiers) or a zoomable <strong>Org Chart Map</strong>.</p>
           <figure class="shot">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" alt="Task All tasks view in light mode with source pills, top-header Category pill, unified action bar, live email preview, and editable timeline" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" alt="Task's All tasks screen: a list of tasks with the selected task's actions, email preview, and notes" loading="lazy" />
             </a>
-            <figcaption>All tasks split view with source pills, top-header Category pill, unified action bar, live email preview, and timeline.</figcaption>
+            <figcaption>All tasks with the selected task's actions, email, and notes.</figcaption>
           </figure>
           <figure class="shot" style="margin-top: 16px;">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" alt="Task Waiting on view in light mode showing tasks delegated to others with live sent-email preview" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" alt="Task's Waiting on screen: asks you sent to others, with the sent email beside them" loading="lazy" />
             </a>
-            <figcaption>Waiting on tracking delegated asks from Sent Items with live sent-email previews.</figcaption>
+            <figcaption>Waiting on: what you asked others for, found in Sent Items.</figcaption>
           </figure>
           <figure class="shot" style="margin-top: 16px;">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" alt="Task Contacts view in light mode showing Team/Org hierarchy, personal memos, cobalt open-task pills, and Low/Normal/High/Top priority" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" alt="Task's Contacts screen: people grouped by team, with notes, open tasks, and priority" loading="lazy" />
             </a>
-            <figcaption>Contacts with Team/Org hierarchy, personal memos, open-task pills, and List | Map Org Chart toggle.</figcaption>
+            <figcaption>Contacts grouped by team, with your notes and each person's open tasks.</figcaption>
           </figure>
         </div>
 
@@ -649,23 +674,24 @@
           <h3>4. This week, quick capture, and Your work</h3>
           <ul>
             <li><strong>This week:</strong> Switch weeks with <code>&lt;</code> and <code>&gt;</code> arrows to review completed tasks, Slipped items, and Owed items. Every task opens on click.</li>
-            <li><strong>Quick capture:</strong> Press <code>Ctrl+Alt+Space</code> to type or hold <code>Space</code> to dictate via local Whisper; press <code>Ctrl+Alt+V</code> for <strong>Smart Clipboard Capture</strong> (local Qwen extracts a clean 1-line title, requester, and due date while saving the full pasted text in notes); or press <code>Win+Shift+A</code> to OCR a screen region. After meetings, a dismissible popup offers quick capture with hold-<code>Space</code> voice-to-text.</li>
+            <li><strong>Quick capture:</strong> Press <code>Ctrl+Alt+Space</code> to type or hold <code>Space</code> to dictate via local Whisper; press <code>Ctrl+Alt+V</code> for <strong>clipboard capture</strong> (Task detects where the text came from, such as Teams or Outlook, and local Qwen pulls out a 1-line title, requester, and due date while keeping the full text in notes); or press <code>Win+Shift+A</code> to OCR a screen region. After meetings, a dismissible popup offers quick capture with hold-<code>Space</code> voice-to-text.</li>
             <li><strong>Your work (Settings &rarr; You):</strong> Set your 1-line <strong>My role</strong>, <strong>Usually mine</strong>, and <strong>Usually not mine</strong> chips (or click <strong>Draft from my recent emails</strong>) to guide local Qwen3-4B during scanning and summaries, with opt-in background learning from completed tasks.</li>
           </ul>
           <figure class="shot">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" alt="Task This week view in light mode with centered week header, navigation arrows, completed tasks, Slipped, and Owed" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" alt="Task's This week screen: completed tasks plus what slipped and what you owe" loading="lazy" />
             </a>
-            <figcaption>This week with week navigation, completed tasks, and Slipped / Owed columns.</figcaption>
+            <figcaption>This week: done, slipped, and owed.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
           <h3>5. Ask Copilot (optional manual copy/paste)</h3>
+          <p><strong>Ask Copilot</strong> on any task is one click: it copies a full prompt about that task (the ask, the thread, your notes) for you to paste into Microsoft 365 Copilot. <strong>Summarize for Copilot</strong> copies your done tasks for a month, quarter, year, or all time, ready for a status report or review. Both only copy to the clipboard.</p>
           <p>Local Outlook COM cannot read Teams chats or meeting transcripts. <strong>Ask Copilot</strong> gives you an optional manual bridge in the sidebar: pick a date, click <strong>Copy prompt</strong>, paste it into your own Microsoft 365 Copilot window (the prompt asks for each person's email so Task can link them in Contacts), then click <strong>Paste reply</strong> (or <strong>Paste reply &rarr;</strong> right on <strong>Now</strong> to jump straight into review) to <strong>Keep</strong>, mark <strong>Done</strong> (<code>D</code>), or <strong>Dismiss</strong> suggested tasks one by one (<code>1 / N</code>). Matches to tasks you already closed are flagged with one-click <strong>Skip</strong>. Task never connects to Copilot or Microsoft Graph.</p>
           <figure class="shot shot-narrow">
             <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" alt="Task Ask Copilot review card in light mode with Keep, Done, and Dismiss buttons" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" alt="Task's Ask Copilot review card with Keep, Done, and Dismiss" loading="lazy" />
             </a>
             <figcaption>Ask Copilot review card on its dedicated sidebar screen.</figcaption>
           </figure>
@@ -685,20 +711,20 @@
           <p>Put a spreadsheet, Word doc, and browser tabs into one view, then split panes side-by-side or top-to-bottom. Project emails from Classic Outlook sit as compact icon tabs on the right side of the top bar (hover for the full subject, click to toggle a floating popup, or right-click <strong>Dock in view</strong>). Park finished views to hide them from your active list without losing their layout, or choose <strong>Close view and windows</strong> to close a view and its apps cleanly while keeping Save prompts safe.</p>
           <figure class="shot">
             <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" alt="Focus in light mode with split panes and compact right-side email icons" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" alt="Focus view split into two panes, with project emails as small tabs on the right of the top bar" loading="lazy" />
             </a>
-            <figcaption>Split-pane view in light mode with compact right-side Outlook email tabs.</figcaption>
+            <figcaption>Split panes, with project emails as small tabs on the right.</figcaption>
           </figure>
         </div>
 
         <div class="feature-block">
           <h3>2. Drag windows in and run your Task timer inline</h3>
-          <p>Drag any open window by its title bar onto a view (or <strong>+ New view</strong>). Press <code>Ctrl+T</code> for a new web tab inside the view, or <code>Ctrl+W</code> / <strong>Pop out</strong> to return a window tab to your desktop without closing the app. When paired with Task, the top bar shows your running task timer and <strong>Done</strong>, <strong>Snooze</strong>, and <strong>Note</strong> actions inline without adding extra vertical height.</p>
+          <p>Drag any open window by its title bar onto a view (or <strong>+ New view</strong>). An empty view shows a <strong>Launchpad</strong> (a mini desktop of your shortcuts plus your default browser's bookmarks) to start from. Press <code>Ctrl+T</code> for a new web tab inside the view, or <code>Ctrl+W</code> / <strong>Pop out</strong> to return a window tab to your desktop without closing the app. When paired with Task, the top bar shows your running task timer and one compact <strong>Task actions</strong> menu (Done, Snooze, Keep going, Note). <strong>Reply with files&hellip;</strong> opens an unsent Outlook reply with the view's Word, Excel, or PowerPoint files attached. <strong>Launch in Focus</strong> from Task always opens or brings forward the task's email.</p>
           <figure class="shot">
             <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" alt="Focus in light mode showing app tabs, web tabs, and the inline Task timer" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" alt="Focus with app tabs, web tabs, and the running Task timer in the top bar" loading="lazy" />
             </a>
-            <figcaption>Light mode workspace with app tabs, web tabs, and the inline Task timer.</figcaption>
+            <figcaption>App tabs, web tabs, and the running Task timer.</figcaption>
           </figure>
         </div>
 
@@ -707,13 +733,14 @@
           <ul>
             <li><strong><code>Ctrl+Alt+K</code></strong> opens the <strong>Quick switcher</strong> (remappable to <code>Ctrl+Alt+Space</code> or off in Settings; zero clash with Task's <code>Ctrl+Alt+Space</code>).</li>
             <li><strong><code>Alt+Q</code></strong> opens <strong>All Views</strong> to see every view's layout, jump into any pane, or close a view with <code>×</code>.</li>
+            <li>Hover Focus on the Windows taskbar to see a thumbnail for each view and click one to switch.</li>
             <li><strong><code>Alt+`</code></strong> cycles recent views, <strong><code>Ctrl+Alt+1…9</code></strong> jumps directly, and the optional <strong>floating switcher pill</strong> keeps views and your running Task timer one click away.</li>
           </ul>
           <figure class="shot shot-narrow">
             <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" alt="Focus floating switcher pill with Task timer chip above the Quick switcher in light mode" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" alt="Focus Quick switcher listing views, with the floating switcher pill above it" loading="lazy" />
             </a>
-            <figcaption>Floating switcher pill with Task timer chip and Quick switcher.</figcaption>
+            <figcaption>Quick switcher and the floating switcher pill.</figcaption>
           </figure>
         </div>
 
@@ -722,9 +749,9 @@
           <p>Focus ignores full-screen apps and anything on your <strong>Hands off</strong> list (such as games and anti-cheat software). It does not inspect their processes or draw over them.</p>
           <figure class="shot shot-narrow">
             <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" alt="Focus Settings with Task-aligned left-hand page list showing Updates, Shortcuts, and Hands off exclusions" loading="lazy" />
+              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" alt="Focus Settings open on the Hands off page" loading="lazy" />
             </a>
-            <figcaption>Focus Settings with left-rail navigation, Updates tab, and Hands off exclusions.</figcaption>
+            <figcaption>Settings: the Hands off list.</figcaption>
           </figure>
         </div>
       </div>
@@ -736,20 +763,28 @@
       <h2>How Task connects to Outlook (local processing and optional manual Copilot)</h2>
       <div class="pill-list">
         <div class="pill-item">
-          <strong>Local desktop Outlook COM (read-only by default)</strong>
-          <span>Task does not connect to Microsoft 365 cloud servers, Microsoft Graph, or Entra/Azure app registrations, and it never asks for passwords or OAuth tokens. It reads the Classic Outlook desktop app already open on your PC through standard Windows COM Automation. Task never sends, edits, moves, or deletes emails. The only optional write is <strong>"Mark email as read in Outlook"</strong> on triage/action, which is off by default in <strong>Settings &rarr; Mail</strong>.</span>
+          <strong>Local desktop Outlook COM</strong>
+          <span>Task does not connect to Microsoft 365 cloud servers, Microsoft Graph, or Entra/Azure app registrations, and it never asks for passwords or OAuth tokens. It reads the Classic Outlook desktop app already open on your PC through standard Windows COM Automation. Task never sends, moves, or deletes mail. Optional actions you trigger yourself can mark an email as read (off by default in <strong>Settings &rarr; Mail</strong>) or open a pre-filled, unsent Outlook reply (<strong>Reply with files&hellip;</strong>) or meeting invite (<strong>Schedule meeting&hellip;</strong>) for you to review and send.</span>
         </div>
         <div class="pill-item">
           <strong>On-device AI and local storage</strong>
-          <span>Task runs Qwen3-4B (for ask detection, optional live summaries, and category suggestions) and optional Whisper on your laptop's CPU/RAM, pausing on battery unless plugged in or triggered with <em>Read now</em>. Email bodies are never saved to disk; live previews stay in memory. There are no accounts, cloud sync, analytics, or crash uploads.</span>
+          <span>Task runs Qwen3-4B (ask detection, summaries, category suggestions) and optional Whisper on your laptop's CPU and RAM, pausing on battery unless plugged in or triggered with <em>Read now</em>. While a new email waits for the local model, its body is queued briefly in local <code>pipeline.db</code> and purged (<code>secure_delete</code>) as soon as it is read. Task's main SQLite database (<code>task.db</code>) never stores email bodies &mdash; only your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000). There are no accounts, cloud sync, analytics, or crash uploads.</span>
         </div>
         <div class="pill-item">
           <strong>Separate optional Ask Copilot flow (manual copy/paste)</strong>
-          <span>Task itself never sends data to Copilot or any cloud AI. If you use <strong>Ask Copilot</strong>, you copy a prompt into your own Microsoft 365 Copilot window and paste the reply back. Any data you paste into Microsoft 365 Copilot follows your organization's M365 tenant policy.</span>
+          <span>Task itself never sends data to Copilot or any cloud AI. If you use <strong>Ask Copilot</strong> or <strong>Summarize for Copilot</strong>, Task copies a prompt to your clipboard; you paste it into your own Microsoft 365 Copilot window. Anything you paste there follows your organization's Microsoft 365 policy.</span>
         </div>
         <div class="pill-item">
-          <strong>Network traffic and requirements</strong>
-          <span>Network calls are limited to user-triggered model downloads and GitHub Releases update checks (fixed URLs, SHA-256 verified). Runs on Windows 10/11 (64-bit) with no admin rights required, MIT licensed so IT/Security can inspect the code. Builds are unsigned personal releases, so click <em>More info &rarr; Run anyway</em> on SmartScreen.</span>
+          <strong>Network traffic</strong>
+          <span>Task and Focus check GitHub Releases for updates (turn this off in <strong>Settings &rarr; Updates &amp; Setup</strong> in Task, or <strong>Settings &rarr; Updates</strong> in Focus). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.</span>
+        </div>
+        <div class="pill-item">
+          <strong>Requirements</strong>
+          <span>Windows 10/11 (64-bit), no admin rights, and Classic Outlook for Task's mail reading. MIT licensed so IT and Security can inspect the code. Builds are unsigned personal releases: on SmartScreen click <em>More info &rarr; Run anyway</em>.</span>
+        </div>
+        <div class="pill-item">
+          <strong>Where data lives and how to uninstall</strong>
+          <span>Task keeps its data in <code>%LOCALAPPDATA%\Task</code>, Focus in <code>%LOCALAPPDATA%\Focus</code>, and the bridge setting in <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>. Remove Task from <strong>Settings &rarr; Apps &rarr; Installed apps</strong> (it asks whether to delete its data). Remove Focus by quitting it from the tray, then deleting <code>%LOCALAPPDATA%\Programs\Focus</code> and its Start Menu shortcut, and optionally <code>%LOCALAPPDATA%\Focus</code>.</span>
         </div>
       </div>
     </section>
@@ -763,7 +798,7 @@
   <script>
     const apps = [
       { id: "card-bundle", repo: "raskinbobbies/raskinbobbies.github.io", label: "Bundle", primary: true },
-      { id: "card-task", repo: "raskinbobbies/task-app", label: "Task", primary: false },
+      { id: "card-task", repo: "raskinbobbies/task-app", label: "Task", primary: false, preferExe: true },
       { id: "card-focus", repo: "raskinbobbies/focus-app", label: "Focus", primary: false }
     ];
 
@@ -828,7 +863,8 @@
         const sums = assets.find(a => /sha256/i.test(a.name));
 
         actionsEl.innerHTML = "";
-        const mainAsset = zip || exe;
+        const mainAsset = app.preferExe ? (exe || zip) : (zip || exe);
+        const otherAsset = mainAsset === zip ? exe : zip;
         if (mainAsset) {
           const a = document.createElement("a");
           a.className = app.primary ? "btn primary" : "btn";
@@ -836,11 +872,11 @@
           a.textContent = `Download ${mainAsset.name} (${formatSize(mainAsset.size)})`;
           actionsEl.appendChild(a);
         }
-        if (zip && exe) {
+        if (mainAsset && otherAsset) {
           const a = document.createElement("a");
           a.className = "btn";
-          a.href = exe.browser_download_url;
-          a.textContent = `${exe.name} (${formatSize(exe.size)})`;
+          a.href = otherAsset.browser_download_url;
+          a.textContent = `${otherAsset.name} (${formatSize(otherAsset.size)})`;
           actionsEl.appendChild(a);
         }
         if (!mainAsset) {
@@ -900,13 +936,17 @@
     // Quick-install PowerShell switcher & Copy button
     const qiCmd = document.getElementById("qi-cmd");
     const qiCopy = document.getElementById("qi-copy");
-    const qiTabs = Array.from(document.querySelectorAll(".qi-tab"));
+    const qiInspect = document.getElementById("qi-inspect");
+    const qiTabs = Array.from(document.querySelectorAll(".quick-install .qi-tab[data-qi-cmd]"));
     let copyTimer = null;
 
     qiTabs.forEach(tab => {
       tab.addEventListener("click", () => {
         qiTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
         qiCmd.textContent = tab.dataset.qiCmd;
+        const script = tab.dataset.qiScript || "install.ps1";
+        qiInspect.href = `https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/${script}`;
+        qiInspect.textContent = `Inspect ${script} \u2192`;
         qiCopy.textContent = "Copy";
       });
     });

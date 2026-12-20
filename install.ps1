@@ -5,6 +5,14 @@
 #   Focus only:     irm https://raskinbobbies.github.io/install-focus.ps1 | iex
 #
 # Verifies every download against the release's SHA256SUMS.txt before running or extracting.
+# The one-liner fetches this script from the main branch. To review it first, open
+# https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1, pin a commit SHA in the raw URL,
+# or download the files yourself from each app's GitHub Releases page.
+#
+# Environment variables:
+#   TASK_FOCUS_FORCE=1          Reinstall even when the installed version already matches the latest release.
+#   TASK_FOCUS_INSTALL_APP      Both (default), Task or Focus. Set by install-task.ps1 / install-focus.ps1.
+#   TASK_FOCUS_SKIP_AUTO_RUN    Define the function without running it (for testing).
 
 function Install-TaskAndFocus {
     [CmdletBinding()]
@@ -34,7 +42,20 @@ function Install-TaskAndFocus {
     }
 
     function Get-LatestRelease([string]$repo) {
-        $raw = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=100" -Headers $headers
+        try {
+            $raw = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=100" -Headers $headers
+        } catch {
+            $status = $null
+            if ($_.Exception.Response) { try { $status = [int]$_.Exception.Response.StatusCode } catch { } }
+            if ($status -eq 403 -or $status -eq 429 -or "$($_.Exception.Message)" -match 'rate limit') {
+                $codeNote = if ($status) { "HTTP $status, most likely " } else { '' }
+                throw ("GitHub refused the release lookup for $repo (${codeNote}its hourly rate limit for " +
+                    "unsigned-in requests). Wait an hour and try again, or download the release yourself from " +
+                    "https://github.com/$repo/releases/latest")
+            }
+            throw ("Could not reach GitHub to look up the latest $repo release: $($_.Exception.Message). " +
+                "You can download it yourself from https://github.com/$repo/releases/latest")
+        }
         $releases = if ($raw -is [System.Array]) { $raw } elseif ($null -ne $raw) { @($raw) } else { @() }
         $best = $null
         $bestKey = $null
@@ -154,35 +175,92 @@ function Install-TaskAndFocus {
                 $sums = Download-Asset $rel 'SHA256SUMS.txt' $tempDir
                 Assert-Sha256 $zip.Path $zip.Name $sums.Path
 
-                $stageDir = Join-Path $tempDir 'focus-stage'
-                Expand-Archive -Path $zip.Path -DestinationPath $stageDir -Force
+                # Extract into a staging folder next to the install folder (same volume, so the swap is a rename).
+                $programsDir = Split-Path -Parent $installDir
+                New-Item -ItemType Directory -Path $programsDir -Force | Out-Null
+                $suffix = [guid]::NewGuid().ToString('N').Substring(0, 8)
+                $stageDir = Join-Path $programsDir ("Focus.new-" + $suffix)
+                $backupDir = Join-Path $programsDir ("Focus.bak-" + $suffix)
+                try {
+                    Expand-Archive -Path $zip.Path -DestinationPath $stageDir -Force
+                } catch {
+                    Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+                    throw
+                }
+                if (-not (Test-Path (Join-Path $stageDir 'Focus.exe'))) {
+                    Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+                    throw "The Focus download did not contain Focus.exe. Nothing was changed."
+                }
 
-                # Stop running Focus processes cleanly so binaries can be replaced.
+                # Ask Focus to close itself first (it saves its views), then force only what is left.
+                $focusWasRunning = [bool](Get-Process -Name 'Focus' -ErrorAction SilentlyContinue)
+                if ($focusWasRunning) {
+                    Write-Host '  Asking Focus to close...'
+                    foreach ($p in @(Get-Process -Name 'Focus' -ErrorAction SilentlyContinue)) {
+                        try { [void]$p.CloseMainWindow() } catch { }
+                    }
+                    $deadline = (Get-Date).AddSeconds(3)
+                    while ((Get-Date) -lt $deadline -and (Get-Process -Name 'Focus' -ErrorAction SilentlyContinue)) {
+                        Start-Sleep -Milliseconds 200
+                    }
+                }
                 foreach ($procName in @('Focus', 'FocusHelper')) {
                     Get-Process -Name $procName -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
                 }
-                Start-Sleep -Milliseconds 400
-
-                New-Item -ItemType Directory -Path $installDir -Force | Out-Null
-                Copy-Item -Path (Join-Path $stageDir '*') -Destination $installDir -Recurse -Force
-                Set-Content -Path $verFile -Value $rel.tag_name -Encoding Ascii -NoNewline
-
-                if (Test-Path $focusExe) {
-                    $startMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
-                    $lnkPath = Join-Path $startMenuDir 'Focus.lnk'
-                    $ws = New-Object -ComObject WScript.Shell
-                    $sc = $ws.CreateShortcut($lnkPath)
-                    $sc.TargetPath = $focusExe
-                    $sc.WorkingDirectory = $installDir
-                    $sc.Description = 'Focus - workspace companion for Windows'
-                    $sc.Save()
+                $deadline = (Get-Date).AddSeconds(5)
+                while ((Get-Date) -lt $deadline -and (Get-Process -Name 'Focus', 'FocusHelper' -ErrorAction SilentlyContinue)) {
+                    Start-Sleep -Milliseconds 200
                 }
+                if (Get-Process -Name 'Focus', 'FocusHelper' -ErrorAction SilentlyContinue) {
+                    Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+                    throw "Focus is still running and could not be stopped. Quit it from the tray and run the installer again."
+                }
+
+                # Swap: current -> .bak, stage -> current. Roll back if the second move fails.
+                $hadOld = Test-Path $installDir
+                if ($hadOld) {
+                    try {
+                        Move-Item -Path $installDir -Destination $backupDir
+                    } catch {
+                        Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+                        throw "Could not move the current Focus aside ($($_.Exception.Message)). Close any window using $installDir and try again. Nothing was changed."
+                    }
+                }
+                try {
+                    Move-Item -Path $stageDir -Destination $installDir
+                } catch {
+                    if ($hadOld -and (Test-Path $backupDir) -and -not (Test-Path $installDir)) {
+                        Move-Item -Path $backupDir -Destination $installDir
+                    }
+                    Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+                    throw "Could not replace $installDir ($($_.Exception.Message)). The previous Focus was restored."
+                }
+
+                $startMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
+                $lnkPath = Join-Path $startMenuDir 'Focus.lnk'
+                $ws = New-Object -ComObject WScript.Shell
+                $sc = $ws.CreateShortcut($lnkPath)
+                $sc.TargetPath = $focusExe
+                $sc.WorkingDirectory = $installDir
+                $sc.Description = 'Focus - workspace companion for Windows'
+                $sc.Save()
+                if (-not (Test-Path $lnkPath)) {
+                    throw "Focus was installed to $installDir, but the Start Menu shortcut could not be created."
+                }
+
+                Set-Content -Path $verFile -Value $rel.tag_name -Encoding Ascii -NoNewline
+                if ($hadOld) { Remove-Item -Path $backupDir -Recurse -Force -ErrorAction SilentlyContinue }
                 Write-Host "  Focus $($rel.tag_name) installed to $installDir (Start Menu shortcut created)." -ForegroundColor Green
+
+                if ($focusWasRunning) {
+                    Start-Process -FilePath $focusExe -WorkingDirectory $installDir
+                    Write-Host '  Relaunched Focus.' -ForegroundColor Green
+                }
             }
         }
 
         Write-Host ''
-        Write-Host 'All done! Future updates happen inside each app (Settings -> Updates).' -ForegroundColor Green
+        Write-Host 'All done! Future updates happen inside each app (Task: Settings -> Updates & Setup; Focus: Settings -> Updates).' -ForegroundColor Green
     }
     finally {
         Remove-Item -Path $tempDir -Recurse -Force -ErrorAction SilentlyContinue
