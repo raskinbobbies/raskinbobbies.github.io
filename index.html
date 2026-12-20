@@ -202,7 +202,7 @@
       color: var(--d-ink);
     }
     .demo .ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .demo button { font: inherit; color: inherit; }
+    :where(.demo button) { font: inherit; color: inherit; }
     .demo [hidden] { display: none !important; }
     .demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
     .demo-step {
@@ -292,9 +292,10 @@
     .orig-h { font-size: 12px; color: var(--d-muted); margin-bottom: 4px; }
     .tr-progress { display: flex; align-items: center; gap: 10px; max-width: 620px; margin: 0 auto 18px; font-size: 12px; color: var(--d-muted); }
     .tr-track { flex: 1; height: 3px; background: var(--d-line); border-radius: 2px; overflow: hidden; }
-    .tr-fill { display: block; height: 100%; width: 50%; background: var(--d-accent); }
+    .tr-fill { display: block; height: 100%; width: 0; background: var(--d-accent); }
     .tc-empty { padding-top: 24px; }
     .muted { color: var(--d-muted); margin: 0; }
+    [data-part="done-today"] { margin-top: 20px; }
     .done-list { list-style: none; margin: 0; padding: 0; }
     .done-list li { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 6px; background: var(--d-done-soft); color: var(--d-done); font-size: 14px; }
     .done-list li span { color: var(--d-ink); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.35); }
@@ -309,13 +310,15 @@
       display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; min-height: 36px;
       border: 0; border-radius: 4px; background: transparent; text-align: left; font-size: 13.5px; cursor: pointer;
     }
-    .demo .menu button:hover, .demo .menu button:focus-visible { background: rgba(0, 0, 0, 0.06); outline: none; }
+    .demo .menu button:focus-visible { outline: 2px solid var(--d-accent); outline-offset: -3px; }
+    .demo .menu button:hover, .demo .menu button:focus-visible { background: rgba(0, 0, 0, 0.06); }
     .demo .menu [aria-checked="true"] { font-weight: 600; }
     .demo .pop { width: 300px; padding: 12px; }
     .pop-h { font-weight: 600; font-size: 14px; }
     .pop-sub { margin: 2px 0 8px; font-size: 12.5px; color: var(--d-muted); }
     .pop label { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: 13.5px; cursor: pointer; }
     .pop label small { color: var(--d-muted); font-size: 12px; }
+    .pop .b:disabled { opacity: 0.55; cursor: not-allowed; }
     .pop input { width: 16px; height: 16px; accent-color: var(--d-accent); margin: 0; }
     .pop-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 
@@ -345,11 +348,11 @@
     .fw-add { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--d-muted); cursor: pointer; }
     .fw-add:hover { background: rgba(0, 0, 0, 0.05); }
     .fw-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
-    .fw-timer { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .fw-timer { padding: 3px 8px; border: 1px solid var(--d-accent-border); border-radius: 16px; background: var(--d-accent-soft); color: var(--d-accent); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--d-accent); }
     .fw-timer.is-paused .tdot { background: var(--d-muted); }
     .fw-donepill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 12px; background: var(--d-done-soft); color: var(--d-done); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-    .fw-donepill .ic { width: 12px; height: 12px; }
+    .fw-donepill.is-muted { background: var(--d-subtle); color: var(--d-muted); }
     .fw .caps { height: 44px; }
     .fw-body { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 6px 6px; min-height: 470px; }
     .fw-pane { background: #fff; border: 1px solid var(--d-stroke); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
@@ -419,8 +422,13 @@
       .demo .b { min-height: 40px; }
       .demo .b-icon { width: 40px; height: 40px; }
       .tc-actions .b-primary { flex: 1 1 100%; }
-      .fw-top { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "pill . right" "tabs tabs add"; height: auto; padding: 8px; gap: 8px 6px; }
-      .fw-pillwrap { grid-area: pill; }
+      .fw-top { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; grid-template-areas: "pill right right" "tabs tabs add"; height: auto; padding: 8px; gap: 8px 6px; }
+      .demo-step, .demo-reset, .demo .menu button, .pop label { min-height: 40px; }
+      .demo .b-chev { min-width: 40px; min-height: 40px; }
+      .fw-pillwrap { grid-area: pill; min-width: 0; }
+      .fw-pill, .fw-pill [data-text="view-name"] { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+      .fw-pill .ic { flex: none; }
+      .fw-donepill { padding: 3px 6px; }
       .fw-tabs { grid-area: tabs; }
       .fw-add { grid-area: add; width: 40px; height: 40px; }
       .fw-right { grid-area: right; }
@@ -730,7 +738,7 @@
                   <div class="tr-progress"><span data-text="tr-count">1 of 2</span><span class="tr-track"><span class="tr-fill" data-fill></span></span></div>
                   <article class="tcard" data-part="tr-card" aria-labelledby="tr-title">
                     <div class="tc-top">
-                      <span class="pill-src"><svg class="ic"><use href="#i-mail"/></svg>Email</span>
+                      <span class="pill-src"><svg class="ic"><use href="#i-mail"/></svg>Outlook</span>
                       <span class="tc-meta" data-text="tr-meta">Alex Chen · 10 min ago</span>
                     </div>
                     <h3 class="tc-title" id="tr-title" tabindex="-1" data-text="tr-title">Send updated Q3 budget before Thu 3pm</h3>
@@ -756,7 +764,7 @@
                 <div class="screen" data-screen="now" hidden>
                   <article class="tcard now-card" data-part="now-card" aria-labelledby="now-title">
                     <div class="tc-top">
-                      <span class="pill-src"><svg class="ic"><use href="#i-mail"/></svg>Email</span>
+                      <span class="pill-src"><svg class="ic"><use href="#i-mail"/></svg>Outlook</span>
                       <span class="tc-icons">
                         <button type="button" class="b-icon" data-act="util" data-msg="Opens the mail in Outlook" aria-label="Open in Outlook" title="Open in Outlook"><svg class="ic"><use href="#i-ext"/></svg></button>
                         <button type="button" class="b-icon" data-act="util" data-msg="Opens the latest mail in this thread" aria-label="Latest in thread" title="Latest in thread"><svg class="ic"><use href="#i-thread"/></svg></button>
@@ -788,14 +796,16 @@
                     </div>
                   </article>
                   <div class="tcard tc-empty" data-part="now-out" hidden>
-                    <h3 class="tc-title sm" tabindex="-1" data-text="out-title">Done today · 1 completed</h3>
-                    <ul class="done-list" data-part="done-list"><li><svg class="ic"><use href="#i-check"/></svg><span data-text="done-item">Send updated Q3 budget before Thu 3pm</span></li></ul>
-                    <p class="muted" data-text="out-note">Nothing else is waiting in Now.</p>
+                    <h3 class="tc-title sm" tabindex="-1">Nothing in Now — keep something in Triage.</h3>
                     <div class="tc-actions">
-                      <button type="button" class="b" data-goto="focus">Try Focus view →</button>
+                      <button type="button" class="b" data-goto="triage">Go to Triage</button>
                       <button type="button" class="b b-ghost" data-act="reset">Reset</button>
                     </div>
                   </div>
+                  <section class="tcard" data-part="done-today" hidden>
+                    <h3 class="tc-title sm">Done today</h3>
+                    <ul class="done-list" data-part="done-list"></ul>
+                  </section>
                 </div>
               </div>
 
@@ -824,19 +834,20 @@
               <div class="fw-tabs" role="group" aria-label="Tabs in this view" data-part="tabs"></div>
               <button type="button" class="fw-add" aria-label="Add a web tab or an open window" title="Add" data-act="util" data-msg="Adds a web tab or an open window"><svg class="ic"><use href="#i-plus"/></svg></button>
               <div class="fw-right">
-                <span class="fw-timer" data-part="timer" aria-label="Task timer"><span class="tdot"></span><span data-text="timer">25:00</span></span>
-                <span class="fw-donepill" data-part="donepill" hidden>Marked done in Task <svg class="ic"><use href="#i-check"/></svg></span>
+                <span class="fw-timer" role="timer" data-part="timer" aria-label="Task timer"><span class="tdot"></span><span data-text="timer">25:00</span></span>
+                <span class="fw-donepill" data-part="donepill" hidden></span>
                 <div class="fw-taskwrap">
-                  <button type="button" class="fw-task" aria-haspopup="menu" aria-expanded="false" data-menu="m-task" title="Task actions (Done, Snooze, Note, Reply with files)">Task<svg class="ic"><use href="#i-down"/></svg></button>
+                  <button type="button" class="fw-task" aria-haspopup="menu" aria-expanded="false" data-menu="m-task" title="Task actions (Done, Snooze, Reply with files)">Task<svg class="ic"><use href="#i-down"/></svg></button>
                   <div class="menu menu-r" id="m-task" role="menu" aria-label="Task actions" hidden>
+                    <button type="button" role="menuitem" data-act="done">Done</button>
+                    <button type="button" role="menuitem" data-act="snooze">Snooze</button>
                     <button type="button" role="menuitem" data-act="reply">Reply with files…</button>
-                    <button type="button" role="menuitem" data-act="done">Mark done</button>
-                    <button type="button" role="menuitem" data-act="snooze">Snooze to tomorrow</button>
                   </div>
                   <div class="pop" id="p-reply" role="dialog" aria-label="Reply with files" hidden>
                     <div class="pop-h">Reply with files</div>
                     <p class="pop-sub">Attach files open in this view</p>
                     <div data-part="reply-files"></div>
+                    <p role="status" data-part="file-warning" hidden>Select at least one file</p>
                     <div class="pop-actions">
                       <button type="button" class="b b-ghost" data-act="close-pop">Cancel</button>
                       <button type="button" class="b b-primary" data-act="open-draft">Open reply draft</button>
@@ -1008,6 +1019,9 @@
           </ul>
           <div class="shots">
             <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" alt="Task’s Now screen with the current task, email preview and daily schedule" loading="lazy" /></a>
+            </figure>
+            <figure class="shot">
               <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" alt="Triage screen: one new ask with Keep, Tomorrow, Done, and Dismiss beside the email preview" loading="lazy" /></a>
               <figcaption>Triage</figcaption>
             </figure>
@@ -1060,6 +1074,14 @@
             <li><strong>Park and close:</strong> park finished views to hide them without losing their layout, or <strong>Close view and windows</strong> to close a view and its apps while keeping Save prompts safe. Quitting Focus returns every app to your desktop.</li>
             <li><strong>Task bar:</strong> with Task connected, the top bar shows the running timer, the <strong>Task ▾</strong> menu, and <strong>Reply with files&hellip;</strong>.</li>
           </ul>
+          <div class="shots">
+            <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" alt="Focus split into two panes with project email tabs" loading="lazy" /></a>
+            </figure>
+            <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" alt="Focus app and web tabs with the Task timer running" loading="lazy" /></a>
+            </figure>
+          </div>
         </div>
       </details>
 
@@ -1410,8 +1432,9 @@
       const START = 25 * 60;
       let S;
       function fresh() {
-        return { step: "triage", card: 0, triaged: [], task: null, status: "open", view: "q3",
-          doc: { q3: "xlsx", vr: "deck" }, active: { q3: "xlsx", vr: "deck" }, secs: START };
+        return { step: "triage", view: "q3",
+          tasks: TASKS.map(t => ({ ...t, status: "triage", secs: START })),
+          doc: { q3: "xlsx", vr: "deck" }, active: { q3: "xlsx", vr: "deck" } };
       }
 
       // ---------- Toast + live announcements ----------
@@ -1425,40 +1448,42 @@
       }
 
       // ---------- Menus and popovers ----------
-      let openMenu = null;
-      function closeMenus(returnFocus) {
-        $$(".menu, .pop").forEach(m => { m.hidden = true; });
+      let overlayTrigger = null;
+      function closeOverlays(returnFocus) {
+        $$(".menu, .pop, #d-draft").forEach(m => { m.hidden = true; });
         $$("[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", "false"));
-        if (returnFocus && openMenu) openMenu.focus();
-        openMenu = null;
+        if (returnFocus && overlayTrigger) overlayTrigger.focus();
+        overlayTrigger = null;
       }
       function toggleMenu(btn) {
         const menu = document.getElementById(btn.dataset.menu);
         const wasOpen = !menu.hidden;
-        closeMenus(false);
+        closeOverlays(false);
         if (wasOpen) return;
         menu.hidden = false;
         btn.setAttribute("aria-expanded", "true");
-        openMenu = btn;
-        const first = menu.querySelector("button");
+        overlayTrigger = btn;
+        const first = menu.querySelector("button:not([hidden])");
         if (first) first.focus();
       }
 
       // ---------- Rendering ----------
       const ficon = icon => '<span class="ficon ' + icon + '">' + (icon === "m" ? '<svg class="ic"><use href="#i-mail"/></svg>' : { x: "X", p: "P", d: "A" }[icon]) + "</span>";
-      function task() { return TASKS[S.task == null ? 0 : S.task]; }
+      function nowTask() { return S.tasks.find(t => t.status === "open"); }
+      function viewTask() { return S.tasks.find(t => t.view === S.view); }
+      function pendingTask() { return S.tasks.find(t => t.status === "triage"); }
 
       function renderTriage() {
-        const left = [0, 1].filter(i => !S.triaged.includes(i));
-        $('[data-part="tr-card"]').hidden = left.length === 0;
-        $('[data-part="tr-empty"]').hidden = left.length !== 0;
+        const left = S.tasks.filter(t => t.status === "triage");
+        const count = TASKS.length - left.length;
+        $('[data-part="tr-card"]').hidden = !left.length;
+        $('[data-part="tr-empty"]').hidden = !!left.length;
         txt("badge", String(left.length));
-        $('[data-text="badge"]').hidden = left.length === 0;
-        const pos = Math.min(S.triaged.length + 1, 2);
-        txt("tr-count", left.length ? pos + " of 2" : "2 of 2");
-        $("[data-fill]").style.width = (left.length ? pos * 50 : 100) + "%";
-        if (!left.length) return;
-        const t = TASKS[S.card];
+        $('[data-text="badge"]').hidden = !left.length;
+        txt("tr-count", Math.min(count + 1, TASKS.length) + " of " + TASKS.length);
+        $("[data-fill]").style.width = (count / TASKS.length) * 100 + "%";
+        const t = left[0];
+        if (!t) return;
         txt("tr-meta", t.who + " · " + t.ago);
         txt("tr-title", t.title);
         txt("tr-subj", t.subj);
@@ -1466,23 +1491,16 @@
       }
 
       function renderNow() {
-        const t = task();
-        const open = S.status === "open";
-        $('[data-part="now-card"]').hidden = !open;
-        $('[data-part="now-out"]').hidden = open;
+        const done = S.tasks.filter(t => t.status === "done");
+        $('[data-part="done-today"]').hidden = !done.length;
+        $('[data-part="done-list"]').innerHTML = done.map(t =>
+          '<li><svg class="ic"><use href="#i-check"/></svg><span>' + esc(t.title) + '</span></li>').join("");
+        const t = nowTask();
+        $('[data-part="now-card"]').hidden = !t;
+        $('[data-part="now-out"]').hidden = !!t;
+        if (!t) return;
         txt("now-title", t.title); txt("now-who", t.who); txt("now-due", t.due); txt("now-sum", t.sum);
         txt("now-from", t.who); txt("now-subj", t.subj); txt("now-body", t.body);
-        const outs = {
-          done: ["Done today · 1 completed", "Nothing else is waiting in Now."],
-          snoozed: ["Back tomorrow", "Snoozed to tomorrow. It comes back to Now at 9:00."],
-          dismissed: ["Dismissed for today", "Nothing else is waiting in Now."]
-        };
-        if (!open) {
-          txt("out-title", outs[S.status][0]);
-          txt("out-note", outs[S.status][1]);
-          txt("done-item", t.title);
-          $('[data-part="done-list"]').hidden = S.status !== "done";
-        }
       }
 
       function renderFocus() {
@@ -1502,14 +1520,18 @@
           '<div class="fp-h">' + ficon(tab.icon) +
           (isMail ? "Outlook · " : "") + esc(tab.label) + "</div><div class=\"fp-b\">" + tab.body + "</div></section>";
         $('[data-part="panes"]').innerHTML = pane(doc, false) + pane(mail, true);
-        const finished = S.status !== "open";
+        const { status } = viewTask();
+        const finished = status !== "open" && status !== "triage";
         $('[data-part="timer"]').hidden = finished;
-        $('[data-part="donepill"]').hidden = S.status !== "done";
-        renderTimer();
+        const pill = $('[data-part="donepill"]');
+        pill.hidden = !finished;
+        pill.textContent = { done: "Done ✓", snoozed: "Snoozed", dismissed: "Dismissed" }[status] || "";
+        pill.classList.toggle("is-muted", status !== "done");
+        $$('#m-task [data-act="done"], #m-task [data-act="snooze"]').forEach(b => { b.hidden = finished; });
       }
 
       function renderTimer() {
-        const m = Math.floor(S.secs / 60), s = S.secs % 60;
+        const m = Math.floor(viewTask().secs / 60), s = viewTask().secs % 60;
         txt("timer", (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s);
         $('[data-part="timer"]').classList.toggle("is-paused", !running());
       }
@@ -1534,14 +1556,14 @@
         syncTimer();
       }
 
-      // ---------- Timer: ticks only while the Focus step shows, the task is open and the page is visible ----------
+      // ---------- Timer: ticks only while the Focus step shows, the task is actionable and the page is visible ----------
       let tick = 0;
-      function running() { return S.step === "focus" && S.status === "open" && !document.hidden && S.secs > 0; }
+      function running() { return S.step === "focus" && ["open", "triage"].includes(viewTask().status) && !document.hidden && viewTask().secs > 0; }
       function syncTimer() {
         if (running() && !tick) {
           tick = setInterval(() => {
             if (!running()) { syncTimer(); return; }
-            S.secs -= 1;
+            viewTask().secs -= 1;
             renderTimer();
           }, 1000);
         } else if (!running() && tick) {
@@ -1554,44 +1576,40 @@
 
       // ---------- Navigation ----------
       function go(step, announce) {
-        closeMenus(false);
-        $('#d-draft').hidden = true;
-        if (step !== "triage" && S.task == null) S.task = 0;
-        if (step === "focus" && S.step !== "focus") S.view = task().view;
+        closeOverlays(false);
+        if (step !== "triage" && S.tasks.every(t => t.status === "triage")) S.tasks[0].status = "open";
+        if (step === "focus" && S.step !== "focus" && nowTask()) S.view = nowTask().view;
         S.step = step;
         render();
         const inside = root.contains(document.activeElement) && document.activeElement.offsetParent === null;
         if (inside || announce) {
-          const head = step === "triage" ? (S.triaged.length < 2 ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title'))
-            : step === "now" ? (S.status === "open" ? $("#now-title") : $('[data-part="now-out"] .tc-title'))
+          const head = step === "triage" ? (pendingTask() ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title'))
+            : step === "now" ? (nowTask() ? $("#now-title") : $('[data-part="now-out"] .tc-title'))
             : $(".fw-pill");
           if (head && inside) head.focus({ preventScroll: true });
         }
       }
 
       function triage(kind) {
-        const i = S.card;
-        S.triaged.push(i);
-        const next = [0, 1].find(n => !S.triaged.includes(n));
-        if (next != null) S.card = next;
+        pendingTask().status = { keep: "open", tomorrow: "snoozed", done: "done", dismiss: "dismissed" }[kind];
         if (kind === "keep") {
-          S.task = i; S.status = "open"; S.secs = START;
           toast("Kept — added to Now");
           go("now", true);
           return;
         }
         toast(kind === "tomorrow" ? "Snoozed till tomorrow" : kind === "done" ? "Marked done" : "Dismissed");
         render();
-        const head = next != null ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title');
+        const head = pendingTask() ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title');
         head.focus({ preventScroll: true });
       }
 
       function setStatus(status, msg) {
-        S.status = status;
-        closeMenus(false);
+        const current = S.step === "focus" ? viewTask() : nowTask();
+        current.status = status;
+        closeOverlays(false);
         render();
         toast(msg);
-        if (S.step === "now") $('[data-part="now-out"] .tc-title').focus({ preventScroll: true });
+        if (S.step === "now") (nowTask() ? $("#now-title") : $('[data-part="now-out"] .tc-title')).focus({ preventScroll: true });
         else $(".fw-task").focus({ preventScroll: true });
       }
 
@@ -1601,26 +1619,33 @@
         $('[data-part="reply-files"]').innerHTML = files.map((f, i) =>
           '<label><input type="checkbox" value="' + esc(f.label) + '"' + (f.id === S.doc[S.view] || i === 0 && !files.some(x => x.id === S.doc[S.view]) ? " checked" : "") + "> " +
           esc(f.label) + " <small>(open in this view)</small></label>").join("");
-        closeMenus(false);
+        closeOverlays(false);
         const pop = $("#p-reply");
+        validateFiles();
         pop.hidden = false;
-        openMenu = $(".fw-task");
-        openMenu.setAttribute("aria-expanded", "true");
+        overlayTrigger = $(".fw-task");
+        overlayTrigger.setAttribute("aria-expanded", "true");
         pop.querySelector("input").focus();
       }
 
+      function validateFiles() {
+        const empty = !$("#p-reply input:checked");
+        $('[data-act="open-draft"]').disabled = empty;
+        $('[data-part="file-warning"]').hidden = !empty;
+      }
+      $("#p-reply").addEventListener("change", validateFiles);
+
       function openDraft() {
-        const t = task();
-        const v = VIEWS[S.view];
-        const viewTask = v === VIEWS[t.view] ? t : TASKS.find(x => x.view === S.view);
+        const t = viewTask();
         const picked = $$('#p-reply input:checked').map(i => i.value);
-        closeMenus(false);
-        txt("draft-to", viewTask.who);
-        txt("draft-subj", "RE: " + viewTask.subj);
-        txt("draft-body", viewTask.draft);
-        $('[data-part="draft-att"]').innerHTML = picked.length
-          ? picked.map(p => '<span class="att"><svg class="ic"><use href="#i-clip"/></svg>' + esc(p) + "</span>").join("")
-          : '<span class="muted" style="font-size:12.5px">No files attached</span>';
+        if (!picked.length) return;
+        closeOverlays(false);
+        txt("draft-to", t.who);
+        txt("draft-subj", "RE: " + t.subj);
+        txt("draft-body", t.draft);
+        $('[data-part="draft-att"]').innerHTML = picked.map(p =>
+          '<span class="att"><svg class="ic"><use href="#i-clip"/></svg>' + esc(p) + "</span>").join("");
+        overlayTrigger = $(".fw-task");
         const d = $("#d-draft");
         d.hidden = false;
         d.querySelector("button").focus();
@@ -1631,7 +1656,7 @@
       root.addEventListener("click", e => {
         const el = e.target.closest("button");
         if (!el || !root.contains(el)) {
-          if (!e.target.closest(".menu, .pop")) closeMenus(false);
+          if (!e.target.closest(".menu, .pop, #d-draft")) closeOverlays(false);
           return;
         }
         if (el.dataset.menu) { toggleMenu(el); return; }
@@ -1644,17 +1669,17 @@
           case "tr-done": triage("done"); break;
           case "tr-dismiss": triage("dismiss"); break;
           case "launch":
-            toast("Opening " + VIEWS[task().view].name + " in Focus");
+            toast("Opening " + VIEWS[nowTask().view].name + " in Focus");
             go("focus", true);
             break;
-          case "done": setStatus("done", S.step === "focus" ? "Marked done in Task ✓" : "Done · 1 completed today"); break;
+          case "done": setStatus("done", S.step === "focus" ? "Marked done in Task ✓" : "Added to Done today"); break;
           case "snooze": setStatus("snoozed", "Snoozed to tomorrow — back in Now at 9:00"); break;
           case "dismiss": setStatus("dismissed", "Dismissed for today"); break;
           case "util": toast("In the real app: " + el.dataset.msg); break;
           case "view":
             S.view = el.dataset.view;
-            closeMenus(false);
-            renderFocus();
+            closeOverlays(false);
+            render();
             toast("Switched to " + VIEWS[S.view].name);
             $(".fw-pill").focus();
             break;
@@ -1668,30 +1693,28 @@
             break;
           }
           case "reply": openReply(); break;
-          case "close-pop": closeMenus(true); break;
+          case "close-pop": closeOverlays(true); break;
           case "open-draft": openDraft(); break;
-          case "close-draft": $("#d-draft").hidden = true; $(".fw-task").focus(); break;
+          case "close-draft": closeOverlays(true); break;
           case "reset":
             clearInterval(tick); tick = 0;
             S = fresh();
-            closeMenus(false);
-            $("#d-draft").hidden = true;
+            closeOverlays(false);
             render();
             toast("Preview reset");
             $(".demo-step").focus();
             break;
         }
       });
-      document.addEventListener("click", e => { if (!root.contains(e.target)) closeMenus(false); });
+      document.addEventListener("click", e => { if (!root.contains(e.target)) closeOverlays(false); });
       root.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          if (!$("#d-draft").hidden) { $("#d-draft").hidden = true; $(".fw-task").focus(); e.preventDefault(); return; }
-          if (openMenu) { closeMenus(true); e.preventDefault(); }
+          if (overlayTrigger) { closeOverlays(true); e.preventDefault(); }
           return;
         }
         const menu = e.target.closest(".menu");
         if (menu && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-          const items = Array.from(menu.querySelectorAll("button"));
+          const items = Array.from(menu.querySelectorAll("button:not([hidden])"));
           const i = items.indexOf(e.target);
           items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
           e.preventDefault();
