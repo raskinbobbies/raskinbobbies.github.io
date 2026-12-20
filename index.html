@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Task &amp; Focus — Local-first Windows companion apps</title>
-  <meta name="description" content="Two free, local-first Windows apps for work laptops. Task turns Classic Outlook asks into one task at a time with an on-device AI model. Focus groups each project's windows, web tabs, and emails into one view." />
+  <meta name="description" content="Two free, local-first Windows apps for work laptops. Task turns Classic Outlook emails into one task at a time with an on-device AI model. Focus groups each project's apps, tabs, and emails into one view." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Task &amp; Focus — Local-first Windows companion apps" />
-  <meta property="og:description" content="Task turns Classic Outlook asks into one task at a time with an on-device AI model. Focus groups each project's windows, web tabs, and emails into one view." />
+  <meta property="og:title" content="Task &amp; Focus — Your inbox, one task at a time." />
+  <meta property="og:description" content="Task turns Outlook emails into one task at a time. Focus groups each project's apps, tabs, and emails into one view." />
   <meta property="og:url" content="https://raskinbobbies.github.io/" />
   <meta property="og:image" content="https://raskinbobbies.github.io/ads/task-focus-combined-poster.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -29,7 +29,7 @@
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     body {
       margin: 0;
       font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -40,116 +40,126 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code {
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    code, kbd {
       font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
-      font-size: 0.9em;
+      font-size: 0.88em;
       padding: 1px 5px;
       border-radius: 5px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
+      overflow-wrap: anywhere;
     }
+    kbd { white-space: nowrap; }
+    img { max-width: 100%; }
     .wrap {
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 24px 80px;
+      padding: 24px 24px 80px;
     }
+    [id] { scroll-margin-top: 16px; }
+
+    /* Nav */
     .topnav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 24px;
-      padding-bottom: 24px;
-      margin-bottom: 32px;
+      gap: 10px 24px;
+      padding-bottom: 18px;
+      margin-bottom: 40px;
       border-bottom: 1px solid var(--border);
     }
-    .brand {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 18px;
-      font-size: 13.5px;
-    }
-    .nav-links a {
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .nav-links a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-    header.hero {
-      margin-bottom: 28px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 32px;
-      font-weight: 650;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 720px;
-    }
-    .section {
-      margin-top: 56px;
-      padding-top: 40px;
-      border-top: 1px solid var(--border);
-    }
-    .section-eyebrow {
+    .brand { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13.5px; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { text-align: center; max-width: 760px; margin: 0 auto 28px; }
+    .eyebrow {
       display: inline-block;
       font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--accent);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
-    .section h2 {
-      margin: 0 0 10px;
-      font-size: 24px;
+    h1 {
+      margin: 0 0 12px;
+      font-size: 42px;
       font-weight: 650;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
     }
-    .section-lead {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 740px;
-    }
-    .bundle {
-      margin-bottom: 20px;
-      border-color: var(--accent);
-    }
-    .quick-install {
-      margin-bottom: 20px;
-      border-color: var(--accent);
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-    }
-    .qi-head {
+    .subtitle { margin: 0 auto; color: var(--muted); font-size: 17px; max-width: 640px; }
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 22px;
     }
-    .qi-tabs {
+    .trust { font-size: 13px; color: var(--muted); }
+
+    /* Shared bits */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 { margin: 0; font-weight: 600; }
+    .card h2 { font-size: 18px; }
+    .card h3 { font-size: 15.5px; letter-spacing: -0.01em; }
+    .dl-grid .card h3 { font-size: 18px; }
+    .desc { margin: 0; color: var(--muted); font-size: 14px; }
+    .btn {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-subtle);
+      transition: background 120ms ease, border-color 120ms ease;
+      overflow-wrap: anywhere;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn.lg { padding: 12px 22px; font-size: 15px; font-weight: 600; }
+    .block { margin-top: 56px; }
+    .block-title { margin: 0 0 18px; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
+    .block-title.center { text-align: center; }
+
+    /* Segmented tabs (video tabs and quick-install tabs are separate classes) */
+    .seg {
+      display: inline-flex;
+      flex-wrap: wrap;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 3px;
       gap: 2px;
     }
-    .qi-tab {
+    .hv-tab, .qi-tab {
       border: 0;
       background: transparent;
       color: var(--muted);
@@ -160,22 +170,86 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .qi-tab[aria-selected="true"] {
+    .hv-tab[aria-pressed="true"], .qi-tab[aria-pressed="true"] {
       background: var(--surface);
       color: var(--accent);
       font-weight: 600;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
-    .qi-cmd-row {
+
+    /* Hero video */
+    .hero-video { padding: 14px; gap: 10px; }
+    .hv-head {
       display: flex;
-      align-items: stretch;
-      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 0 4px;
     }
+    .hv-head h2 { font-size: 15px; }
+    .hv-frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #f6f7fa; }
+    .hv-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+
+    /* Tour */
+    .tour-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .tour-card { padding: 0; overflow: hidden; gap: 0; }
+    .tour-card:first-child { grid-column: 1 / -1; }
+    .tour-card a.shot-link { display: block; background: var(--surface-subtle); border-bottom: 1px solid var(--border); }
+    .tour-card img { display: block; width: 100%; height: auto; }
+    .tour-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 4px; }
+    .tour-body .app { color: var(--accent); }
+
+    /* Downloads */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .dl-grid .card { gap: 10px; }
+    .card.bundle { border-color: var(--accent); }
+    .card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 10px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: nowrap;
+    }
+    .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+    .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .meta a { color: var(--muted); }
+    .meta a:hover { color: var(--text); }
+    .quick-install {
+      margin-top: 16px;
+      padding: 16px 18px;
+      gap: 10px;
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+    .qi-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+    .qi-head h3 { font-size: 15px; }
+    .qi-cmd-row { display: flex; align-items: stretch; gap: 8px; }
     .qi-cmd {
       flex: 1;
       min-width: 0;
       margin: 0;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 9px;
       background: #18181b;
       color: #f4f4f5;
@@ -199,247 +273,100 @@
       padding: 0 16px;
       cursor: pointer;
     }
-    .qi-copy:hover {
-      background: var(--accent-hover);
-    }
-    .qi-note {
-      margin: 0;
+    .qi-copy:hover { background: var(--accent-hover); }
+    .qi-note { margin: 0; font-size: 13px; color: var(--muted); }
+    .prereq {
+      margin: 14px 0 0;
       font-size: 13px;
       color: var(--muted);
+      text-align: center;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
+
+    /* Details divider */
+    .details-divider {
+      margin-top: 72px;
+      padding-top: 36px;
+      border-top: 2px solid var(--border);
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: var(--shadow);
-    }
-    .card-compact {
-      padding: 20px;
-      gap: 8px;
-    }
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .card h2, .card h3 {
-      margin: 0;
-      font-weight: 600;
-    }
-    .card h2 { font-size: 20px; }
-    .card h3 { font-size: 16px; letter-spacing: -0.01em; }
-    .tag {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      white-space: nowrap;
-    }
-    .desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .actions {
+    .details-divider h2 { margin: 0 0 12px; font-size: 28px; font-weight: 650; letter-spacing: -0.02em; }
+    .jump {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 2px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .jump a {
+      display: inline-block;
+      padding: 5px 12px;
       border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface-subtle);
-      transition: background 120ms ease, border-color 120ms ease;
-    }
-    .btn:hover {
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-    .btn.primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-    .meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .meta a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .meta a:hover {
-      color: var(--text);
-      text-decoration: underline;
-    }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
       border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .showcase {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .feature-block {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-    .feature-block h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .feature-block p {
-      margin: 0 0 16px;
       color: var(--muted);
-      font-size: 14.5px;
+      font-size: 13px;
+      font-weight: 500;
     }
-    .feature-block p:last-child { margin-bottom: 0; }
-    .feature-block ul {
-      margin: 0 0 16px;
-      padding-left: 20px;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    .feature-block ul:last-child { margin-bottom: 0; }
-    .feature-block li { margin-bottom: 6px; }
-    .feature-block li strong { color: var(--text); font-weight: 600; }
-    .shot {
-      margin: 16px 0 0;
-    }
-    .shot a {
-      display: block;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-    }
-    .shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .shot figcaption {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .shot-narrow {
-      max-width: 640px;
-    }
-    .ad-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .ad-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-    .ad-card video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #f6f7fa;
-    }
-    .ad-card-foot {
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 13.5px;
-    }
-    .ad-card-foot strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-    .ad-card-foot a {
-      font-size: 12.5px;
-      white-space: nowrap;
-    }
-    .pill-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-    .pill-item {
+    .jump a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+    /* Bottom sections */
+    .section { margin-top: 44px; }
+    .section > h2 { margin: 0 0 14px; font-size: 21px; font-weight: 650; letter-spacing: -0.015em; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-3 .card { padding: 18px; gap: 6px; }
+    .together { gap: 10px; }
+    .together ul, .acc-body ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+    .together li, .acc-body li { margin: 5px 0; }
+    .together li strong, .acc-body li strong, .acc-body p strong { color: var(--text); font-weight: 600; }
+
+    details.acc {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
     }
-    .pill-item strong {
-      display: block;
-      font-size: 14.5px;
-      margin-bottom: 4px;
+    details.acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
     }
-    .pill-item span {
-      font-size: 13.5px;
-      color: var(--muted);
+    details.acc > summary::-webkit-details-marker { display: none; }
+    details.acc > summary::before {
+      content: "\25B8";
+      color: var(--accent);
+      flex-shrink: 0;
+      width: 12px;
     }
+    details.acc[open] > summary::before { content: "\25BE"; }
+    details.acc[open] > summary { border-bottom: 1px solid var(--border); }
+    .acc-body { padding: 14px 20px 18px; }
+    .acc-body p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+    .acc-body p:last-child, .acc-body ul:last-child { margin-bottom: 0; }
+    .acc-body ul { margin-bottom: 12px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+    .shot { margin: 0; }
+    .shot a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-subtle); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+    .shot-narrow { max-width: 560px; margin-top: 14px; }
+
+    .kbd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    table.keys { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.keys caption { text-align: left; font-weight: 600; font-size: 15px; padding: 0 0 8px; }
+    table.keys th, table.keys td { text-align: left; padding: 7px 0; border-top: 1px solid var(--border); vertical-align: top; }
+    table.keys th { width: 44%; font-weight: 500; padding-right: 12px; }
+    table.keys td { color: var(--muted); }
+    .note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
     footer {
       margin-top: 56px;
-      padding-top: 24px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
       font-size: 13.5px;
       color: var(--muted);
@@ -448,345 +375,411 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .hero-cta { margin: 14px 0 0; font-size: 15px; }
-    .hero-cta a { font-weight: 600; }
-    .callout { margin-top: 20px; }
-    .callout h2 { font-size: 17px; margin: 0 0 10px; }
-    .callout ul { margin: 0; padding-left: 20px; }
-    .callout li { margin: 6px 0; color: var(--muted); line-height: 1.55; }
-    .callout li strong { color: var(--text); }
-    @media (max-width: 600px) {
-      h1 { font-size: 26px; }
-      .wrap { padding: 20px 16px 56px; }
-      .card, .feature-block { padding: 18px; }
+
+    @media (max-width: 860px) {
+      .dl-grid, .grid-3 { grid-template-columns: 1fr; }
+      .kbd-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 18px 16px 56px; }
+      h1 { font-size: 30px; }
+      .subtitle { font-size: 15.5px; }
+      .tour-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .qi-cmd-row { flex-direction: column; }
+      .qi-copy { padding: 10px 16px; }
+      .acc-body { padding: 12px 16px 16px; }
+      .shots { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
     <nav class="topnav" aria-label="Page sections">
-      <span class="brand">Task &amp; Focus</span>
+      <a class="brand" href="#top">Task &amp; Focus</a>
       <div class="nav-links">
-        <a href="#downloads">Downloads</a>
-        <a href="#together">Together</a>
-        <a href="#task">Task</a>
-        <a href="#focus">Focus</a>
-        <a href="#privacy">Privacy &amp; Requirements</a>
+        <a href="#tour">Tour</a>
+        <a href="#downloads">Download</a>
+        <a href="#details">Details</a>
+        <a href="#privacy">IT &amp; Privacy</a>
       </div>
     </nav>
 
+    <!-- ============ TOP HALF: headline, video, visuals, downloads ============ -->
     <header class="hero" id="top">
-      <h1>Task &amp; Focus</h1>
-      <p class="lead">Two local-first Windows apps for work laptops. <strong>Task</strong> pulls email asks out of Classic Outlook so you can work on one thing at a time. <strong>Focus</strong> groups the windows, browser tabs, and emails for one project into a single view.</p>
-      <p class="hero-cta"><a href="#downloads">Download for Windows &rarr;</a> Free and open source, per-user install, no admin rights.</p>
+      <span class="eyebrow">Task &amp; Focus for Windows</span>
+      <h1>Your inbox, one task at a time.</h1>
+      <p class="subtitle">Task turns Classic Outlook emails into a focused queue. Focus groups each project's apps, tabs, and emails into one view.</p>
+      <div class="cta-row">
+        <a class="btn primary lg" href="#downloads">Download for Windows &rarr;</a>
+        <span class="trust">Runs locally on your PC · No account · No admin rights · Free &amp; open source (MIT)</span>
+      </div>
     </header>
 
-    <article class="card" id="hero-videos" aria-label="Product walkthrough videos" style="margin-bottom: 20px; padding: 18px 20px;">
-      <div class="qi-head" style="margin-bottom: 10px;">
-        <div>
-          <h2 id="hv-title" style="font-size: 17px; margin: 0;">Task (20s)</h2>
-        </div>
-        <div class="qi-tabs" role="tablist" aria-label="Choose a walkthrough video">
-          <button type="button" class="qi-tab hv-tab" role="tab" aria-selected="true"
-                  data-hv-src="ads/task-standalone.mp4"
-                  data-hv-poster="ads/task-standalone-poster.png"
-                  data-hv-title="Task (20s)">Task</button>
-          <button type="button" class="qi-tab hv-tab" role="tab" aria-selected="false"
-                  data-hv-src="ads/focus-standalone.mp4"
-                  data-hv-poster="ads/focus-standalone-poster.png"
-                  data-hv-title="Focus (30s)">Focus</button>
-          <button type="button" class="qi-tab hv-tab" role="tab" aria-selected="false"
+    <article class="card hero-video" id="hero-videos" aria-label="Product walkthrough videos">
+      <div class="hv-head">
+        <h2 id="hv-title">Task + Focus · 25s</h2>
+        <div class="seg" role="group" aria-label="Choose a walkthrough video">
+          <button type="button" class="hv-tab" aria-pressed="true"
                   data-hv-src="ads/task-focus-combined.mp4"
                   data-hv-poster="ads/task-focus-combined-poster.png"
-                  data-hv-title="Task + Focus (25s)">Task + Focus</button>
+                  data-hv-title="Task + Focus · 25s">Task + Focus · 25s</button>
+          <button type="button" class="hv-tab" aria-pressed="false"
+                  data-hv-src="ads/task-standalone.mp4"
+                  data-hv-poster="ads/task-standalone-poster.png"
+                  data-hv-title="Task · 20s">Task · 20s</button>
+          <button type="button" class="hv-tab" aria-pressed="false"
+                  data-hv-src="ads/focus-standalone.mp4"
+                  data-hv-poster="ads/focus-standalone-poster.png"
+                  data-hv-title="Focus · 30s">Focus · 30s</button>
         </div>
       </div>
-      <div style="border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #f6f7fa;">
-        <video id="hv-player" controls muted playsinline preload="metadata" poster="ads/task-standalone-poster.png" style="display: block; width: 100%; aspect-ratio: 16 / 9;">
-          <source id="hv-source" src="ads/task-standalone.mp4" type="video/mp4" />
+      <div class="hv-frame">
+        <video id="hv-player" controls muted playsinline preload="metadata" poster="ads/task-focus-combined-poster.png">
+          <source id="hv-source" src="ads/task-focus-combined.mp4" type="video/mp4" />
         </video>
       </div>
     </article>
 
-    <article class="card quick-install" id="downloads" aria-label="One-line PowerShell install">
-      <div class="qi-head">
-        <div>
-          <h2>Quick install (1 line in PowerShell)</h2>
-        </div>
-        <div class="qi-tabs" role="tablist" aria-label="Choose what to install">
-          <button type="button" class="qi-tab" role="tab" aria-selected="true" data-qi-cmd="irm https://raskinbobbies.github.io/install.ps1 | iex" data-qi-script="install.ps1">Task + Focus</button>
-          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-task.ps1 | iex" data-qi-script="install-task.ps1">Task only</button>
-          <button type="button" class="qi-tab" role="tab" aria-selected="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-focus.ps1 | iex" data-qi-script="install-focus.ps1">Focus only</button>
-        </div>
+    <section class="block" id="tour" aria-labelledby="tour-title">
+      <h2 class="block-title center" id="tour-title">See how they work</h2>
+      <div class="tour-grid">
+        <article class="card tour-card">
+          <a class="shot-link" href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" alt="Task's Now screen: the current task beside its email preview and today's schedule" loading="eager" />
+          </a>
+          <div class="tour-body">
+            <h3><span class="app">Task</span> — One thing at a time</h3>
+            <p class="desc">Reads Classic Outlook locally and puts your next task beside its email and today's schedule.</p>
+          </div>
+        </article>
+        <article class="card tour-card">
+          <a class="shot-link" href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" alt="A Focus view split into two panes, with project emails as small tabs in the top bar" loading="eager" />
+          </a>
+          <div class="tour-body">
+            <h3><span class="app">Focus</span> — One view per project</h3>
+            <p class="desc">Keep a project's spreadsheets, documents, web tabs, and Outlook emails together in split panes.</p>
+          </div>
+        </article>
+        <article class="card tour-card">
+          <a class="shot-link" href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" alt="Focus with app tabs, web tabs, and the running Task timer in the top bar" loading="eager" />
+          </a>
+          <div class="tour-body">
+            <h3><span class="app">Together</span> — Launch straight into work</h3>
+            <p class="desc">Click Launch in Focus from any task to open its project view with a live timer and actions in the top bar.</p>
+          </div>
+        </article>
       </div>
-      <p class="desc"><strong>Want to skip downloading zips and clicking through installers?</strong> Press <code>Win + X</code> &rarr; <strong>Terminal</strong> (or <strong>PowerShell</strong>), paste the line below, and press Enter. It downloads the latest release from GitHub, verifies <code>SHA256SUMS.txt</code>, and installs silently per-user (no admin rights needed). Prefer manual downloads? Use the cards right below.</p>
-      <div class="qi-cmd-row">
-        <pre class="qi-cmd" id="qi-cmd">irm https://raskinbobbies.github.io/install.ps1 | iex</pre>
-        <button type="button" class="qi-copy" id="qi-copy">Copy</button>
-      </div>
-      <p class="qi-note">Once installed, update in-app via <strong>Settings &rarr; Updates &amp; Setup</strong> (Task) or <strong>Settings &rarr; Updates</strong> (Focus). <a id="qi-inspect" href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
-    </article>
-
-    <article class="card bundle" id="card-bundle">
-      <div class="card-head">
-        <h2>Task + Focus Bundle</h2>
-        <span class="tag" data-tag>Loading…</span>
-      </div>
-      <p class="desc">One flat zip containing <strong>TaskSetup-*.exe</strong> (per-user installer) and <strong>Focus.exe</strong>, with no extra folders or loose DLLs. It also holds <code>FocusHelper.exe</code>, an optional helper that is off by default and only needed if you want Focus to manage windows of apps running as administrator.</p>
-      <div class="actions" data-actions>
-        <a class="btn primary" href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">Open bundle releases</a>
-      </div>
-      <div class="meta" data-meta>
-        <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">All bundle releases</a>
-      </div>
-    </article>
-
-    <section class="grid" aria-label="Individual downloads">
-      <article class="card" id="card-task">
-        <div class="card-head">
-          <h2>Task</h2>
-          <span class="tag" data-tag>Loading…</span>
-        </div>
-        <p class="desc">Turns Outlook emails, calendar meetings, and quick notes into a one-task-at-a-time list using a local AI model on your PC.</p>
-        <div class="actions" data-actions>
-          <a class="btn primary" href="https://github.com/raskinbobbies/task-app/releases">Open Task releases</a>
-        </div>
-        <div class="meta" data-meta>
-          <a href="https://github.com/raskinbobbies/task-app">GitHub</a>
-          <a href="https://github.com/raskinbobbies/task-app/releases">All releases</a>
-        </div>
-      </article>
-
-      <article class="card" id="card-focus">
-        <div class="card-head">
-          <h2>Focus</h2>
-          <span class="tag" data-tag>Loading…</span>
-        </div>
-        <p class="desc">Groups the apps, browser tabs, and Outlook emails for each project into one view, with an inline top timer for your running Task.</p>
-        <div class="actions" data-actions>
-          <a class="btn primary" href="https://github.com/raskinbobbies/focus-app/releases">Open Focus releases</a>
-        </div>
-        <div class="meta" data-meta>
-          <a href="https://github.com/raskinbobbies/focus-app">GitHub</a>
-          <a href="https://github.com/raskinbobbies/focus-app/releases">All releases</a>
-        </div>
-      </article>
     </section>
 
-    <article class="card callout" id="before-you-start" aria-label="Before you start">
-      <h2>Before you start</h2>
-      <ul>
-        <li><strong>Classic Outlook required for Task.</strong> Task reads mail from the Classic Outlook desktop app. The new Outlook for Windows is not supported.</li>
-        <li><strong>Unsigned preview builds.</strong> Windows SmartScreen may say "Windows protected your PC". Click <strong>More info &rarr; Run anyway</strong>, or first check the file against <code>SHA256SUMS.txt</code> on the release page.</li>
-        <li><strong>First run of Task.</strong> Open <strong>Settings</strong> and download the local AI model once (about 2.5 GB). While it reads mail it uses about 2&ndash;4 GB of RAM, then unloads when idle.</li>
-        <li><strong>About the one-line install.</strong> <code>install.ps1</code> checks every downloaded release file against <code>SHA256SUMS.txt</code> before running or extracting it. The one-liner itself fetches the script from the <code>main</code> branch, so if your IT team prefers, inspect <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">install.ps1</a> first, pin a commit SHA in the URL, or download from the release pages above.</li>
+    <section class="block" id="downloads" aria-labelledby="downloads-title">
+      <h2 class="block-title center" id="downloads-title">Download</h2>
+      <div class="dl-grid">
+        <article class="card bundle" id="card-bundle">
+          <div class="card-head">
+            <h3>Task + Focus Bundle</h3>
+            <span class="tag" data-tag>Loading…</span>
+          </div>
+          <p class="desc">One zip with the Task installer (<code>TaskSetup-*.exe</code>) and <code>Focus.exe</code>.</p>
+          <div class="actions" data-actions>
+            <a class="btn primary" href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">Open bundle releases</a>
+          </div>
+          <div class="meta" data-meta>
+            <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/releases">All bundle releases</a>
+          </div>
+        </article>
+
+        <article class="card" id="card-task">
+          <div class="card-head">
+            <h3>Task</h3>
+            <span class="tag" data-tag>Loading…</span>
+          </div>
+          <p class="desc">Local AI task list for Classic Outlook.</p>
+          <div class="actions" data-actions>
+            <a class="btn" href="https://github.com/raskinbobbies/task-app/releases">Open Task releases</a>
+          </div>
+          <div class="meta" data-meta>
+            <a href="https://github.com/raskinbobbies/task-app">GitHub</a>
+            <a href="https://github.com/raskinbobbies/task-app/releases">All releases</a>
+          </div>
+        </article>
+
+        <article class="card" id="card-focus">
+          <div class="card-head">
+            <h3>Focus</h3>
+            <span class="tag" data-tag>Loading…</span>
+          </div>
+          <p class="desc">Project workspaces for Windows apps, tabs, and mail.</p>
+          <div class="actions" data-actions>
+            <a class="btn" href="https://github.com/raskinbobbies/focus-app/releases">Open Focus releases</a>
+          </div>
+          <div class="meta" data-meta>
+            <a href="https://github.com/raskinbobbies/focus-app">GitHub</a>
+            <a href="https://github.com/raskinbobbies/focus-app/releases">All releases</a>
+          </div>
+        </article>
+      </div>
+
+      <article class="card quick-install" aria-label="One-line PowerShell install">
+        <div class="qi-head">
+          <h3>Quick install (PowerShell)</h3>
+          <div class="seg" role="group" aria-label="Choose what to install">
+            <button type="button" class="qi-tab" aria-pressed="true" data-qi-cmd="irm https://raskinbobbies.github.io/install.ps1 | iex" data-qi-script="install.ps1">Task + Focus</button>
+            <button type="button" class="qi-tab" aria-pressed="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-task.ps1 | iex" data-qi-script="install-task.ps1">Task only</button>
+            <button type="button" class="qi-tab" aria-pressed="false" data-qi-cmd="irm https://raskinbobbies.github.io/install-focus.ps1 | iex" data-qi-script="install-focus.ps1">Focus only</button>
+          </div>
+        </div>
+        <p class="desc">Press <kbd>Win + X</kbd> &rarr; Terminal, paste, and press Enter. Verifies each downloaded app against <code>SHA256SUMS.txt</code> and installs per-user.</p>
+        <div class="qi-cmd-row">
+          <pre class="qi-cmd" id="qi-cmd" tabindex="0">irm https://raskinbobbies.github.io/install.ps1 | iex</pre>
+          <button type="button" class="qi-copy" id="qi-copy" aria-live="polite">Copy</button>
+        </div>
+        <p class="qi-note">Updates in-app under Settings. <a id="qi-inspect" href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">Inspect install.ps1 &rarr;</a></p>
+      </article>
+
+      <p class="prereq">Windows 10/11 (64-bit) · Classic Outlook required for Task · Unsigned preview (SmartScreen) · ~2.5 GB local model · <a href="#setup">Before you install &darr;</a></p>
+    </section>
+
+    <!-- ============ DIVIDER ============ -->
+    <section class="details-divider" id="details" aria-labelledby="details-title">
+      <h2 id="details-title">The details</h2>
+      <ul class="jump" aria-label="Jump to a detail section">
+        <li><a href="#setup">Before you install</a></li>
+        <li><a href="#together-setup">Using both</a></li>
+        <li><a href="#task">Task</a></li>
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#privacy">IT &amp; privacy</a></li>
+        <li><a href="#shortcuts">Shortcuts</a></li>
       </ul>
-    </article>
+    </section>
 
-    <!-- HOW THEY WORK TOGETHER -->
-    <section class="section" id="together">
-      <span class="section-eyebrow">Workflow</span>
-      <h2>How Task &amp; Focus work together</h2>
-      <p class="section-lead">Both apps work on their own. Turn on the optional local bridge (off by default) with <strong>Connect with Task</strong> in Focus <strong>Settings &rarr; General</strong>, or the matching switch in Task's Settings; the choice is shared through <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>. The two apps then talk over a private, current-user-only pipe on your PC:</p>
+    <!-- ============ BOTTOM HALF ============ -->
+    <section class="section" id="setup" aria-labelledby="setup-title">
+      <span id="before-you-start"></span>
+      <h2 id="setup-title">Before you install</h2>
       <div class="grid-3">
-        <div class="card card-compact">
-          <span class="step-num">1</span>
-          <h3>Triage in Task</h3>
-          <p class="desc">New asks from Classic Outlook appear one at a time beside a live preview. Pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong>.</p>
+        <div class="card">
+          <h3>Classic Outlook required for Task</h3>
+          <p class="desc">Task reads the Classic Outlook desktop app through local COM. The new Outlook for Windows is not supported. Focus works with or without Outlook.</p>
         </div>
-        <div class="card card-compact">
-          <span class="step-num">2</span>
-          <h3>Click Launch in Focus</h3>
-          <p class="desc">Focus opens that project's view and always opens or brings forward the task's email, with your apps and browser tabs beside it. The top bar shows the running timer and a <strong>Task actions</strong> menu.</p>
+        <div class="card">
+          <h3>Unsigned preview builds (SmartScreen)</h3>
+          <p class="desc">If Windows says "Windows protected your PC", click <strong>More info &rarr; Run anyway</strong>, or first check the file against <code>SHA256SUMS.txt</code> on the release page.</p>
         </div>
-        <div class="card card-compact">
-          <span class="step-num">3</span>
-          <h3>Finish &amp; stay in sync</h3>
-          <p class="desc">Pick <strong>Done</strong> from <strong>Task actions</strong> in Focus to log it under <strong>Done today</strong> in Task, use <strong>Reply with files&hellip;</strong> to answer with the documents open in the view, right-click any tab to make a task, and keep light/dark theme in sync.</p>
-        </div>
-      </div>
-      <p class="desc" style="margin-top: 16px;">Full setup and bridge details: <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">Using Focus and Task together &rarr;</a></p>
-    </section>
-
-    <!-- TASK -->
-    <section class="section" id="task">
-      <span class="section-eyebrow">App 1</span>
-      <h2>Task</h2>
-      <p class="section-lead">Built for an ADHD workstyle and email-heavy days. Task reads Classic Outlook locally on your PC, extracts asks and follow-ups, and shows one item at a time until you ask for the full list.</p>
-
-      <div class="showcase">
-        <div class="feature-block">
-          <h3>End-to-end example</h3>
-          <ul>
-            <li><strong>1. Email arrives in Outlook:</strong> Alex sends <em>"Can you review the Q3 budget draft and send feedback by Thursday?"</em> Task reads it locally through Classic Outlook COM. The on-device <strong>Qwen3-4B</strong> model classifies it as a direct ask (skipping FYIs, newsletters, and automated alerts) and adds the title, requester, and due date to <strong>Triage</strong>.</li>
-            <li><strong>2. Triage:</strong> Open <strong>Triage</strong>, check <em>"Review Q3 budget draft"</em> beside the live email preview, and pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong>.</li>
-            <li><strong>3. Work in Now:</strong> Task picks one current task for <strong>Now</strong> based on due dates, chased threads, and your Contact priority (<code>Top</code>, <code>High</code>, <code>Normal</code>, <code>Low</code>). Switch anytime via <strong>Done ▾</strong> (<strong>Pause &amp; pick up later…</strong> or <strong>Tomorrow</strong>), <strong>Today's plan</strong>, or <strong>All tasks</strong>. Open the email or click <strong>Launch in Focus</strong> to open the project's files and tabs beside it.</li>
-            <li><strong>4. Finish and track follow-ups:</strong> Click <strong>Done</strong> in Task (or in Focus's top bar) to log it under <strong>Done today</strong>. If your reply asked Alex for updated numbers, Task's local <strong>Sent Items</strong> scan adds that follow-up to <strong>Waiting on</strong>.</li>
-          </ul>
-          <p><strong>Does Task change anything in Outlook?</strong> Task never sends, moves, or deletes mail. Keeping, snoozing, completing, or dismissing a task updates only Task's local database. A few optional actions you trigger yourself do touch Outlook: <strong>Mark email as read in Outlook</strong> (off by default in <strong>Settings &rarr; Mail</strong>), and <strong>Reply with files&hellip;</strong> or <strong>Schedule meeting&hellip;</strong>, which open a pre-filled, <strong>unsent</strong> Outlook reply or meeting invite for you to review and send.</p>
-        </div>
-        <div class="feature-block">
-          <h3>1. Now and Today's plan</h3>
-          <p><strong>Now</strong> puts your current task on the left beside <strong>Today's plan</strong> on the right. The left pane shows a source pill (<code>Outlook</code>, <code>Teams</code>, <code>Meeting</code>, <code>Note</code>, <code>Voice</code>, <code>Screen</code>, <code>Copilot</code>), a one-sentence local AI summary under the title (saved locally, so it shows at once even when Outlook is closed), a live Outlook preview, <strong>Launch in Focus</strong>, a <strong>Done ▾</strong> split button (1-click <strong>Done</strong>, or <strong>Pause &amp; pick up later…</strong> / <strong>Tomorrow</strong>), <strong>Dismiss</strong>, a daily <strong>Copilot check-in</strong> banner, and <strong>Done today</strong> + <strong>Wrap up</strong> below. The right pane shows your meetings, task slots you can drag to reorder, and what won't fit today.</p>
-          <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-now-light.png?v=900ebb9" alt="Task's Now screen: the current task with its email preview on the left and today's plan on the right" loading="lazy" />
-            </a>
-            <figcaption>Now and Today's plan.</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature-block">
-          <h3>2. Triage</h3>
-          <p>Open <strong>Triage</strong> from the sidebar (with a live count badge) or from the banner on <strong>Now</strong>. Review Outlook asks one at a time beside a live preview, with <code>1 of N</code> and <strong>↻</strong> inside the card header: <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong> (<code>K / S / D / N</code>). Chased items sort first, and <code>F5</code> refreshes.</p>
-          <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" alt="Task's Triage screen: one new ask with Keep, Tomorrow, Done, and Dismiss beside the email preview" loading="lazy" />
-            </a>
-            <figcaption>Triage: one ask at a time, one click to decide.</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature-block">
-          <h3>3. All tasks, Waiting on, and Contacts</h3>
-          <p><strong>All tasks</strong> lists active and snoozed tasks with full unwrapped titles, source labels, urgency bars (red and amber), and closed-state colors. Click the <strong>Category</strong> pill in the top header to assign or create a category inline (local Qwen learns to suggest categories from past examples). The unified action bar puts <strong>Launch in Focus</strong>, <strong>Done ▾</strong>, <strong>Dismiss</strong>, <strong>Open in Outlook</strong>, <strong>Latest in thread</strong>, <strong>Ask Copilot</strong>, and <strong>⋯</strong> (including <strong>Schedule meeting&hellip;</strong> and <strong>Fold into…</strong> to merge duplicates with Undo) in one row, above a timeline where you can edit your own notes inline. <strong>Waiting on</strong> scans <strong>Sent Items</strong> automatically, and <strong>Contacts</strong> groups people by domain, Outlook GAL team, or topic in a <strong>List</strong> view (with personal memos and priority tiers) or a zoomable <strong>Org Chart Map</strong>.</p>
-          <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" alt="Task's All tasks screen: a list of tasks with the selected task's actions, email preview, and notes" loading="lazy" />
-            </a>
-            <figcaption>All tasks with the selected task's actions, email, and notes.</figcaption>
-          </figure>
-          <figure class="shot" style="margin-top: 16px;">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" alt="Task's Waiting on screen: asks you sent to others, with the sent email beside them" loading="lazy" />
-            </a>
-            <figcaption>Waiting on: what you asked others for, found in Sent Items.</figcaption>
-          </figure>
-          <figure class="shot" style="margin-top: 16px;">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" alt="Task's Contacts screen: people grouped by team, with notes, open tasks, and priority" loading="lazy" />
-            </a>
-            <figcaption>Contacts grouped by team, with your notes and each person's open tasks.</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature-block">
-          <h3>4. This week, quick capture, and Your work</h3>
-          <ul>
-            <li><strong>This week:</strong> Switch weeks with <code>&lt;</code> and <code>&gt;</code> arrows to review completed tasks, Slipped items, and Owed items. Every task opens on click.</li>
-            <li><strong>Quick capture:</strong> Press <code>Ctrl+Alt+Space</code> to type or hold <code>Space</code> to dictate via local Whisper; press <code>Ctrl+Alt+V</code> for <strong>clipboard capture</strong> (Task detects where the text came from, such as Teams or Outlook, and local Qwen pulls out a 1-line title, requester, and due date while keeping the full text in notes); or press <code>Win+Shift+A</code> to OCR a screen region. After meetings, a dismissible popup offers quick capture with hold-<code>Space</code> voice-to-text.</li>
-            <li><strong>Your work (Settings &rarr; You):</strong> Set your 1-line <strong>My role</strong>, <strong>Usually mine</strong>, and <strong>Usually not mine</strong> chips (or click <strong>Draft from my recent emails</strong>) to guide local Qwen3-4B during scanning and summaries, with opt-in background learning from completed tasks.</li>
-          </ul>
-          <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" alt="Task's This week screen: completed tasks plus what slipped and what you owe" loading="lazy" />
-            </a>
-            <figcaption>This week: done, slipped, and owed.</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature-block">
-          <h3>5. Ask Copilot (optional manual copy/paste)</h3>
-          <p><strong>Ask Copilot</strong> on any task is one click: it copies a full prompt about that task (the ask, the thread, your notes) for you to paste into Microsoft 365 Copilot. <strong>Summarize for Copilot</strong> copies your done tasks for a month, quarter, year, or all time, ready for a status report or review. Both only copy to the clipboard.</p>
-          <p>Local Outlook COM cannot read Teams chats or meeting transcripts. <strong>Ask Copilot</strong> gives you an optional manual bridge in the sidebar: pick a date, click <strong>Copy prompt</strong>, paste it into your own Microsoft 365 Copilot window (the prompt asks for each person's email so Task can link them in Contacts), then click <strong>Paste reply</strong> (or <strong>Paste reply &rarr;</strong> right on <strong>Now</strong> to jump straight into review) to <strong>Keep</strong>, mark <strong>Done</strong> (<code>D</code>), or <strong>Dismiss</strong> suggested tasks one by one (<code>1 / N</code>). Matches to tasks you already closed are flagged with one-click <strong>Skip</strong>. Task never connects to Copilot or Microsoft Graph.</p>
-          <figure class="shot shot-narrow">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" alt="Task's Ask Copilot review card with Keep, Done, and Dismiss" loading="lazy" />
-            </a>
-            <figcaption>Ask Copilot review card on its dedicated sidebar screen.</figcaption>
-          </figure>
+        <div class="card">
+          <h3>First run of Task (~2.5 GB model)</h3>
+          <p class="desc">Open <strong>Settings</strong> to download the local AI model once (Qwen3-4B). It uses about 2&ndash;4 GB of RAM while reading mail, pauses on battery power unless you press <em>Read now</em>, and unloads when idle.</p>
         </div>
       </div>
     </section>
 
-    <!-- FOCUS -->
-    <section class="section" id="focus">
-      <span class="section-eyebrow">App 2</span>
-      <h2>Focus</h2>
-      <p class="section-lead">Group native Windows apps, browser tabs, and Outlook emails for one project into a single named <strong>focus view</strong>. Switching views hides the other projects' windows and suspends their web tabs; closing a tab or quitting Focus returns every app to your desktop untouched.</p>
+    <section class="section" id="together-setup" aria-labelledby="together-title">
+      <span id="together"></span>
+      <h2 id="together-title">Using Task &amp; Focus together</h2>
+      <div class="card together">
+        <p class="desc">Both apps run on their own and the bridge is off by default. To connect them, turn on <strong>Connect with Task</strong> in Focus <strong>Settings &rarr; General</strong> (or the matching switch in Task's Settings). The choice is shared through <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>, and the apps talk over a private, current-user-only named pipe on your PC. What you get:</p>
+        <ul>
+          <li><strong>Launch in Focus</strong> from any task opens that project's view and always opens or brings forward the task's email.</li>
+          <li>A live task timer and one <strong>Task ▾</strong> actions menu (Done, Snooze, Keep going, Note) in Focus's top bar; Done logs under <strong>Done today</strong> in Task.</li>
+          <li><strong>Reply with files&hellip;</strong> attaches the Word, Excel, or PowerPoint files open in the view to an unsent Outlook reply.</li>
+          <li>Right-click any tab in Focus to make a task, and light/dark theme stays in sync.</li>
+        </ul>
+        <p class="desc">Full setup and bridge details: <a href="https://github.com/raskinbobbies/task-app/blob/main/docs/FOCUS-AND-TASK.md">Using Focus and Task together (FOCUS-AND-TASK.md) &rarr;</a></p>
+      </div>
+    </section>
 
-      <div class="showcase">
-        <div class="feature-block">
-          <h3>1. One view per project with split panes and compact email tabs</h3>
-          <p>Put a spreadsheet, Word doc, and browser tabs into one view, then split panes side-by-side or top-to-bottom. Project emails from Classic Outlook sit as compact icon tabs on the right side of the top bar (hover for the full subject, click to toggle a floating popup, or right-click <strong>Dock in view</strong>). Park finished views to hide them from your active list without losing their layout, or choose <strong>Close view and windows</strong> to close a view and its apps cleanly while keeping Save prompts safe.</p>
-          <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-split-light.png?v=b9c1f77" alt="Focus view split into two panes, with project emails as small tabs on the right of the top bar" loading="lazy" />
-            </a>
-            <figcaption>Split panes, with project emails as small tabs on the right.</figcaption>
-          </figure>
-        </div>
+    <section class="section" id="task" aria-labelledby="task-title">
+      <h2 id="task-title">Task in detail</h2>
 
-        <div class="feature-block">
-          <h3>2. Drag windows in and run your Task timer inline</h3>
-          <p>Drag any open window by its title bar onto a view (or <strong>+ New view</strong>). An empty view shows a <strong>Launchpad</strong> (a mini desktop of your shortcuts plus your default browser's bookmarks) to start from. Press <code>Ctrl+T</code> for a new web tab inside the view, or <code>Ctrl+W</code> / <strong>Pop out</strong> to return a window tab to your desktop without closing the app. When paired with Task, the top bar shows your running task timer and one compact <strong>Task actions</strong> menu (Done, Snooze, Keep going, Note). <strong>Reply with files&hellip;</strong> opens an unsent Outlook reply with the view's Word, Excel, or PowerPoint files attached. <strong>Launch in Focus</strong> from Task always opens or brings forward the task's email.</p>
-          <figure class="shot">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/workspace-light.png?v=b9c1f77" alt="Focus with app tabs, web tabs, and the running Task timer in the top bar" loading="lazy" />
-            </a>
-            <figcaption>App tabs, web tabs, and the running Task timer.</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature-block">
-          <h3>3. Switch projects fast</h3>
+      <details class="acc">
+        <summary>End-to-end example: from email to Done</summary>
+        <div class="acc-body">
           <ul>
-            <li><strong><code>Ctrl+Alt+K</code></strong> opens the <strong>Quick switcher</strong> (remappable to <code>Ctrl+Alt+Space</code> or off in Settings; zero clash with Task's <code>Ctrl+Alt+Space</code>).</li>
-            <li><strong><code>Alt+Q</code></strong> opens <strong>All Views</strong> to see every view's layout, jump into any pane, or close a view with <code>×</code>.</li>
-            <li>Hover Focus on the Windows taskbar to see a thumbnail for each view and click one to switch.</li>
-            <li><strong><code>Alt+`</code></strong> cycles recent views, <strong><code>Ctrl+Alt+1…9</code></strong> jumps directly, and the optional <strong>floating switcher pill</strong> keeps views and your running Task timer one click away.</li>
+            <li><strong>1. Email arrives:</strong> Alex writes <em>"Can you review the Q3 budget draft and send feedback by Thursday?"</em> Task reads it locally through Classic Outlook COM. The on-device <strong>Qwen3-4B</strong> model marks it as a direct ask (skipping FYIs, newsletters, and automated alerts) and adds the title, requester, and due date to <strong>Triage</strong>.</li>
+            <li><strong>2. Triage:</strong> Check <em>"Review Q3 budget draft"</em> beside the live email preview and pick <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong>.</li>
+            <li><strong>3. Work in Now:</strong> Task picks one current task from due dates, chased threads, and Contact priority (<code>Top</code>, <code>High</code>, <code>Normal</code>, <code>Low</code>). Switch any time with <strong>Done ▾</strong> (<strong>Pause &amp; pick up later…</strong> or <strong>Tomorrow</strong>), <strong>Today's plan</strong>, or <strong>All tasks</strong>, and click <strong>Launch in Focus</strong> to open the project's files and tabs beside the email.</li>
+            <li><strong>4. Done and follow-ups:</strong> Click <strong>Done</strong> in Task (or in Focus's top bar) to log it under <strong>Done today</strong>. If your reply asked Alex for updated numbers, Task's local <strong>Sent Items</strong> scan adds that follow-up to <strong>Waiting on</strong>.</li>
+          </ul>
+          <p><strong>Does Task change anything in Outlook?</strong> Task never sends, moves, or deletes mail. Keeping, snoozing, completing, or dismissing a task changes only Task's local database. Optional actions you trigger yourself do touch Outlook: <strong>Mark email as read in Outlook</strong> (off by default in <strong>Settings &rarr; Mail</strong>), and <strong>Reply with files&hellip;</strong> or <strong>Schedule meeting&hellip;</strong>, which open a pre-filled, <strong>unsent</strong> reply or meeting invite for you to review and send.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Now, Triage, All tasks, Waiting on, Contacts &amp; This week</summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Now:</strong> your current task beside <strong>Today's plan</strong> (meetings, task slots you drag to reorder, and what won't fit today). Each task shows a source pill (<code>Outlook</code>, <code>Teams</code>, <code>Meeting</code>, <code>Note</code>, <code>Voice</code>, <code>Screen</code>, <code>Copilot</code>), a saved one-sentence local AI summary, a live Outlook preview, <strong>Done ▾</strong>, <strong>Dismiss</strong>, and <strong>Done today</strong> + <strong>Wrap up</strong> below.</li>
+            <li><strong>Triage:</strong> new asks one at a time beside a live preview, with a count badge in the sidebar. <strong>Keep</strong>, <strong>Tomorrow</strong>, <strong>Done</strong>, or <strong>Dismiss</strong> (<kbd>K</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd>); chased items sort first.</li>
+            <li><strong>All tasks:</strong> active and snoozed tasks with urgency bars, an inline <strong>Category</strong> pill (local Qwen learns to suggest categories), one action row (<strong>Launch in Focus</strong>, <strong>Done ▾</strong>, <strong>Open in Outlook</strong>, <strong>Latest in thread</strong>, <strong>Ask Copilot</strong>, and <strong>⋯</strong> for <strong>Schedule meeting&hellip;</strong> and <strong>Fold into…</strong> to merge duplicates with Undo), and a timeline with your own notes.</li>
+            <li><strong>Waiting on:</strong> what you asked others for, found automatically in <strong>Sent Items</strong>.</li>
+            <li><strong>Contacts:</strong> people grouped by domain, Outlook GAL team, or topic, as a <strong>List</strong> (memos and priority tiers) or a zoomable <strong>Org Chart Map</strong>.</li>
+            <li><strong>This week:</strong> step through weeks with <kbd>&lt;</kbd> <kbd>&gt;</kbd> to review what you finished, what slipped, and what you owe.</li>
+          </ul>
+          <div class="shots">
+            <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-triage-light.png?v=900ebb9" alt="Triage screen: one new ask with Keep, Tomorrow, Done, and Dismiss beside the email preview" loading="lazy" /></a>
+              <figcaption>Triage</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-alltasks-light.png?v=900ebb9" alt="All tasks screen: a task list with the selected task's actions, email preview, and notes" loading="lazy" /></a>
+              <figcaption>All tasks</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-waiting-light.png?v=900ebb9" alt="Waiting on screen: asks you sent to other people, with the sent email beside them" loading="lazy" /></a>
+              <figcaption>Waiting on</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-contacts-light.png?v=900ebb9" alt="Contacts screen: people grouped by team, with notes, open tasks, and priority" loading="lazy" /></a>
+              <figcaption>Contacts</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-week-light.png?v=900ebb9" alt="This week screen: finished tasks plus what slipped and what you owe" loading="lazy" /></a>
+              <figcaption>This week</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Quick capture, Your work &amp; Ask Copilot</summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Quick capture:</strong> <kbd>Ctrl+Alt+Space</kbd> to type, or hold <kbd>Space</kbd> to dictate with local Whisper. <kbd>Ctrl+Alt+V</kbd> captures the clipboard (Task spots where it came from, such as Teams or Outlook, and local Qwen pulls out a title, requester, and due date, keeping the full text in notes). <kbd>Win+Shift+A</kbd> reads text from a screen region (OCR). After meetings, a small popup offers voice capture.</li>
+            <li><strong>Your work (Settings &rarr; You):</strong> set <strong>My role</strong>, <strong>Usually mine</strong>, and <strong>Usually not mine</strong> (or click <strong>Draft from my recent emails</strong>) to guide local Qwen3-4B, with opt-in learning from completed tasks.</li>
+            <li><strong>Ask Copilot (manual, clipboard only):</strong> on any task, one click copies a prompt about it (the ask, the thread, your notes) to paste into your own Microsoft 365 Copilot. <strong>Summarize for Copilot</strong> copies your done tasks for a month, quarter, year, or all time for a status report. Because Outlook COM can't read Teams chats or meeting transcripts, the <strong>Ask Copilot</strong> sidebar screen lets you pick a date, <strong>Copy prompt</strong>, paste it into Copilot, then <strong>Paste reply</strong> to <strong>Keep</strong>, mark <strong>Done</strong>, or <strong>Dismiss</strong> each suggested task. Task never connects to Copilot or Microsoft Graph.</li>
           </ul>
           <figure class="shot shot-narrow">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" alt="Focus Quick switcher listing views, with the floating switcher pill above it" loading="lazy" />
-            </a>
-            <figcaption>Quick switcher and the floating switcher pill.</figcaption>
+            <a href="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/task-app/main/docs/screenshots/wide-copilot-light.png?v=900ebb9" alt="Ask Copilot review card with Keep, Done, and Dismiss" loading="lazy" /></a>
+            <figcaption>Ask Copilot review card</figcaption>
           </figure>
         </div>
+      </details>
+    </section>
 
-        <div class="feature-block">
-          <h3>4. Hands off games and full-screen apps</h3>
+    <section class="section" id="focus" aria-labelledby="focus-title">
+      <h2 id="focus-title">Focus in detail</h2>
+
+      <details class="acc">
+        <summary>Split panes, Launchpad, email tabs &amp; Task bar</summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Drag windows in:</strong> drag any open window by its title bar onto a view (or <strong>+ New view</strong>), then split panes side by side or top to bottom. Switching views hides other projects' windows and suspends their web tabs.</li>
+            <li><strong>Launchpad:</strong> an empty view shows a mini desktop of your shortcuts plus your default browser's bookmarks. <kbd>Ctrl+T</kbd> opens a web tab; <kbd>Ctrl+W</kbd> or <strong>Pop out</strong> returns a window to your desktop without closing the app.</li>
+            <li><strong>Email tabs:</strong> project emails from Classic Outlook sit as compact icon tabs on the right of the top bar. Hover for the subject, click for a floating popup, or right-click <strong>Dock in view</strong>.</li>
+            <li><strong>Park and close:</strong> park finished views to hide them without losing their layout, or <strong>Close view and windows</strong> to close a view and its apps while keeping Save prompts safe. Quitting Focus returns every app to your desktop.</li>
+            <li><strong>Task bar:</strong> with Task connected, the top bar shows the running timer, the <strong>Task ▾</strong> menu, and <strong>Reply with files&hellip;</strong>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Fast switching &amp; taskbar previews</summary>
+        <div class="acc-body">
+          <ul>
+            <li><kbd>Ctrl+Alt+K</kbd> opens the <strong>Quick switcher</strong> (remap it or turn it off in Settings).</li>
+            <li><kbd>Alt+Q</kbd> opens the <strong>Overview</strong> of every view's layout: jump into any pane, or close a view with <code>×</code>.</li>
+            <li><kbd>Alt+`</kbd> cycles recent views; <kbd>Ctrl+Alt+1…9</kbd> jumps straight to one.</li>
+            <li>Hover Focus on the Windows taskbar to see a thumbnail per view, and click one to switch.</li>
+            <li>The optional <strong>floating switcher pill</strong> keeps views and your running Task timer one click away.</li>
+          </ul>
+          <figure class="shot shot-narrow">
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/quick-switcher-light.png?v=b9c1f77" alt="Focus Quick switcher listing views, with the floating switcher pill above it" loading="lazy" /></a>
+            <figcaption>Quick switcher and floating pill</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Hands off list (games &amp; full-screen apps)</summary>
+        <div class="acc-body">
           <p>Focus ignores full-screen apps and anything on your <strong>Hands off</strong> list (such as games and anti-cheat software). It does not inspect their processes or draw over them.</p>
           <figure class="shot shot-narrow">
-            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" target="_blank" rel="noopener">
-              <img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" alt="Focus Settings open on the Hands off page" loading="lazy" />
-            </a>
-            <figcaption>Settings: the Hands off list.</figcaption>
+            <a href="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raskinbobbies/focus-app/main/docs/screenshots/settings-handsoff-light.png?v=b9c1f77" alt="Focus Settings open on the Hands off page" loading="lazy" /></a>
+            <figcaption>Settings: the Hands off list</figcaption>
           </figure>
         </div>
-      </div>
+      </details>
     </section>
 
-    <!-- PRIVACY & REQUIREMENTS -->
-    <section class="section" id="privacy">
-      <span class="section-eyebrow">IT &amp; Security</span>
-      <h2>How Task connects to Outlook (local processing and optional manual Copilot)</h2>
-      <div class="pill-list">
-        <div class="pill-item">
-          <strong>Local desktop Outlook COM</strong>
-          <span>Task does not connect to Microsoft 365 cloud servers, Microsoft Graph, or Entra/Azure app registrations, and it never asks for passwords or OAuth tokens. It reads the Classic Outlook desktop app already open on your PC through standard Windows COM Automation. Task never sends, moves, or deletes mail. Optional actions you trigger yourself can mark an email as read (off by default in <strong>Settings &rarr; Mail</strong>) or open a pre-filled, unsent Outlook reply (<strong>Reply with files&hellip;</strong>) or meeting invite (<strong>Schedule meeting&hellip;</strong>) for you to review and send.</span>
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">IT, privacy, security &amp; uninstall</h2>
+
+      <details class="acc" open>
+        <summary>Local desktop Outlook COM</summary>
+        <div class="acc-body">
+          <p>Task does not connect to Microsoft 365 cloud servers, Microsoft Graph, or Entra/Azure app registrations, and it never asks for passwords or OAuth tokens. It reads the Classic Outlook desktop app already open on your PC through standard Windows COM Automation. Task never sends, moves, or deletes mail. Optional actions you trigger yourself can mark an email as read (off by default in <strong>Settings &rarr; Mail</strong>) or open a pre-filled, unsent Outlook reply (<strong>Reply with files&hellip;</strong>) or meeting invite (<strong>Schedule meeting&hellip;</strong>) for you to review and send.</p>
         </div>
-        <div class="pill-item">
-          <strong>On-device AI and local storage</strong>
-          <span>Task runs Qwen3-4B (ask detection, summaries, category suggestions) and optional Whisper on your laptop's CPU and RAM, pausing on battery unless plugged in or triggered with <em>Read now</em>. While a new email waits for the local model, its body is queued briefly in local <code>pipeline.db</code> and purged (<code>secure_delete</code>) as soon as it is read. Task's main SQLite database (<code>task.db</code>) never stores email bodies &mdash; only your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000). There are no accounts, cloud sync, analytics, or crash uploads.</span>
+      </details>
+
+      <details class="acc" open>
+        <summary>On-device AI &amp; local storage</summary>
+        <div class="acc-body">
+          <p>Task runs Qwen3-4B (ask detection, summaries, category suggestions) and optional Whisper on your laptop's CPU and RAM, pausing on battery power unless you press <em>Read now</em>. While a new email is pending or retrying for the local model, its body is queued briefly in local <code>pipeline.db</code> and cleared when processing finishes using <code>secure_delete</code> and a WAL checkpoint. Task's main SQLite database (<code>task.db</code>) never stores email bodies &mdash; only your tasks, notes, contacts, and cached one-sentence AI summaries of mails (up to 1,000, in <code>mail_summaries</code>). There are no accounts, cloud sync, analytics, or crash uploads.</p>
         </div>
-        <div class="pill-item">
-          <strong>Separate optional Ask Copilot flow (manual copy/paste)</strong>
-          <span>Task itself never sends data to Copilot or any cloud AI. If you use <strong>Ask Copilot</strong> or <strong>Summarize for Copilot</strong>, Task copies a prompt to your clipboard; you paste it into your own Microsoft 365 Copilot window. Anything you paste there follows your organization's Microsoft 365 policy.</span>
+      </details>
+
+      <details class="acc" open>
+        <summary>Ask Copilot (manual clipboard only)</summary>
+        <div class="acc-body">
+          <p>Task itself never sends data to Copilot or any cloud AI. If you use <strong>Ask Copilot</strong> or <strong>Summarize for Copilot</strong>, Task copies a prompt to your clipboard; you paste it into your own Microsoft 365 Copilot window. Anything you paste there follows your organization's Microsoft 365 policy.</p>
         </div>
-        <div class="pill-item">
-          <strong>Network traffic</strong>
-          <span>Task and Focus check GitHub Releases for updates (turn this off in <strong>Settings &rarr; Updates &amp; Setup</strong> in Task, or <strong>Settings &rarr; Updates</strong> in Focus). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.</span>
+      </details>
+
+      <details class="acc" open>
+        <summary>Network traffic, PowerShell script audit &amp; FocusHelper.exe</summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Network traffic:</strong> Task and Focus check GitHub Releases for updates (turn this off in <strong>Settings &rarr; Updates &amp; Setup</strong> in Task, or <strong>Settings &rarr; Updates</strong> in Focus). Task downloads its local models from Hugging Face only when you ask. Focus's web tabs (WebView2) browse the web like any browser. No telemetry, no Microsoft Graph, no OAuth.</li>
+            <li><strong>The one-line install:</strong> <code>install.ps1</code> checks every downloaded release file against <code>SHA256SUMS.txt</code> before running or extracting it. The one-liner itself fetches the script from the <code>main</code> branch (and the single-app wrappers fetch <code>install.ps1</code> from <code>main</code>), so if your IT team prefers, inspect <a href="https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/install.ps1">install.ps1</a> first, pin <code>install.ps1</code> directly to a reviewed commit SHA, or download from the release pages instead.</li>
+            <li><strong><code>FocusHelper.exe</code>:</strong> ships in the Focus zip and the bundle zip; it is an optional helper that is off by default and only needed if you want Focus to manage windows of apps running as administrator.</li>
+          </ul>
         </div>
-        <div class="pill-item">
-          <strong>Requirements</strong>
-          <span>Windows 10/11 (64-bit), no admin rights, and Classic Outlook for Task's mail reading. MIT licensed so IT and Security can inspect the code. Builds are unsigned personal releases: on SmartScreen click <em>More info &rarr; Run anyway</em>.</span>
+      </details>
+
+      <details class="acc" open>
+        <summary>Requirements, data paths &amp; uninstall</summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Requirements:</strong> Windows 10/11 (64-bit), no admin rights, and Classic Outlook for Task's mail reading. MIT licensed so IT and Security can inspect the code. Builds are unsigned personal releases: on SmartScreen click <em>More info &rarr; Run anyway</em>.</li>
+            <li><strong>Where data lives:</strong> Task in <code>%LOCALAPPDATA%\Task</code>, Focus in <code>%LOCALAPPDATA%\Focus</code>, and the bridge setting in <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>.</li>
+            <li><strong>Uninstall Task:</strong> <strong>Settings &rarr; Apps &rarr; Installed apps</strong> (it asks whether to delete its data).</li>
+            <li><strong>Uninstall Focus:</strong> quit it from the tray, then delete <code>%LOCALAPPDATA%\Programs\Focus</code> and its Start Menu shortcut, and optionally <code>%LOCALAPPDATA%\Focus</code>.</li>
+          </ul>
         </div>
-        <div class="pill-item">
-          <strong>Where data lives and how to uninstall</strong>
-          <span>Task keeps its data in <code>%LOCALAPPDATA%\Task</code>, Focus in <code>%LOCALAPPDATA%\Focus</code>, and the bridge setting in <code>%LOCALAPPDATA%\TaskFocus\bridge.json</code>. Remove Task from <strong>Settings &rarr; Apps &rarr; Installed apps</strong> (it asks whether to delete its data). Remove Focus by quitting it from the tray, then deleting <code>%LOCALAPPDATA%\Programs\Focus</code> and its Start Menu shortcut, and optionally <code>%LOCALAPPDATA%\Focus</code>.</span>
+      </details>
+    </section>
+
+    <section class="section" id="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <div class="kbd-grid">
+        <div class="card">
+          <table class="keys">
+            <caption>Task</caption>
+            <tbody>
+              <tr><th scope="row"><kbd>Ctrl+Alt+Space</kbd></th><td>Quick capture (hold <kbd>Space</kbd> to dictate)</td></tr>
+              <tr><th scope="row"><kbd>Ctrl+Alt+V</kbd></th><td>Capture from clipboard</td></tr>
+              <tr><th scope="row"><kbd>Win+Shift+A</kbd></th><td>Capture a screen region (OCR)</td></tr>
+              <tr><th scope="row"><kbd>K</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd></th><td>Triage: Keep, Tomorrow, Done, Dismiss</td></tr>
+              <tr><th scope="row"><kbd>F5</kbd></th><td>Refresh Triage</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <table class="keys">
+            <caption>Focus</caption>
+            <tbody>
+              <tr><th scope="row"><kbd>Ctrl+Alt+K</kbd></th><td>Quick switcher</td></tr>
+              <tr><th scope="row"><kbd>Alt+Q</kbd></th><td>Overview of all views</td></tr>
+              <tr><th scope="row"><kbd>Alt+`</kbd></th><td>Cycle recent views</td></tr>
+              <tr><th scope="row"><kbd>Ctrl+Alt+1…9</kbd></th><td>Jump to a view</td></tr>
+              <tr><th scope="row"><kbd>Ctrl+T</kbd> / <kbd>Ctrl+W</kbd></th><td>New web tab / pop a window out</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
+      <p class="note">Focus's <kbd>Ctrl+Alt+K</kbd> doesn't clash with Task's <kbd>Ctrl+Alt+Space</kbd>, so both run side by side.</p>
     </section>
 
     <footer>
@@ -924,7 +917,7 @@
 
     hvTabs.forEach(tab => {
       tab.addEventListener("click", () => {
-        hvTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        hvTabs.forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
         hvPlayer.pause();
         hvPlayer.poster = tab.dataset.hvPoster;
         hvSource.src = tab.dataset.hvSrc;
@@ -942,7 +935,7 @@
 
     qiTabs.forEach(tab => {
       tab.addEventListener("click", () => {
-        qiTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        qiTabs.forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
         qiCmd.textContent = tab.dataset.qiCmd;
         const script = tab.dataset.qiScript || "install.ps1";
         qiInspect.href = `https://github.com/raskinbobbies/raskinbobbies.github.io/blob/main/${script}`;
@@ -953,8 +946,10 @@
 
     qiCopy.addEventListener("click", async () => {
       const text = qiCmd.textContent.trim();
+      let ok = false;
       try {
         await navigator.clipboard.writeText(text);
+        ok = true;
       } catch {
         const ta = document.createElement("textarea");
         ta.value = text;
@@ -962,10 +957,11 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand("copy");
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
         document.body.removeChild(ta);
+        qiCopy.focus();
       }
-      qiCopy.textContent = "Copied!";
+      qiCopy.textContent = ok ? "Copied!" : "Press Ctrl+C";
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => { qiCopy.textContent = "Copy"; }, 1800);
     });
