@@ -219,6 +219,7 @@
       font-size: 14px; line-height: 1.45;
     }
     .demo-cap { margin: 10px 4px 0; text-align: center; font-size: 13px; color: var(--muted); }
+    .demo-mobile-note { display: none; margin: -6px auto 14px; text-align: center; font-size: 13px; color: var(--muted); }
 
     /* Shared window chrome */
     .win-title { display: flex; align-items: center; justify-content: space-between; height: 36px; padding-left: 14px; font-size: 12px; color: var(--d-muted); }
@@ -446,6 +447,7 @@
       .tw-main { border-right: 0; border-radius: 8px 0 0 0; }
     }
     @media (max-width: 719.98px) {
+      .demo-mobile-note { display: block; }
       .demo-frame { font-size: 14px; }
       .demo .caps, .win-title { display: none; }
       .tw-mhead { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 14px; font-size: 14px; color: var(--d-muted); }
@@ -721,6 +723,7 @@
 
     <section class="block" id="tour" aria-labelledby="tour-title">
       <h2 class="block-title center" id="tour-title">See how they work</h2>
+      <p class="demo-mobile-note">Interactive preview — best viewed on a computer.</p>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
           <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/></symbol>
@@ -782,7 +785,7 @@
                     <h3 class="tc-title" id="tr-title" tabindex="-1" data-text="tr-title">Send updated Q3 budget before Thu 3pm</h3>
                     <div class="mail-prev">
                       <div class="mp-subj" data-text="tr-subj">Q3 budget: need the revised numbers</div>
-                      <span class="tc-meta" data-text="tr-meta">Alex Chen ? 10 min ago</span>
+                      <span class="tc-meta" data-text="tr-meta">Alex Chen · 10 min ago</span>
                       <p data-text="tr-body">Hi, finance moved the review to Thursday 3pm. Could you send the updated Q3 budget before then? Mainly the vendor and travel lines.</p>
                     </div>
                     <div class="tc-actions">
