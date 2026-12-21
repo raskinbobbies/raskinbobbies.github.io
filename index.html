@@ -211,7 +211,7 @@
     }
     .demo-step[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
     .demo-app { color: var(--muted); font-weight: 400; }
-    .demo-reset { border: 0; background: none; color: var(--muted); font-size: 13px; cursor: pointer; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
+    .demo-reset { min-width: 40px; border: 0; background: none; color: var(--muted); font-size: 13px; cursor: pointer; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
     .demo-reset:hover { color: var(--accent); }
     .demo-frame {
       position: relative; border: 1px solid var(--d-stroke); border-radius: 8px; overflow: hidden;
@@ -256,16 +256,49 @@
     button.tw-nav { cursor: pointer; }
     button.tw-nav:hover { background: rgba(0, 0, 0, 0.04); }
     .tw-nav .ic { color: var(--d-muted); }
-    .tw-nav.is-static { color: var(--d-muted); }
+    .hub { max-width: 680px; margin: auto; font-size: 14px; }
+    .hub h3, .hub h4 { margin: 0; font-weight: 600; font-size: 16px; }
+    .hub h3 { font-size: 20px; }
+    .hub-box { border: 1px solid #E0E0E0; border-radius: 8px; padding: 14px 16px; margin-top: 12px; }
+    .hub-line, .hub-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .hub-line { margin: 8px 0; }
+    .hub-center { justify-content: center; text-align: center; }
+    .hub-row { padding: 10px 0; width: 100%; text-align: left; border: 0; background: transparent; }
+    .hub-row + .hub-row { border-top: 1px solid #E0E0E0; }
+    .hub-row:last-child { padding-bottom: 2px; }
+    .hub button.hub-row { cursor: pointer; border-left: 3px solid var(--d-accent); padding: 10px; }
+    .hub button.hub-row:hover { background: #F1F3F7; }
+    .hub-grow { flex: 1 1 180px; }
+    .hub small { display: block; font-size: 13px; color: var(--d-muted); }
+    .hub .b, .hub-stat { font-size: 13px; padding: 5px 10px; min-width: 40px; }
+    .hub-stat, .hub .chip { border-radius: 20px; background: #F1F3F7; border-color: transparent; }
+    .hub-stat.good { background: #EAF6EE; color: #107C41; }
+    .hub .b[aria-pressed="true"] { color: #1D4ED8; background: #EEF2FF; border-color: #C7D2FE; }
+    .hub .link { margin-left: auto; color: var(--d-accent); border: none; background: transparent; }
+    .hub input { font: inherit; border: 1px solid #868A90; border-radius: 6px; padding: 7px 10px; width: 100%; min-width: 0; }
+    .hub-import { max-width: 540px; margin: 48px auto; }
+    .hub-tree .report { margin-left: 28px; position: relative; }
+    .hub-tree .report::before { content: ""; position: absolute; left: -18px; width: 17px; top: -14px; bottom: 50%; border: solid #868A90; border-width: 0 0 1px 1px; }
+    .hub-center button:disabled { visibility: hidden; }
+    .hub .b.asked { background: #FFF4CE; color: #854D0E; }
+    .hub .b.asked[aria-pressed="true"] { border-color: #B45309; background: #FCD34D; }
+    .hub-actions { display: flex; gap: 4px; }
+    .hub-actions .b { padding-inline: 6px; }
+    .demo .defer-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .defer-strip :is(input, select), .hub input { font: inherit; min-height: 40px; min-width: 0; max-width: 100%; }
+    #pause-note { flex: 1 1 100%; padding: 6px; }
+    .now-card:has(#m-done:not([hidden])) .tc-actions { margin-bottom: 240px; }
+
+    #m-done hr { border: none; border-top: 1px solid #E0E0E0; margin: 4px; }
     .tw-nav[aria-current="page"] { background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
     .tw-nav[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--d-accent); }
     .tw-nav[aria-current="page"] .ic { color: var(--d-accent); }
     .tw-badge { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--d-accent); color: #fff; font-size: 11px; font-weight: 600; text-align: center; line-height: 18px; }
     .tw-main { background: #fff; border: 1px solid var(--d-stroke); border-bottom: 0; border-radius: 8px 8px 0 0; padding: 24px 28px; min-width: 0; }
     .tw-rail { padding: 20px 16px; display: flex; flex-direction: column; gap: 8px; }
-    .tw[data-screen-on="triage"] .tw-body { grid-template-columns: 184px minmax(0, 1fr); }
-    .tw[data-screen-on="triage"] .tw-main { border-right: 0; border-radius: 8px 0 0 0; }
-    .tw[data-screen-on="triage"] .tw-rail { display: none; }
+    .tw:not([data-screen-on="now"]) .tw-body { grid-template-columns: 184px minmax(0, 1fr); }
+    .tw:not([data-screen-on="now"]) .tw-main { border-right: 0; border-radius: 8px 0 0 0; }
+    .tw:not([data-screen-on="now"]) .tw-rail { display: none; }
     .rail-h { font-size: 12px; font-weight: 600; color: var(--d-muted); text-transform: none; margin-bottom: 2px; }
     .ev { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 6px; background: var(--d-meet-bg); border: 1px solid var(--d-meet-border); border-left: 3px solid var(--d-meet-accent); color: var(--d-meet-ink); font-size: 13px; }
     .ev-t { font-variant-numeric: tabular-nums; color: var(--d-meet-accent); font-weight: 600; font-size: 12px; }
@@ -408,7 +441,7 @@
       .mail-prev { grid-column: 2; grid-row: 1 / 4; }
     }
     @media (max-width: 900px) {
-      .tw-body, .tw[data-screen-on="triage"] .tw-body { grid-template-columns: 168px minmax(0, 1fr); }
+      .tw-body, .tw:not([data-screen-on="now"]) .tw-body { grid-template-columns: 168px minmax(0, 1fr); }
       .tw-rail { display: none; }
       .tw-main { border-right: 0; border-radius: 8px 0 0 0; }
     }
@@ -417,8 +450,17 @@
       .demo .caps, .win-title { display: none; }
       .tw-mhead { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 14px; font-size: 14px; color: var(--d-muted); }
       .tw-mhead strong { color: var(--d-ink); }
-      .tw-body, .tw[data-screen-on="triage"] .tw-body { display: block; min-height: 0; }
-      .tw-side { display: none; }
+      .tw-body, .tw:not([data-screen-on="now"]) .tw-body { display: block; min-height: 0; }
+      .tw-side { flex-direction: row; overflow-x: auto; padding: 4px 10px 10px; gap: 5px; }
+      .tw-nav { flex: none; border-radius: 24px; min-height: 40px; gap: 5px; background: #ECEFF4; }
+      .tw-nav[aria-current="page"]::before { display: none; }
+      .tw-nav[aria-current="page"] { color: var(--d-accent); }
+      .hub .b, .hub input { min-height: 40px; }
+      .hub .chip, .hub-stat { padding: 4px 7px; font-size: 12px; }
+      .hub-box { padding: 10px; }
+      .hub h3 { font-size: 17px; }
+      .hub-center h3 { flex: 1; }
+      .hub-import { margin: 12px auto; }
       .tw-main { border: 0; border-top: 1px solid var(--d-stroke); border-radius: 0; padding: 18px 16px 72px; }
       .tc-title { font-size: 19px; }
       .demo .b { min-height: 40px; }
@@ -721,14 +763,15 @@
               <nav class="tw-side" aria-label="Task sections (preview)">
                 <button type="button" class="tw-nav" data-goto="now"><svg class="ic"><use href="#i-dot"/></svg>Now</button>
                 <button type="button" class="tw-nav" data-goto="triage"><svg class="ic"><use href="#i-mail"/></svg>Triage<span class="tw-badge" data-text="badge">2</span></button>
-                <span class="tw-nav is-static"><svg class="ic"><use href="#i-clock"/></svg>Waiting on</span>
-                <span class="tw-nav is-static"><svg class="ic"><use href="#i-list"/></svg>All tasks</span>
-                <span class="tw-nav is-static"><svg class="ic"><use href="#i-cal"/></svg>This week</span>
-                <span class="tw-nav is-static"><svg class="ic"><use href="#i-users"/></svg>Contacts</span>
-                <span class="tw-nav is-static"><svg class="ic"><use href="#i-spark"/></svg>Ask Copilot</span>
+                <button type="button" class="tw-nav" data-goto="waiting"><svg class="ic"><use href="#i-clock"/></svg>Waiting on</button>
+                <button type="button" class="tw-nav" data-goto="all"><svg class="ic"><use href="#i-list"/></svg>All tasks</button>
+                <button type="button" class="tw-nav" data-goto="week"><svg class="ic"><use href="#i-cal"/></svg>This week</button>
+                <button type="button" class="tw-nav" data-goto="contacts"><svg class="ic"><use href="#i-users"/></svg>Contacts</button>
+                <button type="button" class="tw-nav" data-goto="copilot"><svg class="ic"><use href="#i-spark"/></svg>Ask Copilot</button>
               </nav>
 
               <div class="tw-main">
+                <div class="hub" hidden></div>
                 <!-- Triage -->
                 <div class="screen" data-screen="triage">
                   <article class="tcard" data-part="tr-card" aria-labelledby="tr-title">
@@ -779,12 +822,27 @@
                       <span class="split">
                         <button type="button" class="b" data-act="done">Done</button><button type="button" class="b b-chev" aria-label="More Done options" aria-haspopup="menu" aria-expanded="false" data-menu="m-done"><svg class="ic"><use href="#i-down"/></svg></button>
                         <div class="menu" id="m-done" role="menu" aria-label="More Done options" hidden>
-                          <button type="button" role="menuitem" data-act="snooze">Move to tomorrow</button>
-                          <button type="button" role="menuitem" data-act="done">Done</button>
+                          <button type="button" role="menuitem" data-act="pause">Pause &amp; pick up later…</button>
+                          <hr>
+                          <button type="button" role="menuitem" data-act="snooze">Later today</button>
+                          <button type="button" role="menuitem" data-act="snooze">Tomorrow</button>
+                          <button type="button" role="menuitem" data-act="snooze">Next week</button>
+                          <button type="button" role="menuitem" data-act="pick">Pick a day…</button>
                         </div>
                       </span>
                       <button type="button" class="b b-ghost" data-act="dismiss">Dismiss</button>
                     </div>
+                    <form hidden id="pick-day" class="defer-strip">
+                      <label>Pick a day <input type="date" min="2026-12-16" required></label>
+                      <button class="b b-primary" type="submit">Set</button>
+                      <button class="b" type="button" data-act="close-pop">Cancel</button>
+                    </form>
+                    <form hidden id="pause-strip" class="defer-strip">
+                      <input id="pause-note" aria-label="Note" placeholder="Where did you leave off? (optional)">
+                      <label>Come back <select><option>Later today</option><option>Tomorrow</option><option>Next week</option></select></label>
+                      <button class="b b-primary" type="submit">Save &amp; shift</button>
+                      <button class="b" type="button" data-act="close-pop">Cancel</button>
+                    </form>
                     <div class="orig">
                       <div class="orig-h">Original mail</div>
                       <div class="mp-subj"><span data-text="now-from">Alex Chen</span> · <span data-text="now-subj">Q3 budget: need the revised numbers</span></div>
@@ -1432,7 +1490,35 @@
       let S;
       function fresh() {
         return { step: "triage", view: "q3",
-          tasks: TASKS.map(t => ({ ...t, status: "triage", secs: START })),
+          tab: "Tasks", asked: false, category: "All", query: "", contactQuery: "", mode: "List", period: "Last month",
+          contacts: [
+            ["Maya Lin", "Top", "VP Finance — prefers bullet summaries"],
+            ["Alex Chen", "High", "Finance · Thursday reviews", "Maya Lin"],
+            ["Priya Nair", "Normal", "Vendor renewals"],
+            ["David Park", "Low", "Legal · contract reviews", "Priya Nair"],
+            ["Sam Patel", "Normal", "Engineering · Teams standup"]
+          ],
+          tasks: [
+            ...TASKS.map((t,i) => ({ ...t, id: t.view, category: i ? "Vendors" : "Finance", status: "triage", secs: START })),
+            { who: "Maya Lin", title: "Confirm Q3 forecast sign-off", category: "Finance", status: "waiting", sent: "3d" },
+            { who: "David Park", title: "Send updated MSA redlines", category: "Vendors", status: "waiting", sent: "5d" },
+            { id: "rotation", who: "Sam Patel", title: "Update support rotation", category: "Ops", status: "snoozed", due: "Mon", slipped: true },
+            { id: "forecast", who: "Maya Lin", title: "Share revised forecast assumptions", category: "Finance", status: "open", askedAgain: true, due: "Wed" }
+          ],
+          done: [
+            { title: "Approve Q4 marketing invoice", who: "Maya Lin", day: "Tue", completed: "2026-12-15", category: "Finance" },
+            { title: "Share onboarding checklist with new hire", who: "Sam Patel", day: "Mon", completed: "2026-12-14", category: "Ops" },
+            { title: "Sign off SOC2 access review", who: "IT Security", day: "Mon", completed: "2026-12-14", category: "Ops" }
+          ],
+          last: [
+            { title: "Publish December forecast", who: "Alex Chen", day: "Fri", completed: "2026-12-11" },
+            { title: "Review supplier shortlist", who: "Priya Nair", day: "Wed", completed: "2026-12-09" }
+          ],
+          archive: [
+            { title: "Reconcile travel spend", who: "Alex Chen", completed: "2026-10-20" },
+            { title: "Approve supplier terms", who: "Priya Nair", completed: "2026-05-12" },
+            { title: "Close annual accounts", who: "Maya Lin", completed: "2025-12-05" }
+          ],
           doc: { q3: "xlsx", vr: "deck" }, active: { q3: VIEWS.q3.mail, vr: VIEWS.vr.mail } };
       }
 
@@ -1447,9 +1533,10 @@
       }
 
       // ---------- Menus and popovers ----------
-      let overlayTrigger = null;
+      let overlayTrigger = null, pickDayTaskId = null, pauseTask = null;
       function closeOverlays(returnFocus) {
-        $$(".menu, .pop, #d-draft").forEach(m => { m.hidden = true; });
+        pickDayTaskId = pauseTask = null;
+        $$(".menu, .pop, #d-draft, .defer-strip").forEach(m => { m.hidden = true; });
         $$("[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", "false"));
         if (returnFocus && overlayTrigger) overlayTrigger.focus();
         overlayTrigger = null;
@@ -1489,7 +1576,7 @@
       }
 
       function renderNow() {
-        const done = S.tasks.filter(t => t.status === "done");
+        const done = S.done.filter(t => t.day === "Today");
         $('[data-part="done-today"]').hidden = !done.length;
         $('[data-part="done-list"]').innerHTML = done.map(t =>
           '<li><svg class="ic"><use href="#i-check"/></svg><span>' + esc(t.title) + '</span></li>').join("");
@@ -1497,9 +1584,236 @@
         $('[data-part="now-card"]').hidden = !t;
         $('[data-part="now-out"]').hidden = !!t;
         if (!t) return;
-        txt("now-title", t.title); txt("now-who", t.who); txt("now-due", t.due); txt("now-sum", t.sum);
+        $('[data-act="launch"]').hidden = !t.view;
+        $(".orig").hidden = !t.view;
+        $$('.now-card .pill-src svg, .now-card [aria-label="Open in Outlook"], .now-card [aria-label="Latest in thread"]')
+          .forEach(el => el.toggleAttribute("hidden", !t.view));
+        $('[data-part="now-card"] .pill-src').lastChild.textContent = t.view ? "Outlook" : "Teams";
+        txt("now-title", t.title); txt("now-who", t.who); txt("now-due", t.due); txt("now-sum", t.sum || t.title);
         txt("now-from", t.who); txt("now-subj", t.subj); txt("now-body", t.body);
       }
+
+      const hub = $(".hub");
+      const action = (key, label, value = "", style = "") =>
+        `<button type="button" class="b ${style}" data-hub="${key}" value="${esc(value)}">${label}</button>`;
+      const chips = (key, options, selected = S[key]) => options.map(label =>
+        `<button class="b chip" data-hub="${key}" value="${label}" aria-pressed="${label === selected}">${label}</button>`).join("");
+      const box = (title, body) => `<section class="hub-box"><h4>${title}</h4>${body || "<small>Nothing here yet.</small>"}</section>`;
+      const row = (title, note, controls = "") =>
+        `<div class="hub-row"><div class="hub-grow">${esc(title)}<small>${esc(note)}</small></div>${controls}</div>`;
+      const search = (key, label) => `<input class="hub-grow" type="search" aria-label="${label}" placeholder="${label}" data-search="${key}" value="${esc(S[key])}">`;
+      const activeTask = t => ["open", "snoozed"].includes(t.status);
+      const openCount = who => S.tasks.filter(t => activeTask(t) && t.who === who).length;
+      const owed = who => S.tasks.filter(t => t.status === "open" && t.who === who).length;
+      const weekDone = () => S.previous ? S.last : S.done;
+
+      function complete(task) {
+        if (task.status === "done") return;
+        task.completed = "2026-12-15";
+        task.status = "done";
+        task.day = "Today";
+        S.done.unshift(task);
+      }
+
+      function defer(when) {
+        (S.step === "focus" ? viewTask() : nowTask()).due = when;
+        setStatus("snoozed", "Deferred · " + when);
+      }
+      $("#pick-day").onsubmit = e => {
+        e.preventDefault();
+        const input = $("#pick-day input");
+        const task = S.tasks.find(t => t.id === pickDayTaskId);
+        if (!task || task !== nowTask() || task.status !== "open") return closeOverlays(false);
+        if (!input.reportValidity() || !input.valueAsDate) return;
+        defer(input.valueAsDate.toLocaleDateString("en-GB", {
+          weekday: "short", day: "numeric", month: "short", timeZone: "UTC"
+        }));
+      };
+      $("#pause-strip").onsubmit = e => {
+        e.preventDefault();
+        if (!pauseTask || pauseTask !== nowTask()) return closeOverlays(false);
+        pauseTask.note = $("#pause-note").value.trim();
+        defer($("#pause-strip select").value);
+      };
+
+      function weekPage() {
+        const done = weekDone();
+        const people = S.previous ? [] : S.contacts.map(([who]) => who).filter(owed);
+        const slipped = S.previous ? [] : S.tasks.filter(t => t.slipped && activeTask(t));
+        const dialog = S.exporting ? `<div class="hub-box" role="dialog" aria-label="Export for Copilot">
+          <h4>Export for Copilot</h4>
+          <div class="hub-line">${chips("period", ["Last month","Last quarter","Last year","All time"])}</div>
+          ${action("export", "Copy prompt", "", "b-primary")} ${action("summary","Close")}
+          <small role="status" id="export-status"></small></div>` : "";
+        return `<div class="hub-line hub-center">
+          <button class="b" data-hub="previous" aria-label="Previous week" ${S.previous ? "disabled" : ""}>‹</button>
+          <h3>${S.previous ? "Last week · 7 – 13 Dec" : "This week · 14 – 20 Dec"}</h3>
+          <button class="b" data-hub="next" aria-label="Next week" ${S.previous ? "" : "disabled"}>›</button>
+          </div><div class="hub-line hub-center"><span class="hub-stat good"><b>${done.length}</b> Done</span>
+          <span class="hub-stat"><b>${slipped.length}</b> Slipped</span>
+          ${S.previous ? "" : `<span class="hub-stat"><b>${people.length}</b> People owed</span>`}</div>
+          <section class="hub-box"><div class="hub-line"><h4>Done</h4>${action("summary","✨ Summarize for Copilot…","","link")}</div>
+          ${dialog}${done.map(t => row(t.title, t.who + " · " + t.day)).join("") || "<small>None yet</small>"}</section>
+          ${box("Slipped", slipped.map(t => row(t.title, t.who + " · Due " + t.due)).join("") || "<small>None slipped</small>")}
+          ${S.previous ? "" : box("Who you owe", people.map(who => action("person", who + " · " + owed(who) + " open", who,"b-ghost")).join("") || "<small>All clear</small>")}`;
+      }
+
+      function waitingRow(t) {
+        const id = S.tasks.indexOf(t);
+        return row(t.title, t.who + " · Sent " + t.sent + " ago" + (t.checks ? " · Checked today (" + t.checks + ")" : ""),
+          action("check","Still waiting",id) + action("finish","Done",id) + action("drop","Drop",id,"b-ghost"));
+      }
+
+      function taskRows() {
+        const items = S.tab === "Tasks" ? S.tasks.filter(t => activeTask(t) && (!S.asked || t.askedAgain))
+          : S.tasks.filter(t => t.status === "waiting");
+        if (S.history && !S.asked && S.tab === "Tasks") items.push(...S.done, ...S.tasks.filter(t => t.status === "dismissed"));
+        return items.filter(t => (S.category === "All" || t.category === S.category) &&
+          (t.who + " " + t.title).toLowerCase().includes(S.query.trim().toLowerCase())).map(t => {
+          if (t.status === "waiting") return waitingRow(t);
+          const note = t.who + " · " + (t.day ? "Done · " + t.day : t.status + (t.due ? " · " + t.due : ""));
+          if (t.day || t.status === "dismissed") return row(t.title, note);
+          return `<button class="hub-row" data-hub="select" value="${S.tasks.indexOf(t)}">
+            <span class="hub-grow">${esc(t.title)}<small>${esc(note)}</small>${t.note ? `<small>${esc(t.note)}</small>` : ""}</span><span class="hub-stat">${t.category}</span></button>`;
+        }).join("") || "<small>No matching tasks.</small>";
+      }
+
+      function contactRows() {
+        return S.contacts.map(([who, priority, memo, manager], i) => {
+          if (!(who + " " + memo).toLowerCase().includes(S.contactQuery.trim().toLowerCase())) return "";
+          const count = openCount(who) ? action("person", openCount(who) + " open", who, "chip") : "";
+          return `<div class="hub-box${manager ? " report" : ""}" data-contact="${i}"><div class="hub-line"><b class="hub-grow">${who}</b>${count}</div>
+            ${S.mode === "Map" ? (manager ? `<small>Reports to ${manager}</small>` : "") : `<div class="hub-line">${chips("priority",["Low","Normal","High","Top"],priority)}</div><small>${memo}</small>`}</div>`;
+        }).join("") || "<small>No matching contacts.</small>";
+      }
+
+      function copilotPage() {
+        const proposal = S.proposal ? row("Share API rate-limit notes from standup", "Sam Patel · Teams",
+          `<div class="hub-actions" role="group" aria-label="Review task">${action("accept","Keep","","b-primary")}
+            ${action("import-done","Done")}${action("skip","Not for me")}</div>`) : "";
+        return `<div class="hub-import"><h3>Pull asks from Teams &amp; meetings</h3>
+          <small>Copy today’s prompt into M365 Copilot, then paste its answer back here.</small>
+          <div class="hub-box"><div class="hub-line"><b>1</b> ${action("copy","Copy prompt","",S.copied ? "" : "b-primary")}</div>
+          <div class="hub-line"><b>2</b> Paste Copilot’s answer ${action("paste","Paste reply","",S.copied ? "b-primary" : "")}</div>
+          ${proposal}</div></div>`;
+      }
+
+      function renderHub() {
+        const prior = document.activeElement;
+        const contact = el => el.closest("[data-contact]")?.dataset.contact;
+        const wasInside = hub.contains(prior);
+        const wasDialog = !!hub.querySelector('[role="dialog"]');
+        hub.hidden = ["triage","now"].includes(S.step);
+        if (hub.hidden) { hub.replaceChildren(); return; }
+        switch (S.step) {
+          case "week": hub.innerHTML = weekPage(); break;
+          case "waiting":
+            hub.innerHTML = "<h3>Waiting on</h3>" + box("Sent Items", S.tasks.filter(t => t.status === "waiting").map(waitingRow).join(""));
+            break;
+          case "all":
+            hub.innerHTML = `<h3>All tasks</h3><div class="hub-line"><button class="b chip" data-hub="tab" value="Tasks" aria-pressed="${S.tab === "Tasks"}">Tasks</button>
+              <button class="b chip" data-hub="tab" value="Waiting on" aria-pressed="${S.tab === "Waiting on"}">Waiting on (${S.tasks.filter(t => t.status === "waiting").length})</button>
+              ${S.tab === "Tasks" ? `<button class="b chip asked" data-hub="asked" aria-pressed="${S.asked}">Asked again (${S.tasks.filter(t => activeTask(t) && t.askedAgain).length})</button>` : ""}</div>
+              ${search("query","Search tasks")}<div class="hub-line">${chips("category",["All","Finance","Vendors","Ops"])}</div>
+              ${S.tab === "Tasks" ? `<button class="b b-ghost" data-hub="history" aria-pressed="${!!S.history}">${S.history ? "✓ " : ""}Include done and dropped</button>` : ""}
+              <div class="hub-box" data-results>${taskRows()}</div>`;
+            break;
+          case "contacts":
+            hub.innerHTML = `<h3>Contacts</h3><div class="hub-line">${search("contactQuery","Search contacts")}${chips("mode",["List","Map"])}</div>
+              <div data-results class="${S.mode === "Map" ? "hub-tree" : ""}">${contactRows()}</div>`;
+            break;
+          case "copilot": hub.innerHTML = copilotPage(); break;
+        }
+        const heading = hub.querySelector("h3");
+        heading.tabIndex = -1;
+        let target;
+        if (S.exporting && !wasDialog) target = $('[role="dialog"] [aria-pressed="true"]');
+        else if (wasDialog && !S.exporting) target = $('[data-hub="summary"]');
+        else if (wasInside) target = $$(".hub [data-hub]:not(:disabled)").find(el =>
+          el.dataset.hub === prior.dataset.hub && el.value === prior.value && contact(el) === contact(prior));
+        if (target || wasInside) (target || heading).focus();
+      }
+
+      hub.oninput = e => {
+        S[e.target.dataset.search] = e.target.value;
+        $("[data-results]").innerHTML = S.step === "contacts" ? contactRows() : taskRows();
+      };
+
+      async function copyPrompt(exporting) {
+        const state = S;
+        // Rolling periods ending on the demo's Tuesday, 15 December 2026.
+        const since = { "Last month": "2026-11-15", "Last quarter": "2026-09-15", "Last year": "2025-12-15", "All time": "" };
+        const done = [...S.done, ...S.last, ...S.archive].filter(t => t.completed >= since[S.period]);
+        const prompt = exporting ? `Summarize these completed tasks for ${S.period} by outcome:\n` +
+          done.map(t => t.title + " — " + t.who).join("\n") : "List my unresolved asks from today’s Teams chats and meetings, with requester and action.";
+        try { await navigator.clipboard.writeText(prompt); }
+        catch {
+          const prior = document.activeElement;
+          const field = document.createElement("textarea");
+          field.style.position = "fixed";
+          field.value = prompt;
+          root.append(field);
+          field.select();
+          try {
+            if (!document.execCommand("copy")) throw new Error();
+          } catch { toast("Clipboard unavailable. Allow clipboard access to copy."); return; }
+          finally { field.remove(); prior.focus({ preventScroll: true }); }
+        }
+        if (state !== S) return;
+        if (exporting) {
+          const message = `Copied prompt for ${done.length} done tasks — paste it into Copilot.`;
+          if ($("#export-status")) $("#export-status").textContent = message;
+          toast(message);
+        } else {
+          S.copied = true;
+          renderHub();
+          toast("Prompt copied — paste it into Copilot.");
+        }
+      }
+
+      hub.onclick = e => {
+        const b = e.target.closest("[data-hub]");
+        if (!b) return;
+        const key = b.dataset.hub, value = b.value, t = S.tasks[value];
+        switch (key) {
+          case "previous": case "next": S.previous = key === "previous"; S.exporting = false; break;
+          case "summary": S.exporting = !S.exporting; break;
+          case "export": case "copy": return copyPrompt(key === "export");
+          case "tab": case "category": case "mode": case "period": S[key] = value; break;
+          case "asked": case "history": S[key] = !S[key]; break;
+          case "person":
+            Object.assign(S, { tab: "Tasks", asked: false, query: value, category: "All", history: false });
+            return go("all");
+          case "priority": S.contacts[b.closest("[data-contact]").dataset.contact][1] = value; break;
+          case "check": t.checks = (t.checks || 0) + 1; toast("Follow-up in two working days"); break;
+          case "finish": complete(t); toast("Added to Done today"); break;
+          case "drop": t.status = "dismissed"; break;
+          case "select":
+            t.status = "open";
+            S.tasks.splice(Number(value),1);
+            S.tasks.unshift(t);
+            return go("now");
+          case "paste":
+            if (S.tasks.some(t => t.imported)) return toast("Already imported from Teams.");
+            S.proposal = true;
+            break;
+          case "skip": S.proposal = false; break;
+          case "import-done": case "accept":
+            Object.assign(S, { proposal: false, tab: "Tasks", asked: false, category: "All", query: "" });
+            const imported = { id: "standup", imported: true, title: "Share API rate-limit notes from standup", who: "Sam Patel",
+              status: "open", category: "Ops", due: "Today", sum: "Sam needs the API limits discussed in standup." };
+            S.tasks.unshift(imported);
+            if (key === "import-done") {
+              complete(imported);
+              toast("Added to Done today");
+              break;
+            }
+            toast("Kept — added to Now");
+            return go("now");
+        }
+        renderHub();
+      };
+
 
       function renderFocus() {
         const v = VIEWS[S.view];
@@ -1518,7 +1832,7 @@
         email.setAttribute("aria-pressed", String(active === v.mail));
         const tab = v.tabs.find(tab => tab.id === active);
         $('[data-part="panes"]').innerHTML = '<section class="fw-pane" aria-label="' + esc(tab.label) + '">' +
-          '<div class="fp-h">' + ficon(tab.icon) + (active === v.mail ? "Outlook ? " : "") + esc(tab.label) +
+          '<div class="fp-h">' + ficon(tab.icon) + (active === v.mail ? "Outlook · " : "") + esc(tab.label) +
           '</div><div class="fp-b">' + tab.body + '</div></section>';
         const finished = status !== "open" && status !== "triage";
         $('[data-part="timer"]').hidden = finished;
@@ -1539,14 +1853,18 @@
         const isTask = S.step !== "focus";
         $('[data-win="task"]').hidden = !isTask;
         $('[data-win="focus"]').hidden = isTask;
-        $$(".demo-step").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goto === S.step)));
+        $$(".demo-step").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goto === (isTask && S.step !== "triage" ? "now" : S.step))));
         if (isTask) {
           $('[data-win="task"]').setAttribute("data-screen-on", S.step);
           $$(".screen").forEach(s => { s.hidden = s.dataset.screen !== S.step; });
           $$("button.tw-nav").forEach(b => {
             if (b.dataset.goto === S.step) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
           });
-          txt("screen-name", S.step === "triage" ? "Triage" : "Now");
+          const nav = $(".tw-nav[aria-current]");
+          txt("screen-name", nav.childNodes[1].textContent);
+          const strip = $(".tw-side");
+          if (strip.scrollWidth > strip.clientWidth) strip.scrollLeft += nav.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - nav.offsetWidth)/2;
+          renderHub();
           renderTriage();
           renderNow();
         } else {
@@ -1574,27 +1892,34 @@
       document.addEventListener("visibilitychange", syncTimer);
 
       // ---------- Navigation ----------
-      function go(step, announce) {
+      function go(step) {
         closeOverlays(false);
-        if (step !== "triage" && S.tasks.every(t => t.status === "triage")) S.tasks[0].status = "open";
-        if (step === "focus" && S.step !== "focus" && nowTask()) S.view = nowTask().view;
+        // A task selected or imported ahead of the sample mail takes precedence.
+        if (["now","focus"].includes(step) && S.tasks.filter(t => t.view).every(t => t.status === "triage")) {
+          const first = S.tasks.find(t => t.view && t.status === "triage");
+          const current = nowTask();
+          if (first && (!current || S.tasks.indexOf(first) < S.tasks.indexOf(current))) first.status = "open";
+        }
+        if (step === "focus" && S.step !== "focus" && nowTask()?.view) S.view = nowTask().view;
+        if (step === "week" && S.step !== "week") S.previous = false;
         if (step === "focus") S.active[S.view] = VIEWS[S.view].mail;
+        S.exporting = false;
         S.step = step;
         render();
-        const inside = root.contains(document.activeElement) && document.activeElement.offsetParent === null;
-        if (inside || announce) {
-          const head = step === "triage" ? (pendingTask() ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title'))
-            : step === "now" ? (nowTask() ? $("#now-title") : $('[data-part="now-out"] .tc-title'))
-            : $(".fw-pill");
-          if (head && inside) head.focus({ preventScroll: true });
-        }
+        const head = step === "triage" ? (pendingTask() ? $("#tr-title") : $('[data-part="tr-empty"] .tc-title'))
+          : step === "now" ? (nowTask() ? $("#now-title") : $('[data-part="now-out"] .tc-title'))
+          : step === "focus" ? $(".fw-pill") : hub.querySelector("h3");
+        if (head) head.focus({ preventScroll: true });
       }
 
       function triage(kind) {
-        pendingTask().status = { keep: "open", tomorrow: "snoozed", done: "done", dismiss: "dismissed" }[kind];
+        const task = pendingTask();
+        if (kind === "done") complete(task);
+        else task.status = { keep: "open", tomorrow: "snoozed", dismiss: "dismissed" }[kind];
+        if (kind === "tomorrow") task.due = "Tomorrow";
         if (kind === "keep") {
           toast("Kept — added to Now");
-          go("now", true);
+          go("now");
           return;
         }
         toast(kind === "tomorrow" ? "Snoozed till tomorrow" : kind === "done" ? "Marked done" : "Dismissed");
@@ -1605,7 +1930,8 @@
 
       function setStatus(status, msg) {
         const current = S.step === "focus" ? viewTask() : nowTask();
-        current.status = status;
+        if (status === "done") complete(current);
+        else current.status = status;
         closeOverlays(false);
         render();
         toast(msg);
@@ -1656,11 +1982,11 @@
       root.addEventListener("click", e => {
         const el = e.target.closest("button");
         if (!el || !root.contains(el)) {
-          if (!e.target.closest(".menu, .pop, #d-draft")) closeOverlays(false);
+          if (!e.target.closest(".menu, .pop, #d-draft, .defer-strip")) closeOverlays(false);
           return;
         }
         if (el.dataset.menu) { toggleMenu(el); return; }
-        if (el.dataset.goto) { go(el.dataset.goto, true); return; }
+        if (el.dataset.goto) { go(el.dataset.goto); return; }
         const act = el.dataset.act;
         if (!act) return;
         switch (act) {
@@ -1670,10 +1996,21 @@
           case "tr-dismiss": triage("dismiss"); break;
           case "launch":
             toast("Opening " + VIEWS[nowTask().view].name + " in Focus");
-            go("focus", true);
+            go("focus");
             break;
           case "done": setStatus("done", S.step === "focus" ? "Marked done in Task ✓" : "Added to Done today"); break;
-          case "snooze": setStatus("snoozed", "Snoozed to tomorrow — back in Now at 9:00"); break;
+          case "pause": case "pick": {
+            closeOverlays(false);
+            const form = act === "pick" ? $("#pick-day") : $("#pause-strip");
+            if (act === "pick") pickDayTaskId = nowTask().id;
+            else pauseTask = nowTask();
+            overlayTrigger = $('[data-menu="m-done"]');
+            form.reset();
+            form.hidden = false;
+            form.querySelector("input").focus();
+            break;
+          }
+          case "snooze": defer(S.step === "focus" ? "Tomorrow" : el.textContent); break;
           case "dismiss": setStatus("dismissed", "Dismissed for today"); break;
           case "util": toast("In the real app: " + el.dataset.msg); break;
           case "view":
@@ -1709,7 +2046,8 @@
       document.addEventListener("click", e => { if (!root.contains(e.target)) closeOverlays(false); });
       root.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          if (overlayTrigger) { closeOverlays(true); e.preventDefault(); }
+          if (S.exporting) { S.exporting = false; renderHub(); e.preventDefault(); }
+          else if (overlayTrigger) { closeOverlays(true); e.preventDefault(); }
           return;
         }
         const menu = e.target.closest(".menu");
