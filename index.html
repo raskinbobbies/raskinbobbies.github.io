@@ -149,7 +149,7 @@
     .block-title { margin: 0 0 18px; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
     .block-title.center { text-align: center; }
 
-    /* Segmented tabs (video tabs and quick-install tabs are separate classes) */
+    /* Segmented tabs */
     .seg {
       display: inline-flex;
       flex-wrap: wrap;
@@ -159,7 +159,7 @@
       padding: 3px;
       gap: 2px;
     }
-    .hv-tab, .qi-tab {
+    .qi-tab {
       border: 0;
       background: transparent;
       color: var(--muted);
@@ -170,14 +170,14 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .hv-tab[aria-pressed="true"], .qi-tab[aria-pressed="true"] {
+    .qi-tab[aria-pressed="true"] {
       background: var(--surface);
       color: var(--accent);
       font-weight: 600;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
-    /* Hero video */
+    /* Hero & standalone app videos */
     .hero-video { padding: 14px; gap: 10px; }
     .hv-head {
       display: flex;
@@ -187,9 +187,12 @@
       gap: 8px 16px;
       padding: 0 4px;
     }
-    .hv-head h2 { font-size: 15px; }
+    .hv-head h2, .hv-head h3 { font-size: 15px; margin: 0; }
     .hv-frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #f6f7fa; }
     .hv-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+    .app-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .app-videos .card { padding: 14px; gap: 10px; }
+    .app-videos .desc { padding: 0 4px; font-size: 13.5px; }
 
     /* Tour: interactive Task + Focus preview (light tokens from Task Theme/Tokens.xaml and Focus Theme/Light.xaml) */
     .demo {
@@ -658,7 +661,7 @@
     }
 
     @media (max-width: 860px) {
-      .dl-grid, .grid-3 { grid-template-columns: 1fr; }
+      .dl-grid, .grid-3, .app-videos { grid-template-columns: 1fr; }
       .kbd-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
@@ -689,34 +692,20 @@
     <header class="hero" id="top">
       <span class="eyebrow">Task &amp; Focus for Windows</span>
       <h1>Your inbox, one task at a time.</h1>
-      <p class="subtitle">Task turns Classic Outlook emails into a focused queue. Focus groups each project's apps, tabs, and emails into one view.</p>
+      <p class="subtitle">Turn Classic Outlook emails into one focused queue and open each project's apps, tabs, and emails together in a single workspace.</p>
       <div class="cta-row">
         <a class="btn primary lg" href="#downloads">Download for Windows &rarr;</a>
         <span class="trust">Runs locally on your PC · No account · No admin rights · Free &amp; open source (MIT)</span>
       </div>
     </header>
 
-    <article class="card hero-video" id="hero-videos" aria-label="Product walkthrough videos">
+    <article class="card hero-video" id="hero-videos" aria-label="Task and Focus walkthrough video">
       <div class="hv-head">
-        <h2 id="hv-title">Task + Focus · 25s</h2>
-        <div class="seg" role="group" aria-label="Choose a walkthrough video">
-          <button type="button" class="hv-tab" aria-pressed="true"
-                  data-hv-src="ads/task-focus-combined.mp4"
-                  data-hv-poster="ads/task-focus-combined-poster.png"
-                  data-hv-title="Task + Focus · 25s">Task + Focus · 25s</button>
-          <button type="button" class="hv-tab" aria-pressed="false"
-                  data-hv-src="ads/task-standalone.mp4"
-                  data-hv-poster="ads/task-standalone-poster.png"
-                  data-hv-title="Task · 20s">Task · 20s</button>
-          <button type="button" class="hv-tab" aria-pressed="false"
-                  data-hv-src="ads/focus-standalone.mp4"
-                  data-hv-poster="ads/focus-standalone-poster.png"
-                  data-hv-title="Focus · 30s">Focus · 30s</button>
-        </div>
+        <h2>Task &amp; Focus · 25s</h2>
       </div>
       <div class="hv-frame">
         <video id="hv-player" controls muted playsinline preload="metadata" poster="ads/task-focus-combined-poster.png">
-          <source id="hv-source" src="ads/task-focus-combined.mp4" type="video/mp4" />
+          <source src="ads/task-focus-combined.mp4" type="video/mp4" />
         </video>
       </div>
     </article>
@@ -931,6 +920,35 @@
           <div class="demo-toast" data-part="toast" role="status" aria-live="polite"></div>
         </div>
         <p class="demo-cap">Interactive preview — click Keep, Launch in Focus, switch views, or try Reply with files. Real Windows screenshots are in <a href="#details">The details</a> below.</p>
+      </div>
+    </section>
+
+    <section class="block" id="app-videos" aria-labelledby="app-videos-title">
+      <h2 class="block-title center" id="app-videos-title">Watch each app on its own</h2>
+      <div class="app-videos">
+        <article class="card" aria-label="Task walkthrough video">
+          <div class="hv-head">
+            <h3>Task · 20s</h3>
+          </div>
+          <div class="hv-frame">
+            <video controls muted playsinline preload="metadata" poster="ads/task-standalone-poster.png">
+              <source src="ads/task-standalone.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="desc">Turns Classic Outlook emails into a focused queue.</p>
+        </article>
+
+        <article class="card" aria-label="Focus walkthrough video">
+          <div class="hv-head">
+            <h3>Focus · 30s</h3>
+          </div>
+          <div class="hv-frame">
+            <video controls muted playsinline preload="metadata" poster="ads/focus-standalone-poster.png">
+              <source src="ads/focus-standalone.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="desc">Groups each project's apps, tabs, and emails into one view.</p>
+        </article>
       </div>
     </section>
 
@@ -1379,23 +1397,6 @@
     }
 
     apps.forEach(hydrate);
-
-    // Hero video 3-tab switcher
-    const hvPlayer = document.getElementById("hv-player");
-    const hvSource = document.getElementById("hv-source");
-    const hvTitle = document.getElementById("hv-title");
-    const hvTabs = Array.from(document.querySelectorAll(".hv-tab"));
-
-    hvTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        hvTabs.forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
-        hvPlayer.pause();
-        hvPlayer.poster = tab.dataset.hvPoster;
-        hvSource.src = tab.dataset.hvSrc;
-        hvTitle.textContent = tab.dataset.hvTitle;
-        hvPlayer.load();
-      });
-    });
 
     // Quick-install PowerShell switcher & Copy button
     const qiCmd = document.getElementById("qi-cmd");
